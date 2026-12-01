@@ -1,76 +1,98 @@
 :root{
-  --bg:#07070b;
-  --ink:#f4f4f7;
-  --muted:#9a9aab;
-  --line:rgba(255,255,255,.10);
-  --violet:#8b5cff;
-  --cyan:#22d3ee;
-  --pink:#f472b6;
+  --bg:#fcfbf6;
+  --ink:#141414;
+  --teal:#1f4e5a;
+  --muted:#6b6f6a;
+  --card:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{min-height:100%}
 body{
-  min-height:100svh;display:flex;flex-direction:column;
-  background:var(--bg);color:var(--ink);
+  min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;
+  background:
+    radial-gradient(60vmax 40vmax at 50% 18%, #fff 0%, rgba(255,255,255,0) 70%),
+    var(--bg);
+  color:var(--ink);
   font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
-#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
-.glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.55}
-.glow-a{width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,var(--violet),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
-.glow-b{width:46vmax;height:46vmax;right:-16vmax;bottom:-20vmax;background:radial-gradient(circle,var(--cyan),transparent 65%);animation:drift 22s ease-in-out infinite alternate-reverse}
-@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.08)}}
-.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.top,.hero,.foot{position:relative;z-index:2}
-.top{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,56px)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:500;letter-spacing:-.02em}
-.brand b{font-weight:700}
-.mark{width:30px;height:30px}
-.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
-.status i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+/* Floating clay shapes */
+.shapes{position:fixed;inset:0;pointer-events:none;z-index:0}
+.shape{position:absolute;height:auto;filter:drop-shadow(0 18px 22px rgba(60,40,20,.14));
+  animation:bob 7s ease-in-out infinite;will-change:transform}
+.s-prism   {width:clamp(70px,9vw,132px);left:6%;top:14%;animation-delay:-1s;--r:-12deg}
+.s-cylinder{width:clamp(52px,6.5vw,96px);right:9%;top:11%;animation-delay:-3s;--r:8deg}
+.s-cube    {width:clamp(64px,8vw,118px);right:6%;top:58%;animation-delay:-2s;--r:14deg}
+.s-sphere  {width:clamp(58px,7vw,104px);left:9%;top:64%;animation-delay:-4s;--r:0deg}
+.s-pyramid {width:clamp(56px,7vw,104px);left:22%;top:86%;animation-delay:-5s;--r:-6deg}
+@keyframes bob{
+  0%,100%{transform:translate(var(--px,0),var(--py,0)) rotate(var(--r)) translateY(0)}
+  50%{transform:translate(var(--px,0),var(--py,0)) rotate(calc(var(--r) + 4deg)) translateY(-14px)}
+}
 
-.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 64px;max-width:980px;margin:0 auto;width:100%}
-.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
-h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(44px,8.4vw,108px);line-height:.98;letter-spacing:-.045em}
-.shine{background:linear-gradient(100deg,var(--violet) 0%,var(--pink) 35%,var(--cyan) 70%,var(--violet) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
-@keyframes shine{to{background-position:-220% 0}}
-.lede{max-width:560px;margin:28px auto 0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:var(--muted)}
+/* Centre column */
+.stage{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 20px 24px;width:100%;max-width:860px;margin:0 auto}
+.brain{position:relative;width:min(340px,62vw)}
+.brain img{display:block;width:100%;height:auto;animation:float 6s ease-in-out infinite;
+  filter:drop-shadow(0 24px 30px rgba(90,50,20,.16))}
+.brain .shadow{display:block;width:62%;height:18px;margin:6px auto 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(60,40,20,.18),rgba(60,40,20,0));animation:breathe 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+@keyframes breathe{50%{transform:scaleX(.86);opacity:.7}}
 
-.notify{margin-top:40px;display:flex;gap:6px;width:min(480px,100%);padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(14px);box-shadow:0 20px 60px -20px rgba(139,92,255,.45);transition:border-color .25s}
-.notify:focus-within{border-color:rgba(139,92,255,.7)}
-.notify input[type=email]{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;padding:0 18px}
-.notify input::placeholder{color:#6b6b7d}
-.notify button{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px "Space Grotesk",sans-serif;color:#07070b;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,#fff,#d9d4ff);transition:transform .2s,box-shadow .2s}
-.notify button svg{width:18px;height:18px;transition:transform .2s}
-.notify button:hover{transform:translateY(-1px);box-shadow:0 10px 30px -8px rgba(255,255,255,.5)}
-.notify button:hover svg{transform:translateX(3px)}
-.notify button:disabled{opacity:.6;cursor:wait}
-.form-msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--muted)}
-.form-msg.ok{color:#6ee7b7}.form-msg.err{color:#fca5a5}
+h1{margin-top:26px;line-height:0}
+.wordmark{width:min(560px,84vw);height:auto}
+.tagline{margin-top:22px;font:500 clamp(11px,1.25vw,13px)/1.4 "IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--teal)}
+.rule{display:block;width:64px;height:3px;border-radius:3px;background:var(--teal);margin:26px auto 0}
+.soon{margin-top:26px;font:500 clamp(26px,3.6vw,40px)/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.soon em{font-style:italic;color:var(--teal)}
 
-.pills{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
-.pills li{font-size:13px;color:#c9c9d6;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+/* QR card */
+.qr-card{margin-top:30px;display:flex;align-items:center;gap:16px;padding:12px 22px 12px 12px;border-radius:22px;
+  background:var(--card);color:var(--ink);text-decoration:none;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(60,40,20,.28);border:1px solid rgba(0,0,0,.06);
+  transition:transform .25s ease,box-shadow .25s ease}
+.qr-card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -18px rgba(60,40,20,.34)}
+.qr{display:block;width:104px;height:104px;padding:8px;border-radius:14px;background:#fff;border:1px solid #eceae2}
+.qr img{display:block;width:100%;height:100%}
+.qr-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.qr-scan,.qr-tap{font:500 17px "Playfair Display",Georgia,serif}
+.qr-tap{display:none}
+.qr-text small{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
-.foot{display:flex;justify-content:center;gap:12px;padding:24px;font-size:13px;color:#6b6b7d}
+.mail{margin-top:22px;font:500 14px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--teal);text-decoration:none;
+  border-bottom:1px solid rgba(31,78,90,.3);padding-bottom:2px}
+.mail:hover{border-color:var(--teal)}
 
-.hp,.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot{position:relative;z-index:1;text-align:center;padding:22px;font:400 12px "IBM Plex Mono",monospace;
+  letter-spacing:.08em;color:#9a9c95}
 
-.reveal{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero .reveal:nth-child(1){animation-delay:.05s}
-.hero .reveal:nth-child(2){animation-delay:.15s}
-.hero .reveal:nth-child(3){animation-delay:.3s}
-.hero .reveal:nth-child(4){animation-delay:.45s}
-.hero .reveal:nth-child(6){animation-delay:.6s}
+/* Entrance */
+.reveal{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.stage>.reveal:nth-child(1){animation-delay:.05s}
+.stage>.reveal:nth-child(2){animation-delay:.2s}
+.stage>.reveal:nth-child(3){animation-delay:.32s}
+.stage>.reveal:nth-child(4){animation-delay:.4s}
+.stage>.reveal:nth-child(5){animation-delay:.5s}
+.stage>.reveal:nth-child(6){animation-delay:.62s}
+.stage>.reveal:nth-child(7){animation-delay:.72s}
 @keyframes rise{to{opacity:1;transform:none}}
 
-@media (max-width:520px){
-  .status{display:none}
-  .notify{flex-direction:column;border-radius:22px}
-  .notify input[type=email]{padding:14px 16px}
-  .notify button{justify-content:center}
+/* Phones: QR becomes a tap target, shapes smaller and out of the way */
+@media (hover:none) and (pointer:coarse){
+  .qr-scan{display:none}.qr-tap{display:inline}
+}
+@media (max-width:640px){
+  .stage{padding-top:64px}
+  .qr{width:84px;height:84px}
+  .s-prism{left:-4%;top:6%}
+  .s-cylinder{right:-2%;top:4%}
+  .s-cube{right:-5%;top:auto;bottom:8%}
+  .s-sphere{left:-6%;top:auto;bottom:16%}
+  .s-pyramid{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

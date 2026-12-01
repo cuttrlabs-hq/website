@@ -3,74 +3,61 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CuttrLabs — Launching soon</title>
-  <meta name="description" content="CuttrLabs is building something new. Join the list to hear first when we launch." />
-  <meta name="theme-color" content="#07070b" />
-  <meta property="og:title" content="CuttrLabs — Launching soon" />
-  <meta property="og:description" content="We're building something new. Join the list to hear first." />
+  <title>CuttrLabs — Something big is coming</title>
+  <meta name="description" content="CuttrLabs. Think beyond the unimagined. Something big is coming." />
+  <meta name="theme-color" content="#fcfbf6" />
+  <meta property="og:title" content="CuttrLabs — Something big is coming" />
+  <meta property="og:description" content="Think beyond the unimagined." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:url" content="https://cuttrlabs.com/" />
+  <meta property="og:image" content="https://cuttrlabs.com/assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/assets/clay-brain.webp" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
 </head>
 <body>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="glow glow-a" aria-hidden="true"></div>
-  <div class="glow glow-b" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="shapes" aria-hidden="true">
+    <img class="shape s-prism" src="/assets/clay-prism.webp" alt="" />
+    <img class="shape s-cylinder" src="/assets/clay-cylinder.webp" alt="" />
+    <img class="shape s-cube" src="/assets/clay-cube.webp" alt="" />
+    <img class="shape s-sphere" src="/assets/clay-sphere.webp" alt="" />
+    <img class="shape s-pyramid" src="/assets/clay-pyramid.webp" alt="" />
+  </div>
 
-  <header class="top">
-    <a class="brand" href="/" aria-label="CuttrLabs home">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <defs>
-          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8b5cff" />
-            <stop offset="1" stop-color="#22d3ee" />
-          </linearGradient>
-        </defs>
-        <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#mg)" />
-        <path d="M21.5 11.2a7 7 0 1 0 0 9.6" fill="none" stroke="#07070b" stroke-width="3.2" stroke-linecap="round" />
-              </svg>
-      <span>Cuttr<b>Labs</b></span>
-    </a>
-    <span class="status"><i></i> Building in private</span>
-  </header>
+  <main class="stage">
+    <figure class="brain reveal">
+      <img src="/assets/clay-brain.webp" width="1205" height="1126" alt="A brain sculpted from colourful clay" fetchpriority="high" />
+      <span class="shadow" aria-hidden="true"></span>
+    </figure>
 
-  <main class="hero">
-    <p class="eyebrow reveal">CuttrLabs · 2026</p>
     <h1 class="reveal">
-      Something sharp<br />
-      <span class="shine">is on its way.</span>
+      <img class="wordmark" src="/assets/wordmark.webp" width="987" height="181" alt="CuttrLabs" />
     </h1>
-    <p class="lede reveal">
-      We're building a new kind of web platform: fast, beautiful and made for people who expect more.
-      Join the list and be the first to see it.
-    </p>
 
-    <form class="notify reveal" name="notify" method="POST" data-netlify="true" netlify-honeypot="company-website" novalidate>
-      <input type="hidden" name="form-name" value="notify" />
-      <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
-      <label class="sr" for="email">Email address</label>
-      <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required />
-      <button type="submit"><span>Notify me</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </form>
-    <p class="form-msg" role="status" aria-live="polite"></p>
+    <p class="tagline reveal">Think beyond the unimagined</p>
+    <span class="rule reveal" aria-hidden="true"></span>
 
-    <ul class="pills reveal" aria-label="What we care about">
-      <li>Product</li><li>Design</li><li>AI</li><li>Experience</li>
-    </ul>
+    <p class="soon reveal">Something big is <em>coming.</em></p>
+
+    <a class="qr-card reveal" href="https://tinyurl.com/cuttrlabs" target="_blank" rel="noopener">
+      <span class="qr"><img src="/assets/qr.svg" alt="QR code to register for the CuttrLabs beta" /></span>
+      <span class="qr-text">
+        <span class="qr-scan">Scan to register</span>
+        <span class="qr-tap">Tap to register</span>
+        <small>Beta registration</small>
+      </span>
+    </a>
+
+    <a class="mail reveal" href="mailto:hello@cuttrlabs.com">hello@cuttrlabs.com</a>
   </main>
 
-  <footer class="foot">
-    <span>© <span id="yr">2026</span> CuttrLabs</span>
-    <span class="dot" aria-hidden="true">•</span>
-    <span>cuttrlabs.com</span>
-  </footer>
+  <footer class="foot">© <span id="yr">2026</span> CuttrLabs</footer>
 
-  <script src="/main.js" defer></script>
+  <script src="/main.js?v=3" defer></script>
 </body>
 </html>
