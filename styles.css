@@ -76,3 +76,7 @@ h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(44px,8
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Hide the "Powered by Netlify" badge Netlify injects on free-plan projects (same fix as RR Cabs, 11 Nov 2026).
+   If the badge toggle is ever switched off in Netlify (Project configuration > General), this line can go. */
+#nl-badge-frame,#nl-hud-frame{display:none!important}
