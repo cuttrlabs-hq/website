@@ -124,6 +124,61 @@ body{position:relative}
   .birds{display:none}
 }
 
+/* ---------- ONE SCREEN (6 Dec 2026): page always fits the viewport, no scroll, no white overscroll ---------- */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100svh;min-height:0}
+.sky{position:fixed;inset:0;height:100svh;min-height:0}
+.page{height:100svh;min-height:0;overflow:hidden;padding-top:max(clamp(12px,2.4svh,28px),env(safe-area-inset-top));padding-bottom:max(clamp(8px,1.6svh,18px),env(safe-area-inset-bottom))}
+.wordmark{width:min(500px,80vw,calc(11.5svh * 5.45))}
+.pillars{margin-top:clamp(5px,1.2svh,14px)}
+.hero{flex:1 1 0;min-height:0;margin-top:clamp(2px,1svh,16px);grid-template-rows:minmax(0,1fr)}
+.balloon{height:100%;width:auto;aspect-ratio:460/772;max-width:100%;min-height:0;justify-self:end}
+.balloon img{height:100%;width:100%;object-fit:contain}
+.message{padding-bottom:0}
+.script{font-size:clamp(34px,min(6vw,10.5svh),86px)}
+.lines{margin-top:clamp(8px,2.4svh,26px);font-size:clamp(11px,min(1.2vw,1.9svh),15px);line-height:1.8}
+.launch{margin-top:clamp(2px,1.2svh,16px)}
+.soon{font-size:clamp(13px,2.3svh,22px)}
+.initiative{margin-top:clamp(4px,1svh,14px);font-size:clamp(10px,1.7svh,14px)}
+.pillars-icons{margin-top:clamp(7px,1.8svh,24px)}
+.pillars-icons li{gap:clamp(4px,1svh,12px)}
+.pillars-icons svg{width:clamp(20px,3.8svh,34px);height:clamp(20px,3.8svh,34px)}
+.pillars-icons span{font-size:clamp(9px,1.55svh,13px)}
+.connect{margin-top:clamp(8px,2svh,26px);gap:clamp(10px,2svh,22px);flex-wrap:nowrap}
+.qr{width:clamp(52px,9.5svh,84px);height:clamp(52px,9.5svh,84px);padding:clamp(4px,.8svh,7px)}
+.qr-card{padding:clamp(6px,1svh,10px) clamp(12px,2svh,20px) clamp(6px,1svh,10px) clamp(6px,1svh,10px)}
+.foot{margin-top:clamp(6px,1.4svh,20px);font-size:clamp(9px,1.4svh,11px)}
+@media (max-width:760px){
+  .page{padding-left:14px;padding-right:14px}
+  .wordmark{width:min(330px,76vw,calc(9.5svh * 5.45))}
+  .pillars{font-size:clamp(8.5px,1.4svh,10px)}
+  .hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:0;position:relative;margin-top:0}
+  .hero .balloon{justify-self:start;margin:0 0 0 2vw;height:100%;width:auto;max-width:100%}
+  .message{position:static;width:auto;margin:0 0 0 1vw;padding:0;z-index:2}
+  .script{font-size:clamp(26px,min(7.9vw,5.4svh),40px);white-space:nowrap}
+  .underline{width:min(150px,38vw);margin:0 0 0 10%}
+  .lines{margin:clamp(4px,1.2svh,12px) 0 0 4%;font-size:clamp(7.5px,min(2.3vw,1.45svh),10px);letter-spacing:.14em;line-height:1.8}
+  .launch{margin-top:0}
+  .soon{font-size:clamp(12px,2.1svh,15px);gap:12px}
+  .soon::before,.soon::after{width:clamp(30px,12vw,52px)}
+  .initiative{font-size:clamp(9px,1.5svh,10.5px);letter-spacing:.26em}
+  .pillars-icons{margin-left:-6px;margin-right:-6px}
+  .pillars-icons svg{width:clamp(18px,min(6vw,3.3svh),28px);height:clamp(18px,min(6vw,3.3svh),28px)}
+  .pillars-icons span{font-size:clamp(7px,min(2.1vw,1.25svh),9.5px)}
+  .connect{flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:12px;margin-top:clamp(6px,1.6svh,16px)}
+  .qr{width:clamp(46px,7.6svh,70px);height:clamp(46px,7.6svh,70px)}
+  .qr-text small{font-size:8.5px;letter-spacing:.18em}
+  .qr-scan,.qr-tap{font-size:clamp(12px,1.9svh,15px)}
+  .mail{font-size:clamp(11px,1.7svh,13px);letter-spacing:.04em}
+}
+/* very short screens (landscape phones): allow normal scrolling instead of squeezing */
+@media (max-height:480px){
+  html,body{overflow:auto;height:auto}
+  .sky{position:absolute;min-height:100svh}
+  .page{height:auto;min-height:100svh;overflow:visible}
+  .hero{min-height:300px}
+}
+
 /* Hide the "Powered by Netlify" badge Netlify injects on free-plan projects (same fix as RR Cabs, 11 Nov 2026).
    If the badge toggle is ever switched off in Netlify (Project configuration > General), this line can go. */
 #nl-badge-frame,#nl-hud-frame{display:none!important}
