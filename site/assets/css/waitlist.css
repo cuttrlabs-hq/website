@@ -99,3 +99,6 @@ p { margin: 0; }
   .wl-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Hide the injected "Powered by Netlify" badge (Mahesh's instruction). */
+#nl-badge-frame{display:none!important}
