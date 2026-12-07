@@ -1,12 +1,12 @@
 /* CuttrLabs design tokens. Taken from the Beta Brochure (Dec 2026).
    Replace these values when KBR's brand system arrives; components only read variables. */
 :root {
-  /* surfaces */
-  --page: #FAFAF4;
-  --page-2: #F3F2EA;
+  /* surfaces: white page like Clay (client never named a colour); warm tint only for alt sections */
+  --page: #FFFFFF;
+  --page-2: #F7F6F1;
   --card: #FFFFFF;
-  --line: #E4E2D8;
-  --line-strong: #CFCCBF;
+  --line: #ECEAE3;
+  --line-strong: #D6D3C8;
 
   /* ink */
   --ink: #0B0B0C;
