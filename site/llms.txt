@@ -1,0 +1,10 @@
+# CûttrLabs
+
+> CûttrLabs is an end-to-end agentic education platform from Grade 3 through university, born in Singapore. Its philosophy, Cûttr's Learnology, has three stages: Learn, Build, Innovate. Programmes align with NEP 2020 and work across CBSE, ICSE/ISC, IB and Cambridge (IGCSE) curricula. The Beta Cohort waitlist is open.
+
+## Pages
+- [Home](https://cuttrlabs.com/): Learnology, how it works, platform features (Cûgents, Crettel, CûComm, Catalyst), the nine Edu Stacks, programmes (Cûttr Jr., Cûttr High, Cûttr Uni), institutional plans, team.
+- [Waitlist](https://cuttrlabs.com/waitlist/): join the Beta Cohort or book a call.
+
+## Contact
+- hello@cuttrlabs.com

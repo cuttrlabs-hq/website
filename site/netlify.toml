@@ -1,0 +1,17 @@
+# CuttrLabs Phase 1 site. Netlify project base directory = "site".
+# The build step only adds noindex when CUTTR_NOINDEX=1 is set on the project (beta.cuttrlabs.com only).
+[build]
+  publish = "."
+  command = "sh scripts/noindex.sh"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

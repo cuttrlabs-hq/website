@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Join the Beta Cohort waitlist · CûttrLabs</title>
+  <meta name="description" content="Join the CûttrLabs Beta Cohort waitlist. Educators, students, parents, investors and anyone following along. No credit card required." />
+  <link rel="canonical" href="https://cuttrlabs.com/waitlist/" />
+  <meta name="theme-color" content="#FAFAF4" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/waitlist.css?v=1" />
+</head>
+<body class="wl">
+  <header class="wl-top">
+    <a class="wl-brand" href="/"><img src="/assets/img/art/brain.webp" alt="" width="34" height="27" /><span>CûttrLabs</span></a>
+    <a class="wl-close" href="/" aria-label="Close and go back to the home page">✕</a>
+  </header>
+  <div class="wl-progress" aria-hidden="true"><span></span></div>
+
+  <main class="wl-main">
+    <!-- intro -->
+    <section class="wl-screen wl-intro is-active" data-screen="intro" aria-labelledby="wl-intro-title">
+      <img class="wl-intro-art" src="/assets/img/art/brain.webp" alt="" width="700" height="550" />
+      <h1 id="wl-intro-title">Join the Beta Cohort.</h1>
+      <p class="wl-lead">Whether you're an educator, a student, a parent, an investor, or someone who simply wants to follow along, be among the first in the world to help build and experience <strong>Agentic Education @ CûttrLabs</strong>.</p>
+      <div class="wl-actions">
+        <button class="wl-ok wl-start" type="button">Start <span aria-hidden="true">→</span></button>
+        <span class="wl-hint">takes about 1 minute · press <kbd>Enter ↵</kbd></span>
+      </div>
+    </section>
+
+    <!-- questions are rendered here -->
+    <form class="wl-form" novalidate autocomplete="on"></form>
+
+    <!-- done -->
+    <section class="wl-screen wl-done" data-screen="done" aria-labelledby="wl-done-title" tabindex="-1">
+      <img class="wl-done-art" src="/assets/img/art/brain-garden.webp" alt="" width="1100" height="1100" />
+      <div>
+        <h1 id="wl-done-title">You're in<span class="wl-name"></span>!</h1>
+        <p class="wl-lead">Welcome to Cûttr's founding family. You're one of the first people anywhere to believe in this before there was anything to see. We won't forget that.</p>
+        <p class="wl-lead"><strong>Bring in five or more people or institutions and move up the list.</strong> You'll get beta access before anyone else.</p>
+        <div class="wl-actions">
+          <button class="wl-ok wl-share" type="button">Share Cûttr <span aria-hidden="true">↗</span></button>
+          <a class="wl-ghost" href="/">Back to the home page</a>
+        </div>
+        <p class="wl-sign">— Team Cûttr</p>
+        <p class="wl-demo" hidden>Preview mode: answers are kept in this browser only. The live version will save them for the CûttrLabs team.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wl-foot">
+    <div class="wl-nav">
+      <button type="button" class="wl-prev" aria-label="Previous question">↑</button>
+      <button type="button" class="wl-next" aria-label="Next question">↓</button>
+    </div>
+  </footer>
+
+  <script src="/assets/js/waitlist-schema.js?v=1"></script>
+  <script src="/assets/js/waitlist.js?v=1"></script>
+</body>
+</html>
