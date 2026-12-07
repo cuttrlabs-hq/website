@@ -430,3 +430,6 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
   .js .reveal { opacity: 1; transform: none; }
   .split .w > span { transform: none; } .js .hero .land, .js .hero .float, .js .hero .wm, .js .hero .tagline, .js .hero .pill-row, .js .hero .pill-wide, .js .hero .lead, .js .hero .cta-row { opacity: 1; translate: none; scale: none; } .js .hero .rule { transform: none; } .js .hero .frame { opacity: 1; transform: translateX(-50%); } .marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .strip-list[aria-hidden] { display: none; }
 }
+
+/* Netlify injects a "Powered by Netlify" badge iframe; hidden on Mahesh's instruction (same as Finishline). */
+#nl-badge-frame{display:none!important}
