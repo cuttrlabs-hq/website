@@ -143,7 +143,7 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
 .split.in .w > span, .no-js .split .w > span { transform: none; }
 
 /* ---------- hero: living clay scene ---------- */
-.hero { --hh: clamp(600px, calc(100svh - 104px), 940px); position: relative; height: var(--hh); overflow: hidden; color: #fff; background: #BFE3F4; isolation: isolate; }
+.hero { --hh: clamp(640px, calc(100svh - 104px), 960px); position: relative; height: var(--hh); overflow: hidden; color: #fff; background: #0C6252; isolation: isolate; }
 .scene { position: absolute; inset: 0; }
 .scene > * { position: absolute; will-change: transform; }
 .sky { inset: 0; background:
@@ -163,7 +163,7 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
 .c3 { top: 26%; right: 4%; --s: .95; animation: drift 54s linear infinite; }
 .c4 { top: 31%; left: 26%; --s: .5; animation: drift 70s linear infinite reverse; opacity: .8; }
 @keyframes drift { 0% { translate: -30px 0; } 50% { translate: 40px -6px; } 100% { translate: -30px 0; } }
-.land { left: 50%; top: 15%; width: max(1300px, 100%); margin-left: calc(max(1300px, 100%) / -2); }
+.land { left: 50%; top: 11%; width: max(1300px, 100%); margin-left: calc(max(1300px, 100%) / -2); }
 .land-breathe { transform-origin: 50% 6%; animation: breathe 26s ease-in-out infinite alternate; }
 @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
 .hero-land { width: 100%; max-width: none; }
@@ -171,18 +171,16 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
 .f1 { top: 17%; left: 9%; animation: bob 7s ease-in-out infinite; }
 .f2 { top: 20%; right: 10%; width: clamp(80px, 8vw, 140px); animation: bob 9s ease-in-out -3s infinite; }
 @keyframes bob { 0%,100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -18px; rotate: 5deg; } }
-.scrim { inset: auto 0 0 0; height: 70%; background:
-  radial-gradient(70% 80% at 18% 100%, rgba(3,30,38,.55), rgba(3,30,38,0) 70%),
-  radial-gradient(55% 70% at 85% 100%, rgba(3,30,38,.45), rgba(3,30,38,0) 70%),
-  linear-gradient(180deg, rgba(4,40,48,0) 0%, rgba(4,40,48,.32) 30%, rgba(4,36,44,.72) 62%, rgba(3,28,35,.92) 100%); }
+.ground { left: 0; bottom: 0; width: 100%; height: 52%; z-index: 1; }
+.hero-copy { z-index: 3; }
 
-.hero-copy { position: absolute; left: 0; right: 0; bottom: clamp(56px, 8vh, 96px); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: end; z-index: 2; }
-.hero h1 { font-size: clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem); font-weight: 650; letter-spacing: -0.045em; line-height: .95; color: #FFFDF8; text-shadow: 0 2px 6px rgba(0,25,32,.35), 0 8px 40px rgba(0,25,32,.45); }
+.hero-copy { position: absolute; left: 0; right: 0; bottom: clamp(60px, 8vh, 100px); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: end; z-index: 2; }
+.hero h1 { font-size: clamp(2.9rem, 1.2rem + 5.4vw, 6.4rem); font-weight: 650; letter-spacing: -0.045em; line-height: .95; color: #fff; }
 .hero h1 .serif-i { color: #FFE6A6; }
 .hero .pill { background: rgba(255,255,255,.92); border-color: transparent; }
-.hero .lead { color: #fff; max-width: 470px; text-shadow: 0 1px 2px rgba(0,25,32,.5), 0 4px 18px rgba(0,25,32,.45); }
+.hero .lead { color: rgba(255,255,255,.9); max-width: 470px; }
 .hero .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.hero .fine { margin-top: 14px; color: rgba(255,255,255,.85); text-shadow: 0 1px 8px rgba(0,25,32,.6); }
+.hero .fine { margin-top: 14px; color: rgba(255,255,255,.72); }
 .btn-glass { --bg: rgba(255,255,255,.14); --fg: #fff; --bd: rgba(255,255,255,.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .btn-glass:hover { --bg: rgba(255,255,255,.24); }
 .scroll-cue { position: absolute; left: 50%; bottom: 18px; width: 22px; height: 34px; margin-left: -11px; border: 1.6px solid rgba(255,255,255,.6); border-radius: 999px; z-index: 2; }
@@ -203,7 +201,7 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
   .hero { --hh: clamp(620px, calc(100svh - 100px), 860px); }
   .hero-copy { grid-template-columns: 1fr; gap: 18px; bottom: 44px; }
   .land { top: 22%; width: 190vw; margin-left: -95vw; }
-  .scrim { height: 78%; }
+  .ground { height: 54%; }
   .f1 { top: 12%; left: 4%; } .f2 { top: 14%; right: 4%; }
   .sun { top: 5%; right: 38%; }
   .scroll-cue { display: none; }
