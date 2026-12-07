@@ -137,17 +137,18 @@
     var go = function () { hero.classList.add("is-in"); h1 && h1.classList.add("in"); };
     if (reduce) go(); else requestAnimationFrame(function () { setTimeout(go, 60); });
   }
-  var land = $(".hero .land"), copy = $(".hero-copy"), clouds = $$(".hero .cloud, .hero .sun"), floats = $$(".hero .float");
+  var frameEl = $(".hero .frame"), land = $(".hero .land"), copy = $(".hero-copy"), clouds = $$(".hero .cloud, .hero .sun"), floats = $$(".hero .float");
   var mx = 0, my = 0, tx = 0, ty = 0, sy = window.scrollY, raf = null;
   function frame() {
     raf = null;
     tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
     var y = Math.min(sy, 1200);
     // camera climbs the stairs: the land sinks slower than the page and zooms toward the temple, so its top never crops
-    if (land) land.style.transform = "translate3d(" + (tx * -10).toFixed(2) + "px," + (y * 0.42 + ty * -6).toFixed(2) + "px,0) scale(" + (1 + y * 0.00045).toFixed(4) + ")";
-    clouds.forEach(function (c) { var d = +c.dataset.depth || .3; c.style.transform = "translate3d(" + (tx * -24 * d).toFixed(2) + "px," + (y * (0.55 - d) + ty * -10 * d).toFixed(2) + "px,0)"; });
+    if (land) land.style.transform = "translate3d(" + (tx * -10).toFixed(2) + "px," + (y * 0.1 + ty * -6).toFixed(2) + "px,0) scale(" + (1 + y * 0.00035).toFixed(4) + ")";
+    if (frameEl) frameEl.style.translate = (tx * -4).toFixed(2) + "px " + (y * 0.1).toFixed(2) + "px";
+    clouds.forEach(function (c) { var d = +c.dataset.depth || .3; c.style.transform = "translate3d(" + (tx * -24 * d).toFixed(2) + "px," + (y * 0.06 + ty * -10 * d).toFixed(2) + "px,0)"; });
     floats.forEach(function (f) { var d = +f.dataset.depth || 1; f.style.transform = "translate3d(" + (tx * -22 * d).toFixed(2) + "px," + (y * -0.25 * d + ty * -16 * d).toFixed(2) + "px,0)"; });
-    if (copy) { copy.style.opacity = Math.max(0, 1 - y / 520).toFixed(3); copy.style.transform = "translate3d(0," + (y * 0.18).toFixed(1) + "px,0)"; }
+    if (copy) { copy.style.opacity = Math.max(0, 1 - y / 700).toFixed(3); copy.style.transform = "translate3d(0," + (y * 0.12).toFixed(1) + "px,0)"; }
     if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) tick();
   }
   function tick() { if (!raf) raf = requestAnimationFrame(frame); }

@@ -18,10 +18,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/assets/img/art/hero-landscape.webp" imagesrcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" imagesizes="(max-width: 700px) 190vw, max(1300px, 100vw)" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/assets/img/art/hero-landscape.webp" imagesrcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" imagesizes="(max-width: 700px) 175vw, max(1300px, 100vw)" />
   <link rel="stylesheet" href="/assets/css/tokens.css?v=2" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=3" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -177,63 +177,43 @@
   </header>
 
   <main id="main">
-    <!-- HERO: a living clay scene. Scroll and the camera climbs the stairs to the temple of ideas. -->
+    <!-- HERO: brochure cover layout. The clay world spills out of a window; shapes break the frame. -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="scene" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="sun" data-depth="0.15"></div>
-        <div class="cloud c1" data-depth="0.35"></div>
-        <div class="cloud c2" data-depth="0.25"></div>
-        <div class="cloud c3" data-depth="0.45"></div>
-        <div class="cloud c4" data-depth="0.2"></div>
-        <div class="land" data-depth="0.6">
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">
+          <span class="wm">CûttrLabs</span>
+          <span class="tagline">Think beyond the unimagined</span>
+        </h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="pill-row" aria-label="Learn, Build, Connect">
+          <span class="pill" style="--c:var(--learn)">Learn</span>
+          <span class="pill" style="--c:#D98700">Build</span>
+          <span class="pill" style="--c:var(--innovate)">Connect</span>
+        </p>
+        <p class="pill pill-wide">Collaborate to spark change</p>
+        <p class="lead">The first end-to-end agentic education platform, from Grade&nbsp;3 to university.</p>
+        <div class="cta-row">
+          <a class="btn btn-ink btn-lg magnetic" href="/waitlist/"><span class="roll"><span>Join the waitlist</span><span aria-hidden="true">Join the waitlist</span></span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="/waitlist/?intent=call"><span class="roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="frame">
+          <div class="sky"></div>
+          <div class="sun" data-depth="0.15"></div>
+          <div class="cloud c1" data-depth="0.35"></div>
+          <div class="cloud c2" data-depth="0.25"></div>
+          <div class="cloud c3" data-depth="0.45"></div>
+        </div>
+        <div class="land">
           <div class="land-breathe">
-            <img class="hero-land" src="/assets/img/art/hero-landscape.webp" srcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" sizes="(max-width: 700px) 190vw, max(1300px, 100vw)" alt="" width="2500" height="2630" fetchpriority="high" />
+            <img class="hero-land" src="/assets/img/art/hero-landscape.webp" srcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" sizes="(max-width: 700px) 175vw, max(1300px, 100vw)" alt="" width="2500" height="2630" fetchpriority="high" />
           </div>
         </div>
         <img class="float f1" src="/assets/img/art/float-trio.webp" alt="" width="640" height="614" data-depth="1.2" />
         <img class="float f2" src="/assets/img/art/float-duo.webp" alt="" width="622" height="640" data-depth="1.6" />
-        <svg class="ground" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C9C84"/><stop offset=".35" stop-color="#1A8470"/><stop offset="1" stop-color="#11705F"/></linearGradient>
-            <linearGradient id="gFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#239580"/><stop offset=".22" stop-color="#147A66"/><stop offset="1" stop-color="#0C6252"/></linearGradient>
-            <linearGradient id="gSpeckFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <mask id="mSpeck"><rect width="1440" height="420" fill="url(#gSpeckFade)"/></mask>
-            <filter id="fSpeck" x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 .78  0 0 0 0 .86  0 0 0 0 .46  0 0 0 11 -6.4"/>
-              <feComposite in2="SourceGraphic" operator="in"/>
-            </filter>
-            <clipPath id="cFront"><path d="M0 120 C200 62 380 44 600 70 C820 96 980 132 1180 104 C1300 88 1380 70 1440 66 V420 H0Z"/></clipPath>
-          </defs>
-          <path d="M0 64 C180 26 330 18 520 40 C700 62 820 52 980 28 C1150 6 1320 20 1440 44 V420 H0Z" fill="url(#gBack)"/>
-          <g clip-path="url(#cFront)">
-            <rect width="1440" height="420" fill="url(#gFront)"/>
-            <rect width="1440" height="420" fill="#000" filter="url(#fSpeck)" mask="url(#mSpeck)" opacity=".55"/>
-            <path d="M0 120 C200 62 380 44 600 70 C820 96 980 132 1180 104 C1300 88 1380 70 1440 66" fill="none" stroke="#5FC0A2" stroke-opacity=".55" stroke-width="3"/>
-          </g>
-        </svg>
       </div>
-
-      <div class="wrap hero-copy">
-        <div class="hero-main">
-          <p class="pill-row" aria-label="Learn, Build, Innovate">
-            <span class="pill pill-learn">Learn</span>
-            <span class="pill pill-build">Build</span>
-            <span class="pill pill-innovate">Innovate</span>
-          </p>
-          <h1 id="hero-title" class="split">Think beyond the <span class="serif-i">unimagined</span>.</h1>
-        </div>
-        <div class="hero-side">
-          <p class="lead">The first end-to-end agentic education platform, from Grade&nbsp;3 to university. Cûttr turns a child's first question into real projects, real people and real ideas.</p>
-          <div class="cta-row">
-            <a class="btn btn-light btn-lg magnetic" href="/waitlist/"><span class="roll"><span>Join the waitlist</span><span aria-hidden="true">Join the waitlist</span></span> <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-glass btn-lg" href="/waitlist/?intent=call"><span class="roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
-          </div>
-          <p class="fine">Beta Cohort · No credit card required</p>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#ask" aria-label="Scroll to explore"><span></span></a>
     </section>
 
     <!-- CURRICULA MARQUEE -->
@@ -515,6 +495,6 @@
     <div class="wrap foot-base"><p>Born in Singapore · © 2026 CûttrLabs Pte. Ltd.</p></div>
   </footer>
 
-  <script src="/assets/js/site.js?v=2" defer></script>
+  <script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>
