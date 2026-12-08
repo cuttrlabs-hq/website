@@ -36,6 +36,30 @@
     <!-- questions are rendered here -->
     <form class="wl-form" novalidate autocomplete="on"></form>
 
+    <!-- Netlify reads this static copy at build time to register the "waitlist" form -->
+    <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="role" />
+      <input type="text" name="school" />
+      <input type="text" name="jobTitle" />
+      <input type="text" name="relation" />
+      <input type="text" name="capacity" />
+      <input type="email" name="email" />
+      <input type="text" name="meeting" />
+      <input type="text" name="timing" />
+      <input type="text" name="country" />
+      <input type="text" name="countryOther" />
+      <input type="text" name="programmes" />
+      <input type="text" name="plan" />
+      <input type="text" name="launch" />
+      <input type="text" name="newsletter" />
+      <input type="text" name="ref" />
+      <input type="text" name="code" />
+      <input type="text" name="intent" />
+      <input type="text" name="page" />
+      <input type="text" name="bot-field" />
+    </form>
+
     <!-- done -->
     <section class="wl-screen wl-done" data-screen="done" aria-labelledby="wl-done-title" tabindex="-1">
       <img class="wl-done-art" src="/assets/img/art/brain-garden.webp" alt="" width="1100" height="1100" />
@@ -48,7 +72,7 @@
           <a class="wl-ghost" href="/">Back to the home page</a>
         </div>
         <p class="wl-sign">— Team Cûttr</p>
-        <p class="wl-demo" hidden>Preview mode: answers are kept in this browser only. The live version will save them for the CûttrLabs team.</p>
+        <p class="wl-demo" hidden>Preview mode: this answer was not saved to the CûttrLabs list.</p>
       </div>
     </section>
   </main>
@@ -61,6 +85,6 @@
   </footer>
 
   <script src="/assets/js/waitlist-schema.js?v=1"></script>
-  <script src="/assets/js/waitlist.js?v=1"></script>
+  <script src="/assets/js/waitlist.js?v=2"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* CuttrLabs waitlist: one question per screen (Kinso-style pacing).
    Questions + branch logic live in waitlist-schema.js.
-   Storage: set window.CUTTR_WAITLIST_ENDPOINT to a URL that accepts a JSON POST.
-   While it is not set, the page runs in preview mode and keeps answers in this browser only. */
+   Storage: Netlify Forms (form "waitlist"; form detection must be ON in the Netlify project).
+   Set window.CUTTR_WAITLIST_ENDPOINT to send JSON somewhere else instead. On localhost nothing is sent. */
 (function () {
   var S = window.CUTTR_WAITLIST, ENDPOINT = window.CUTTR_WAITLIST_ENDPOINT || "";
   var params = new URLSearchParams(location.search);
@@ -117,7 +117,8 @@
   function submit() {
     if (busy) return; busy = true;
     prune();
-    var payload = { answers: answers, ref: ctx.ref || null, intent: ctx.intent || null, page: location.href, at: new Date().toISOString() };
+    var myCode = code();   // this person's own referral code, saved so referrals can be counted
+    var payload = { answers: answers, ref: ctx.ref || null, intent: ctx.intent || null, code: myCode, page: location.href, at: new Date().toISOString() };
     var finish = function (myCode, demo) {
       busy = false;
       bar.style.width = "100%";
@@ -130,16 +131,30 @@
       done.focus();
     };
     var btn = form.querySelector(".wl-ok"); if (btn) { btn.disabled = true; btn.firstChild.textContent = "Sending "; }
-    if (!ENDPOINT) {
-      var myCode = code();
-      try { var list = JSON.parse(localStorage.getItem("cuttr_waitlist_preview") || "[]"); payload.code = myCode; list.push(payload); localStorage.setItem("cuttr_waitlist_preview", JSON.stringify(list)); } catch (e) {}
-      setTimeout(function () { finish(myCode, true); }, 500);
-      return;
+    var host = location.hostname;
+    var local = host === "localhost" || host === "127.0.0.1" || host === "";
+    var preview = local || host.indexOf("beta.") === 0 || /netlify\.app$/.test(host);
+    var keepLocal = function () {
+      try { var list = JSON.parse(localStorage.getItem("cuttr_waitlist_preview") || "[]"); list.push(payload); localStorage.setItem("cuttr_waitlist_preview", JSON.stringify(list)); } catch (e) {}
+      finish(myCode, true);
+    };
+    if (local && !ENDPOINT) { setTimeout(keepLocal, 500); return; }
+
+    var request;
+    if (ENDPOINT) {
+      request = fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    } else {
+      // Netlify Forms: URL-encoded POST with the form name
+      var body = new URLSearchParams({ "form-name": "waitlist" });
+      Object.keys(answers).forEach(function (k) { body.append(k, Array.isArray(answers[k]) ? answers[k].join(", ") : answers[k]); });
+      body.append("ref", ctx.ref); body.append("code", myCode); body.append("intent", ctx.intent); body.append("page", location.href);
+      request = fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
     }
-    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
-      .then(function (d) { finish(d.code || code(), false); })
+    request
+      .then(function (r) { if (!r.ok) throw new Error(r.status); busy = false; finish(myCode, false); })
       .catch(function () {
+        // on the private preview only, still show the end screen (clearly marked as not saved)
+        if (preview) { keepLocal(); return; }
         busy = false;
         if (btn) { btn.disabled = false; btn.firstChild.textContent = "Submit "; }
         var e = form.querySelector(".wl-err"); if (e) e.textContent = "Something went wrong. Please try again, or write to hello@cuttrlabs.com.";
