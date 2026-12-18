@@ -38,3 +38,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - FAQ, Ask away, waitlist counter and footer (1440 px and 375 px checked).
 
 - Build Learnology page (1440 px and 375 px checked).
+
+- Build Cugents page (1440 px and 375 px checked).
