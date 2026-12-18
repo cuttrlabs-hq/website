@@ -18,3 +18,5 @@ Review branch: `rework-2026-12`. The static implementation lives in `site/`.
 Please confirm programme durations and features, Learnology stage names, the remaining Edu Stacks beyond the nine in the brochure, brand assets, approved role details and social URLs. Please supply the Aside link, flip-clock reel and cleared programme footage.
 
 - Navigation and programme announcement letters (1440 px and 375 px checked).
+
+- Learning studio hero and curriculum strip (1440 px and 375 px checked).
