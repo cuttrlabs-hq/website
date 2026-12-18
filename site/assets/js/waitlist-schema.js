@@ -1,5 +1,5 @@
 /* CuttrLabs waitlist questions.
-   Wording and branch logic copied from the live Tally form (tally.so/r/eqOGok, read 7 Dec 2026).
+   Based on the original Tally flow with current programme and waitlist interests.
    `when(a)` decides if a step is shown, given the answers so far. */
 window.CUTTR_WAITLIST = {
   steps: [
@@ -80,18 +80,19 @@ window.CUTTR_WAITLIST = {
       title: "Which programmes would you be interested in?",
       hint: "Choose as many as you like",
       options: [
-        { value: "jr", label: "Cûttr Jr. (Grades 3–5)" },
-        { value: "high", label: "Cûttr High (Grades 6–12)" },
-        { value: "uni", label: "Cûttr Uni (UG & PG)" }
+        { value: "jr", label: "CuttrJr (Grades 3–8)" },
+        { value: "talkx", label: "CuttrTalkX (speaking)" },
+        { value: "raga", label: "CuttrRaga (music)" }
       ] },
 
     { id: "plan", type: "single", required: true,
-      when: a => a.role === "school" || (a.programmes || []).some(p => p === "high" || p === "uni"),
-      title: "Which plan would you like to start with?",
+      when: a => a.role === "school",
+      title: "Which upcoming plan interests you?",
       options: [
-        { value: "lyceum", label: "Learner's Lyceum" },
-        { value: "arcadia", label: "Architect's Arcadia" },
-        { value: "ithaca", label: "Innovator's Ithaca" }
+        { value: "basic", label: "Basic · Coming soon" },
+        { value: "architect", label: "Architect · Coming soon" },
+        { value: "innovator", label: "Innovator · Coming soon" },
+        { value: "undecided", label: "Current programmes only" }
       ] },
 
     { id: "launch", type: "single", required: true,

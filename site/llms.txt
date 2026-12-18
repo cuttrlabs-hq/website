@@ -1,10 +1,24 @@
 # CûttrLabs
 
-> CûttrLabs is an end-to-end agentic education platform from Grade 3 through university, born in Singapore. Its philosophy, Cûttr's Learnology, has three stages: Learn, Build, Innovate. Programmes align with NEP 2020 and work across CBSE, ICSE/ISC, IB and Cambridge (IGCSE) curricula. The Beta Cohort waitlist is open.
+A learning studio for institutions and learners. Current school programmes cover speaking, music and introductory AI and ML. The future web app will connect lessons, project work and portfolios.
 
 ## Pages
-- [Home](https://cuttrlabs.com/): Learnology, how it works, platform features (Cûgents, Crettel, CûComm, Catalyst), the nine Edu Stacks, programmes (Cûttr Jr., Cûttr High, Cûttr Uni), institutional plans, team.
-- [Waitlist](https://cuttrlabs.com/waitlist/): join the Beta Cohort or book a call.
+- [Home](https://cuttrlabs.com/)
+- [About](https://cuttrlabs.com/about/)
+- [Careers](https://cuttrlabs.com/careers/)
+- [Contact](https://cuttrlabs.com/contact/)
+- [Crettel](https://cuttrlabs.com/crettel/)
+- [Cucomm](https://cuttrlabs.com/cucomm/)
+- [Cugents](https://cuttrlabs.com/cugents/)
+- [Current Programmes](https://cuttrlabs.com/current-programmes/)
+- [Enterprise](https://cuttrlabs.com/enterprise/)
+- [Institutions](https://cuttrlabs.com/institutions/)
+- [Learnology](https://cuttrlabs.com/learnology/)
+- [Press](https://cuttrlabs.com/press/)
+- [Pricing](https://cuttrlabs.com/pricing/)
+- [Start Ups](https://cuttrlabs.com/start-ups/)
+- [Universities](https://cuttrlabs.com/universities/)
+- [Waitlist](https://cuttrlabs.com/waitlist/)
 
 ## Contact
-- hello@cuttrlabs.com
+hello@cuttrlabs.com
