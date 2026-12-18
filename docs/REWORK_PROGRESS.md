@@ -32,3 +32,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Edu Stacks capability badges (1440 px and 375 px checked).
 
 - Domino invitation (1440 px and 375 px checked).
+
+- Founders story (1440 px and 375 px checked).
