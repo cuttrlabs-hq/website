@@ -32,10 +32,10 @@ if (calculator) {
     for (const field of calculator.querySelectorAll("input"))
       field.previousElementSibling.textContent = field.value;
     calculator.querySelector("output").textContent =
-      (students * (hours * 2 + credits * 0.1)).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD",
-      }) + " · illustrative monthly total";
+      (students * hours).toLocaleString("en-US") +
+      " learning hours and " +
+      (students * credits).toLocaleString("en-US") +
+      " credits a month";
   }
   calculator.oninput = estimate;
   estimate();

@@ -1,6 +1,6 @@
 /* Clay-style layer: grain, chunky colour, 3D scenes. Loaded after studio.css. */
 :root{
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
   --deep:#0b6a52;--lime:#cfe023;--line:#ebe9e0;
 }
 .t-blue{--tint:#e4f0ff;--stage:#57adf7;--head:#1b4fd0}
@@ -208,3 +208,16 @@ footer{width:100%;margin:0;background:#f7f6f1;padding:52px max(4%,calc((100% - 1
 }
 
 .closing h2{margin-inline:auto}
+
+/* inner-page hero: picture in its own column */
+.feature-head>.fh-art{position:relative;min-height:340px;background:var(--stage,#eee);align-self:stretch}
+.feature-head .fh-art .art{position:absolute;inset:0;width:100%;height:100%}
+.feature-head>*:first-child{position:relative;z-index:1}
+.feature-head .fh-art:hover .art.cut{transform:translateY(-8px) scale(1.05) rotate(-3deg)}
+.mlabel{display:block;margin:10px 0 2px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8d86}
+.drop{min-width:280px}
+.stack:nth-child(3n+2) .peek{filter:hue-rotate(110deg)}
+.stack:nth-child(3n) .peek{filter:hue-rotate(230deg)}
+.stacks+p{margin-top:22px}
+#buddy img{mix-blend-mode:normal;object-fit:contain}
+@media(max-width:620px){.feature-head>.fh-art{min-height:260px}}
