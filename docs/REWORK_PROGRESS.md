@@ -1,0 +1,18 @@
+# December website rework
+
+Review branch: `rework-2026-12`. The static implementation lives in `site/`.
+
+## Delivery log
+
+- Reviewed the brief, meeting, client scope and existing static pages. The current waitlist uses Netlify Forms and already supports call requests.
+- Next: landing and navigation, product pages, pricing, use cases and company pages. Review at 1440 and 375 pixels.
+
+## Connections needed
+
+- Ask away: server-side OpenRouter credentials, approved public documents, retrieval, rate limiting and an unavailable state.
+- Waitlist count: aggregate confirmed submissions on the server and return only the count, with the display offset configured once.
+- Jobs: authenticated founder access, authorized writes and persistent listings.
+
+## Questions for Goutham
+
+Please confirm programme durations and features, Learnology stage names, the remaining Edu Stacks beyond the nine in the brochure, brand assets, approved role details and social URLs. Please supply the Aside link, flip-clock reel and cleared programme footage.
