@@ -56,3 +56,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build Start-ups page (1440 px and 375 px checked).
 
 - Build Universities page (1440 px and 375 px checked).
+
+- Build About page (1440 px and 375 px checked).
