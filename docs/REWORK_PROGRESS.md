@@ -62,5 +62,7 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 - Every old picture is replaced except the logo and the four team portraits. New files are in `site/assets/img/v2/`. The old files in `art/`, `stacks/` and `og.jpg` are kept but no longer used by the pages (logo and grain texture excepted).
 - Hero: squiggle, clouds, then a ball that runs the track into the bowl. It runs again on Learnology.
 - Sponge cards on the Cûgents, curved domino run, floating shapes and a changing Cûgent on the four use-case pages, three programme clips (generated, fictional people).
-- Still to do: close visual check of each view on desktop and phone, transition timing, Safari and a real phone, references from Mahesh.
+- Close check done on desktop (1440) and phone width (375) in Chrome: dominoes rebuilt as solid blocks, picture crops fixed on phones, small labels darkened, repeated clips removed from Current programmes, achievements and portrait pop-in added to About.
+- Still to do: Safari and a real phone, references from Mahesh.
+- Founders to confirm: the "CuttrTalkX launched in India" line (no date given), short bios for the team.
 - Question for the founders: what should the Catalyst page say? It is in the scope but has no content, so it is not built.

@@ -242,10 +242,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .invite:hover .crowd .bot { transform: translateY(-16px); } .invite:hover .crowd .bot:nth-child(2n) { transition-delay: .07s; }
 .doms { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; perspective: 1000px; perspective-origin: 50% -30%; }
 .doms .run { position: absolute; left: 50%; bottom: 74px; transform-style: preserve-3d; transform: rotateX(-16deg) scale(var(--ds, 1)); }
-.doms i { position: absolute; left: -20px; bottom: 0; width: 40px; height: 84px; border-radius: 4px; transform-style: preserve-3d; transform-origin: 50% 100%; transform: translate3d(var(--x), 0, var(--z)) rotateY(var(--a)); }
-.doms u { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; border-radius: 4px; background: color-mix(in srgb, var(--k) 84%, #fff); }
-.doms u::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 11px; background: color-mix(in srgb, var(--k) 78%, #000); transform-origin: 100% 50%; transform: rotateY(90deg); }
-.doms u::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11px; background: color-mix(in srgb, var(--k) 60%, #fff); transform-origin: 50% 0; transform: rotateX(-90deg); }
+.doms i { position: absolute; left: -20px; bottom: 0; width: 40px; height: 84px; border-radius: 2px; transform-style: preserve-3d; transform-origin: 50% 100%; transform: translate3d(var(--x), 0, var(--z)) rotateY(var(--a)); }
+.doms u { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; background: color-mix(in srgb, var(--k) 90%, #fff); }
+.doms u { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.doms b { position: absolute; inset: 0; transform: translateZ(-11px); background: color-mix(in srgb, var(--k) 92%, #000); }
+.doms u::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 11px; background: color-mix(in srgb, var(--k) 80%, #000); transform-origin: 0 50%; transform: rotateY(90deg); }
+.doms u::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11px; background: color-mix(in srgb, var(--k) 58%, #fff); transform-origin: 50% 0; transform: rotateX(-90deg); }
 .fell .doms u { animation: domino 8s calc(var(--n) * 95ms) infinite both; }
 @keyframes domino { 0%, 4% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.5); } 10% { transform: rotateX(-71deg); } 12% { transform: rotateX(-68deg); } 14%, 56% { transform: rotateX(-71deg); animation-timing-function: cubic-bezier(.3,.9,.3,1); } 70%, 100% { transform: none; } }
 
@@ -488,3 +490,16 @@ dialog.open::backdrop { background: rgba(11,13,16,.5); backdrop-filter: blur(10p
 .ico img { object-fit: cover; } .feat-art img { width: 100%; object-fit: cover; } .feat { background: #EEF3FF; } .feat strong, .feat small { z-index: 1; }
 @media (max-width: 520px) { .doms { --ds: .66; } }
 @media (prefers-reduced-motion: reduce) { .ball, .ball-shadow, .squig { display: none; } .shp, .fell .doms u { animation: none; } .js .hero .cl { opacity: 1; } .vp { display: none; } }
+
+/* ---------- close check, 18 December ---------- */
+.card .num, .card .tlink { color: color-mix(in srgb, var(--c, var(--teal)) 48%, var(--cink, var(--ink))); }
+.p-startups .s1 { left: 34%; top: 12%; } .p-startups .s3 { right: 21%; }
+.p-universities .s1 { left: 27%; top: 13%; } .p-universities .s2 { right: 5%; top: 5%; } .p-universities .s3 { right: 33%; }
+.js .team.inview li { opacity: 0; } .js .team.inview.in li { animation: popup .8s var(--ease-spring) calc(var(--i, 0) * 130ms) both; }
+.team.inview li:nth-child(2) { --i: 1; } .team.inview li:nth-child(3) { --i: 2; } .team.inview li:nth-child(4) { --i: 3; }
+@keyframes popup { from { opacity: 0; transform: translateY(60px) scale(.7); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+.team li img { transition: transform .6s var(--ease-spring); } .team li:hover img { transform: translateY(-8px) scale(1.04); }
+@media (max-width: 640px) { .pstage.pic.p-startups > .bg { object-position: 0 50%; } .p-startups .s1 { left: 56%; top: 8%; } .pstage.pic.p-enterprise > .bg { object-position: 2% 50%; } .pstage.pic.p-institutions > .bg { object-position: 14% 50%; } .pstage.pic.p-universities > .bg { object-position: 0 50%; } .p-universities .s1 { left: 44%; } }
+@media (prefers-reduced-motion: reduce) { .js .team.inview li { opacity: 1; animation: none !important; } }
+.ask .chip, .askbox .chip, .chip { color: color-mix(in srgb, var(--c, var(--teal)) 45%, var(--cink, var(--ink))); }
+.todo .now small { color: var(--ink-2); }

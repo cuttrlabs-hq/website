@@ -1,7 +1,7 @@
 """Shared parts for the CuttrLabs site: shell, menus, footer, dialogs and repeated blocks."""
 import html
 A = "/assets/img/"
-V = "17"  # asset version: raise it when css or js changes
+V = "18"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -46,7 +46,7 @@ SHAPES = "".join(f'<img class="shp s{i}" src="{A}v2/shape-{n}.webp" alt="" width
 def picture(n, line="", shapes=True):
     """One full picture for a page hero; use-case pages add floating shapes and a Cûgent with a one-liner."""
     who = f'<div class="asks">{bot("learn", attr="data-morph")}<p>{line}</p></div>' if line else ""
-    return f'<div class="pstage pic">{im(n, cls="bg")}{SHAPES if shapes else ""}{who}</div>'
+    return f'<div class="pstage pic p-{n}">{im(n, cls="bg")}{SHAPES if shapes else ""}{who}</div>'
 def clip(k): return f'<video src="{A}v2/{k}.mp4" poster="{A}v2/{k}.webp" muted loop playsinline preload="none" width="640" height="640" aria-hidden="true"></video><button class="vp" type="button" aria-label="Pause the clip"></button>'
 def ticks(xs): return '<ul class="ticks">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
