@@ -26,3 +26,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Site search and suggested destinations (1440 px and 375 px checked).
 
 - Agentic education feature previews (1440 px and 375 px checked).
+
+- Crettel workspace and recruiter sharing (1440 px and 375 px checked).
