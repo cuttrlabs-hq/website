@@ -48,3 +48,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build Current programmes page (1440 px and 375 px checked).
 
 - Build Pricing page (1440 px and 375 px checked).
+
+- Build Institutions page (1440 px and 375 px checked).
