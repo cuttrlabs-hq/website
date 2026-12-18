@@ -1,7 +1,7 @@
 """Shared parts for the CuttrLabs site: shell, menus, footer, dialogs and repeated blocks."""
 import html
 A = "/assets/img/"
-V = "15"  # asset version: raise it when css or js changes
+V = "16"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'

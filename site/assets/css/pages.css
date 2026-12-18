@@ -415,3 +415,11 @@ dialog.open::backdrop { background: rgba(11,13,16,.5); backdrop-filter: blur(10p
 .bubble.guide .btn { margin-top: 12px; }
 .ask-deco.d1 { left: -92px; top: -58px; }
 .web text { paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+
+/* upcoming programmes: three Cugents hop in turn */
+.upc { margin-top: 44px; } .upc .bot { width: clamp(52px, 6vw, 84px); animation: hop 2.4s var(--ease) infinite; }
+.upc .bot:nth-child(2) { animation-delay: .25s; } .upc .bot:nth-child(3) { animation-delay: .5s; }
+@keyframes hop { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-20px) rotate(-5deg); } }
+.role small { font-size: .84rem; }
+@media (max-width: 640px) { .invite.t-teal .crowd { display: none; } .role span { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .upc .bot { animation: none; } }
