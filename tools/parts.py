@@ -1,7 +1,7 @@
 """Shared parts for the CuttrLabs site: shell, menus, footer, dialogs and repeated blocks."""
 import html
 A = "/assets/img/"
-V = "18"  # asset version: raise it when css or js changes
+V = "19"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -62,16 +62,17 @@ WAVE = '<span class="wave" aria-hidden="true">' + "<i></i>" * 9 + "</span>"
 W_AGENT = win("Lesson 4 · Signals", f'''{SKETCH}<p class="say me">{WAVE}&nbsp; Why does it all meet there?</p><p class="say bt">Follow one line with your finger. What does the curve do to it?</p>''')
 NODES = [(400,180,26,"teal","You"),(205,88,17,"innovate","AI film"),(80,176,14,"connect","Storyboard"),(158,296,14,"build","Shot tests"),(598,86,17,"learn","ML project"),(722,182,14,"scan","Recordings"),(622,298,14,"innovate","Mentor"),(400,46,14,"build","Course notes"),(400,318,14,"connect","Recruiter")]
 EDGES = ["0-1","1-2","1-3","0-4","4-5","0-6","0-7","0-8","4-6","4-7"]
-def web():
-    l = "".join(f'<line style="--i:{i}" pathLength="1" data-e="{e}" x1="{NODES[int(e[0])][0]}" y1="{NODES[int(e[0])][1]}" x2="{NODES[int(e[2])][0]}" y2="{NODES[int(e[2])][1]}"/>' for i, e in enumerate(EDGES))
-    g = "".join(f'<g data-n="{i}"><circle cx="{x}" cy="{y}" r="{r}" fill="var(--{c})"/><text x="{x}" y="{y+r+20}">{t}</text></g>' for i, (x, y, r, c, t) in enumerate(NODES))
-    return f'<svg class="web" viewBox="0 0 800 372" role="img" aria-label="Sample web of projects, courses and people">{l}{g}</svg>'
-W_BRAIN = win("My Crettel", web().replace('viewBox="0 0 800 372"', 'viewBox="20 0 760 372"').replace('class="web"', 'class="web mini"') + '<ul class="todo"><li class="ok">Sound classifier<small>ML project</small></li><li class="now">City film<small>Claude + Higgsfield</small></li></ul>')
+def web(tall=False):
+    N = [(round(y * .92 + 14), round(x * .92 + 10), r, c, t) for x, y, r, c, t in NODES] if tall else NODES
+    l = "".join(f'<line style="--i:{i}" pathLength="1" data-e="{e}" x1="{N[int(e[0])][0]}" y1="{N[int(e[0])][1]}" x2="{N[int(e[2])][0]}" y2="{N[int(e[2])][1]}"/>' for i, e in enumerate(EDGES))
+    g = "".join(f'<g data-n="{i}"><circle cx="{x}" cy="{y}" r="{r}" fill="var(--{c})"/><text x="{x}" y="{y+r+20}">{t}</text></g>' for i, (x, y, r, c, t) in enumerate(N))
+    return f'<svg class="web{" tall" if tall else " wide"}" viewBox="{"-30 0 432 790" if tall else "0 0 800 372"}" role="img" aria-label="Sample web of projects, courses and people">{l}{g}</svg>'
+W_BRAIN = win("My Crettel", web().replace('viewBox="0 0 800 372"', 'viewBox="20 0 760 372"').replace('class="web wide"', 'class="web mini"') + '<ul class="todo"><li class="ok">Sound classifier<small>ML project</small></li><li class="now">City film<small>Claude + Higgsfield</small></li></ul>')
 def os_view():
     def lk(c, a, b): return f'<li class="lk" style="--c:var(--{c})"><b></b><span><strong>{a}</strong><small>{b}</small></span></li>'
     def tile(t, a, b): return f'<div class="tile t-{t}"><small>{a}</small><strong>{b}</strong></div>'
     return f'''<div class="os"><div class="win-bar"><i class="dots" aria-hidden="true"></i><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel<em>Preview</em></div><div class="os-grid"><ul>{lk("learn","Sound classifier","Machine learning project")}{lk("innovate","City film","Made with Claude + Higgsfield")}{lk("build","How machines listen","Course notes")}{lk("scan","A mentor in research","How can they help?")}</ul><div class="core">{bot("learn", attr="data-morph")}</div><div class="tiles">{tile("learn","Projects","Everything you built")}{tile("build","Courses","Everything you studied")}{tile("connect","People","Who can help next")}{tile("innovate","Edu Stacks","What it proves")}</div></div></div>'''
-def web_view(): return f'<div class="os"><div class="win-bar"><i class="dots" aria-hidden="true"></i><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel · web<em>Preview</em></div><div style="padding:clamp(10px,2vw,28px)">{web()}</div></div>'
+def web_view(): return f'<div class="os"><div class="win-bar"><i class="dots" aria-hidden="true"></i><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel · web<em>Preview</em></div><div style="padding:clamp(10px,2vw,28px)">{web()}{web(True)}</div></div>'
 def brain_tabs(): return tabs(["OS view", "Web view"], [os_view(), web_view()], "Crettel views", auto=5)
 
 # ---------------------------------------------------------------- shared content

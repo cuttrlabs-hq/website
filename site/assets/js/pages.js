@@ -63,8 +63,12 @@
       }
       S.push([s[0], s[1], s[2], t, roll]); last = s;
     }
-    var T = t, LEAD = 1.9, REST = 3.2, clock = 0, prev, on = false, k = 0, w = box.offsetWidth;
-    addEventListener("resize", function () { w = box.offsetWidth; });
+    var T = t, LEAD = 1.9, REST = 3.2, clock = 0, prev, on = false, near = false, k = 0, w = box.offsetWidth;
+    /* when the picture is wider than the screen (phones), it pans to keep the ball in view */
+    var stage = box.closest(".hero-stage, .scene"), pan = 0, off = 0, room = 0;
+    function fit() { w = box.offsetWidth; off = 0; for (var p = box; p && p !== stage; p = p.offsetParent) off += p.offsetLeft; room = stage.offsetWidth; }
+    function follow(X) { if (w <= room + 2) return; var to = Math.min(-off, Math.max(room - w - off, room * .5 - off - X)); pan += (to - pan) * .045; box.style.translate = pan.toFixed(2) + "px 0"; }
+    fit(); addEventListener("resize", fit);
     function draw(x) {
       while (k < S.length - 2 && S[k + 1][3] < x) k++;
       var a = S[k], b = S[k + 1], u = Math.min(1, Math.max(0, (x - a[3]) / (b[3] - a[3] || 1))), m = w / 2576, at = function (i) { return a[i] + (b[i] - a[i]) * u; };
@@ -72,6 +76,7 @@
       ball.style.opacity = Math.max(0, o); sh.style.opacity = Math.max(0, o * .9);
       ball.style.transform = "translate(" + (X - B / 2).toFixed(2) + "px," + (Y - r * .86 - B / 2).toFixed(2) + "px) scale(" + (r * 2 / B).toFixed(4) + ")";
       sh.style.transform = "translate(" + (X - w * .0145 + r * .3).toFixed(2) + "px," + (Y - w * .0056).toFixed(2) + "px) scale(" + (r * 2 / B).toFixed(4) + ")";
+      follow(X);
       skin.style.transform = "rotate(" + (at(4) * 57.3 % 360).toFixed(1) + "deg)";
     }
     function loop(now) {
@@ -79,10 +84,11 @@
       if (prev !== undefined) clock += Math.min(now - prev, 50) / 1000;
       prev = now;
       if (clock > LEAD + T + REST) { clock = 0; k = 0; sq.classList.remove("go"); void sq.getBoundingClientRect(); sq.classList.add("go"); }
-      if (clock > LEAD) draw(clock - LEAD);
+      if (clock > LEAD && k === 0 && !near) clock = LEAD; /* the ball waits until the track is properly on screen */
+      if (clock > LEAD) draw(clock - LEAD); else follow(0);
       requestAnimationFrame(loop);
     }
-    setTimeout(function () { sq.classList.add("go"); seen([box.parentNode], function (el, v) { var was = on; on = v; if (v && !was) requestAnimationFrame(loop); }, { threshold: .05 }); }, 1500);
+    setTimeout(function () { sq.classList.add("go"); seen([box.parentNode], function (el, v) { var was = on; on = v; if (v && !was) requestAnimationFrame(loop); }, { threshold: .05 }); seen([stage], function (el, v) { near = v; }, { threshold: .4 }); }, 1500);
   });
 
   /* ---------- pictures: shapes and clouds shift gently with the pointer ---------- */

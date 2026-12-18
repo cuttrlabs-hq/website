@@ -66,3 +66,5 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 - Still to do: Safari and a real phone, references from Mahesh.
 - Founders to confirm: the "CuttrTalkX launched in India" line (no date given), short bios for the team.
 - Question for the founders: what should the Catalyst page say? It is in the scope but has no content, so it is not built.
+- Also checked: every tab, the three menus, the letter, search, the phone menu and the waitlist screens. Fixed: share image rebuilt, phones pan to follow the ball, the Crettel map has a tall phone version, menu picture fills its card. The ball waits until the track is on screen.
+- Founders also to confirm: what the Catalyst page should say.
