@@ -24,3 +24,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Interactive Learnology preview (1440 px and 375 px checked).
 
 - Site search and suggested destinations (1440 px and 375 px checked).
+
+- Agentic education feature previews (1440 px and 375 px checked).
