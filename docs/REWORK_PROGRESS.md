@@ -42,3 +42,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build Cugents page (1440 px and 375 px checked).
 
 - Build Crettel page (1440 px and 375 px checked).
+
+- Build Cucomm page (1440 px and 375 px checked).
