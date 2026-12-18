@@ -28,3 +28,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Agentic education feature previews (1440 px and 375 px checked).
 
 - Crettel workspace and recruiter sharing (1440 px and 375 px checked).
+
+- Edu Stacks capability badges (1440 px and 375 px checked).
