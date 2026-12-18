@@ -201,7 +201,7 @@ async function updateCount() {
       "Waitlist total including the starting offset",
     );
   } catch {
-    count(config.countOffset, "Starting offset · live count unavailable");
+    count(config.countOffset, "Join the waitlist early");
   }
 }
 if (clock) {
