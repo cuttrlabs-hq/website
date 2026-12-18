@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://cuttrlabs.com/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/css/studio.css?v=68b8c113">
+<link rel="stylesheet" href="/assets/css/clay.css?v=2">
 <script defer src="/assets/js/studio.js?v=5e9b836f">
 </script>
 <meta property="og:title" content="Scan, Select, Learn, Build · CûttrLabs">
@@ -171,20 +172,26 @@
 <em>Founders, Cuttr Labs</em>
 </p>
 </dialog>
-<section class="hero">
+<section class="hero clay">
+<div class="scene" aria-hidden="true">
+<img class="land" src="/assets/img/art/hero-landscape.webp" alt="" fetchpriority="high">
+<i class="ball"></i>
+</div>
+<img class="float f1" src="/assets/img/art/float-trio.webp" alt="">
+<img class="float f2" src="/assets/img/art/float-duo.webp" alt="">
 <div class="wrap">
+<div>
 <p class="kicker">CûttrLabs · Learning studio</p>
-<h1>Scan, Select,<br>
-<em>Learn, Build.</em>
-</h1>
+<h1>Scan, Select,<br><em>Learn, Build.</em></h1>
+</div>
+<div class="side">
 <p class="lead">Follow a question from your first lesson to a project you can put your name on.</p>
 <div class="actions">
-<a href="/waitlist/" class="btn">Join the waitlist</a>
-<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+<a href="/waitlist/" class="btn lime">Join the waitlist →</a>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call →</a>
 </div>
 </div>
-<i class="orb" aria-hidden="true">
-</i>
+</div>
 </section>
 <div class="strip" aria-label="Curriculum contexts">
 <small>Across curricula</small> CBSE <span>ICSE / ISC</span> IB <span>Cambridge IGCSE</span>
@@ -259,8 +266,8 @@
 <section class="section">
 <div class="wrap">
 <p class="kicker">Explore</p>
-<h2>Where would you like to go?</h2>
-<button class="search-wide" data-search>Search the studio <span>⌘ / Ctrl K</span>
+<h2>What do you want to build?</h2>
+<button class="search-wide prompt" data-search>“Take me to the music programme…” <span>⌘ / Ctrl K</span>
 </button>
 <div class="chips">
 <button data-search="Music">Music</button>
@@ -269,69 +276,33 @@
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section webapp">
 <div class="wrap">
 <p class="kicker">The web app · Planned for 2027</p>
 <h2>Be part of pioneering agentic education.</h2>
-<p>Socratic tutors ask you to make a prediction, test it and explain what changed.</p>
-<div data-switch="0">
-<div class="tabs">
-<button data-index="0" aria-pressed="true">Agents</button>
-<button data-index="1" aria-pressed="false">Brain</button>
-<button data-index="2" aria-pressed="false">Learnology</button>
-<button data-index="3" aria-pressed="false">Community</button>
-</div>
-<div class="panel sky" >
-<div class="panel-inner">
-<div>
-<h3>Circle the part that puzzles you.</h3>
-<p>Select an area, ask by voice and work through a drawing step by step. Custom agents are planned as a paid extra.</p>
-<a href="/cugents/" class="">Explore Cugents</a>
-</div>
-<div>
-<img class="art" src="/assets/img/art/buddy.webp" alt="" loading="lazy">
-</div>
-</div>
-</div>
-<div class="panel rose" hidden>
-<div class="panel-inner">
-<div>
-<h3>Gather the evidence behind a project.</h3>
-<p>Connect materials, experiments and skills in a project workspace.</p>
-<a href="/crettel/" class="">Explore Crettel</a>
-</div>
-<div>
-<img class="art" src="/assets/img/art/brain.webp" alt="" loading="lazy">
-</div>
-</div>
-</div>
-<div class="panel leaf" hidden>
-<div class="panel-inner">
-<div>
-<h3>Choose your next challenge.</h3>
-<p>Move between lessons, guided projects and open challenges.</p>
-<a href="/learnology/" class="">Explore Learnology</a>
-</div>
-<div>
-<img class="art" src="/assets/img/art/learn-apple.webp" alt="" loading="lazy">
-</div>
-</div>
-</div>
-<div class="panel violet" hidden>
-<div class="panel-inner">
-<div>
-<h3>Build alongside other learners.</h3>
-<p>Find competitions, internships and people to build with.</p>
-<a href="/cucomm/" class="">Explore Cucomm</a>
-</div>
-<div>
-<img class="art" src="/assets/img/art/innovate-magnet.webp" alt="" loading="lazy">
-</div>
-</div>
-</div>
-</div>
-<div class="actions">
-<a href="/waitlist/" class="btn">Join the waitlist</a>
+<p class="sub">Socratic tutors ask you to make a prediction, test it and explain what changed.</p>
+<nav class="pills" aria-label="Web app features"><a href="#f-agents">Agents</a><a href="#f-brain">Brain</a><a href="#f-learnology">Learnology</a><a href="#f-community">Community</a></nav>
+<div class="stackcards">
+<article class="fcard t-blue" id="f-agents">
+<div class="ftext"><span class="tag">Agents</span><h3>Circle the part that puzzles you.</h3><p>Select an area, ask by voice and work through a drawing step by step. Custom agents are planned as a paid extra.</p>
+<div class="actions"><a class="btn" href="/waitlist/">Join the waitlist →</a><a class="more" href="/cugents/">Explore Cugents</a></div></div>
+<div class="fart"><img src="/assets/img/art/buddy.webp" alt="A blue sponge tutor character" loading="lazy"></div>
+</article>
+<article class="fcard t-peach" id="f-brain">
+<div class="ftext"><span class="tag">Brain</span><h3>Gather the evidence behind a project.</h3><p>Connect materials, experiments and skills in a project workspace.</p>
+<div class="actions"><a class="btn" href="/waitlist/">Join the waitlist →</a><a class="more" href="/crettel/">Explore Crettel</a></div></div>
+<div class="fart"><img src="/assets/img/art/brain-garden.webp" alt="A clay brain in a garden" loading="lazy"></div>
+</article>
+<article class="fcard t-lime" id="f-learnology">
+<div class="ftext"><span class="tag">Learnology</span><h3>Choose your next challenge.</h3><p>Move between lessons, guided projects and open challenges.</p>
+<div class="actions"><a class="btn" href="/waitlist/">Join the waitlist →</a><a class="more" href="/learnology/">Explore Learnology</a></div></div>
+<div class="fart"><img src="/assets/img/art/learn-apple.webp" alt="A clay apple" loading="lazy"></div>
+</article>
+<article class="fcard t-pink" id="f-community">
+<div class="ftext"><span class="tag">Community</span><h3>Build alongside other learners.</h3><p>Find competitions, internships and people to build with.</p>
+<div class="actions"><a class="btn" href="/waitlist/">Join the waitlist →</a><a class="more" href="/cucomm/">Explore Cucomm</a></div></div>
+<div class="fart"><img src="/assets/img/art/innovate-magnet.webp" alt="A clay magnet" loading="lazy"></div>
+</article>
 </div>
 </div>
 </section>
@@ -440,16 +411,7 @@
 <div class="wrap">
 <p class="kicker">Build with us</p>
 <h2>See where one question leads.</h2>
-<div class="domino" aria-hidden="true">
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
-</div>
+<div class="domino" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><b></b></div>
 <div class="actions">
 <a href="/cugents/" class="btn">Explore our agents</a>
 <a href="/waitlist/" class="btn">Join the revolution</a>
