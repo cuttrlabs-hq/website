@@ -36,3 +36,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Founders story (1440 px and 375 px checked).
 
 - FAQ, Ask away, waitlist counter and footer (1440 px and 375 px checked).
+
+- Build Learnology page (1440 px and 375 px checked).
