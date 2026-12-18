@@ -83,7 +83,7 @@
       });
       b.addEventListener("click", function () { current === b.dataset.menu ? hide() : show(b.dataset.menu); });
     });
-    $$(".nl.soon", links).forEach(function (a) { a.addEventListener("pointerenter", function () { clearTimeout(openT); moveGlow(a); }); });
+    $$("a.nl", links).forEach(function (a) { a.addEventListener("pointerenter", function () { clearTimeout(openT); if (current) hide(); moveGlow(a); }); });
     function leave() { clearTimeout(openT); closeT = setTimeout(hide, 240); }
     function stay() { clearTimeout(closeT); }
     links.addEventListener("pointerleave", function () { clearTimeout(openT); if (current) leave(); else moveGlow(null); });
@@ -100,16 +100,16 @@
   }
 
   /* ---------- split headlines into masked words ---------- */
-  $$(".sec-head h2, .final h2").forEach(function (h) { h.classList.add("split"); });
+  $$(".sec-head h2, .final h2, .phero h1, .two h2, .talent h2, .origin h2").forEach(function (h) { h.classList.add("split"); });
   $$(".split").forEach(function (el) {
     var i = 0;
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (n) {
         if (n.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
+          n.textContent.split(/([ \n\t]+)/).forEach(function (part) {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            if (/^[ \n\t]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             var w = document.createElement("span"); w.className = "w";
             var s = document.createElement("span"); s.textContent = part; s.style.setProperty("--i", i++);
             w.appendChild(s); frag.appendChild(w);
@@ -122,13 +122,24 @@
     })(el);
   });
 
+  /* keep punctuation on the same line as the italic word before it */
+  $$(".split .serif-i").forEach(function (e) {
+    var n = e.nextSibling;
+    if (!n || n.nodeType !== 1 || !n.classList.contains("w")) return;
+    var k = document.createElement("span"); k.style.whiteSpace = "nowrap"; e.parentNode.insertBefore(k, e); k.appendChild(e); k.appendChild(n);
+  });
+
   /* ---------- reveal on scroll ---------- */
-  var targets = $$(".reveal, .feature, .split:not(#hero-title)");
+  var targets = $$(".reveal, .feature, .split:not(#hero-title):not(.phero h1), .stage");
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     targets.forEach(function (t) { io.observe(t); });
+    /* safety net: whatever was scrolled past too quickly still appears */
+    var idle; addEventListener("scroll", function () { clearTimeout(idle); idle = setTimeout(function () {
+      targets = targets.filter(function (t) { if (t.classList.contains("in")) return false; if (t.getBoundingClientRect().top < innerHeight * .9) { t.classList.add("in"); io.unobserve(t); return false; } return true; });
+    }, 140); }, { passive: true });
   } else { targets.forEach(function (t) { t.classList.add("in"); }); }
 
   /* ---------- hero: entrance, scroll camera, pointer depth ---------- */
@@ -167,7 +178,7 @@
   /* ---------- ask a Cûgent: typewriter placeholder + Socratic reply ---------- */
   var ta = $("#ask-q"), form = $(".askbox"), thread = $(".ask-thread");
   if (ta && form) {
-    var qs = ["Why does a satellite dish curve?", "How do rockets steer in space?", "Could I build a robot that waters plants?", "What would a city with no traffic look like?", "How do I turn my idea into a startup?"];
+    var qs = ["A robot that waters plants", "A talk about my city", "A song with my class", "A film made with AI", "A startup from my idea"];
     var qi = 0, ci = 0, del = false;
     if (!reduce) (function type() {
       if (document.activeElement === ta || ta.value) { setTimeout(type, 600); return; }
@@ -182,9 +193,9 @@
     $$(".chip", form).forEach(function (c) { c.addEventListener("click", function () { ta.value = c.textContent; ta.focus(); }); });
     ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.submit(); } });
     var replies = [
-      "Good question. Before I answer, what's your first guess, and why?",
-      "Let's think it through together. What do you already know that might help here?",
-      "I love that one. If you had to test your idea this week, what would you try first?"
+      "Good place to start. What would the very first version need to do?",
+      "Let's think it through together. What do you already know that could help?",
+      "I like that one. If you had to test it this week, what would you try first?"
     ];
     var ri = 0;
     form.addEventListener("submit", function (e) {
@@ -192,18 +203,18 @@
       var q = ta.value.trim() || qs[qi];
       thread.innerHTML = "";
       var me = document.createElement("p"); me.className = "bubble me"; me.textContent = q; thread.appendChild(me);
-      var bot = document.createElement("div"); bot.className = "bubble bot"; bot.innerHTML = '<b>Cûgent</b><span class="typing"><i></i><i></i><i></i></span>';
+      var bot = document.createElement("div"); bot.className = "bubble guide"; bot.innerHTML = '<b>Cûgent · preview</b><span class="typing"><i></i><i></i><i></i></span>';
       setTimeout(function () { thread.appendChild(bot); }, 250);
       setTimeout(function () {
-        bot.innerHTML = '<b>Cûgent</b>';
+        bot.innerHTML = '<b>Cûgent · preview</b>';
         var t = document.createElement("span"); bot.appendChild(t);
         var msg = replies[ri++ % replies.length], k = 0;
         (function w() {
           t.textContent = msg.slice(0, ++k);
           if (k < msg.length) setTimeout(w, reduce ? 0 : 18);
           else {
-            var a = document.createElement("a"); a.className = "btn btn-ink"; a.href = "/waitlist/";
-            a.innerHTML = 'Keep going in the beta <span class="arr" aria-hidden="true">→</span>';
+            var hit = window.cuttrFind && window.cuttrFind(q), a = document.createElement("a"); a.className = "btn btn-ink"; a.href = hit ? hit.href : "/waitlist/";
+            a.innerHTML = (hit ? "Take me to " + hit.name : "Join the waitlist") + ' <span class="arr" aria-hidden="true">→</span>';
             bot.appendChild(document.createElement("br")); bot.appendChild(a);
           }
         })();
@@ -221,7 +232,7 @@
       });
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
-    $$(".feature, .step, .prog, .stacks li").forEach(function (c) {
+    $$(".feature, .step, .prog, .stacks li, .card").forEach(function (c) {
       c.classList.add("lit");
       c.addEventListener("pointermove", function (e) {
         var r = c.getBoundingClientRect();

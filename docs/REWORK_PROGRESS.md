@@ -1,45 +1,59 @@
 # December website rework
 
-**Status:** The static review site is implemented on `rework-2026-12`. Serve `site/` as the web root. The branch is ready for design and content review. The next implementation step is connecting approved server services.
+**Status (18 Dec 2026):** rebuilt from the beta site on branch `rework-2026-12`, ready for design and content review. `main` and `beta` are untouched.
 
-## Delivered
+## What changed in this round
 
-- **Landing and navigation** — Three school announcements with founder letters and call requests, the generated studio landscape with ball motion, curriculum strip, rotating Learnology previews, searchable page directory with Cmd/Ctrl+K, product previews, Crettel outline and connection views, recruiter invitation, nine documented Edu Stacks, domino CTA, founder story, six FAQs and flip-clock CTA. Users can pause rotating views. Reduced motion is respected.
-- **Product** — `/learnology/`, `/cugents/`, `/crettel/`, `/cucomm/` and `/current-programmes/`. Interactive examples use sample content. The Cugent responds to the pointer and clicks. Crettel includes five audience perspectives. The programme directory separates current institutional offerings from upcoming plans.
-- **Pricing** — School and individual views, custom quotes for the three current programmes, and coming-soon Basic, Architect and Innovator plans. The future-programme calculator uses clearly labelled invented rates for students, hours and credits.
-- **Use cases** — Institutions, Enterprise, Start-ups and Universities each have a page and talent-network waitlist entry points. Institutions can assemble a sample brief using a selected notebook context. University and Industry Leader programmes are marked coming soon.
-- **Company** — About, Careers, Contact and Press. About includes the existing team portraits. Careers includes fifteen provisional roles and a team filter. The founder form at `/careers/admin/` previews a draft in memory. Contact opens an email draft or the existing call-request form.
-- **Waitlist and discovery** — Preserved Netlify Forms registration, field names, conditional questions, referrals and call intent. Updated the programme choices and future-plan labels. Updated the sitemap, site directory, search aliases, social preview metadata and structured organisation data. The static site uses the existing Netlify configuration.
+The first version replaced the beta's design with a new one and lost its logo, fonts and motion. This version starts from the beta code again:
 
-## Backend handoff
+- `tokens.css` and `site.css` are the beta files, unchanged. `site.js` is the beta file with small additions.
+- New parts live in `pages.css` and `pages.js`, using the beta's colours and timing.
+- Pages are generated: edit `tools/parts.py` (menu, footer, shared blocks) or `tools/build.py` (page copy), then run `python3 tools/build.py`. The waitlist page is kept by hand. Nothing in `tools/` is published.
+- Raise `V` in `tools/parts.py` whenever CSS or JS changes.
 
-The adapters in `site/assets/js/studio.js` are disabled until their endpoints are configured. Keep credentials server-side.
+## Reference map
 
-| Feature | Front end | Required service |
+| Section | Base | Meeting reference (idea only, no copied art, wording or code) |
 | --- | --- | --- |
-| Ask away | Accepts a question, handles unavailable service and expands long answers | POST `{question}`, return `{answer}` from approved public documents. Supply a server-side OpenRouter key, retrieval and rate limits. |
-| AI page finder | Local directory and natural-language keyword matching work now. Configuring the endpoint enables the AI control. | POST `{query}`, return `{path}` from the public page directory. The client accepts listed destinations only. |
-| Shared counter | One `countOffset` value, set to 750. With no service, the display identifies the offset and says the live count is unavailable. | GET `{count}` as a nonnegative integer from confirmed, deduplicated waitlist submissions. Exclude the display offset and all personal data. The client refreshes every minute. |
-| Founder jobs | Non-indexed local draft form. Drafts clear on reload. Public listings are static. | Founder authentication, server authorization and validation, persistent listings and publication workflow. |
+| Logo, fonts, colours, menu, hero, marquee, ask box, sticky cards, Edu Stacks, origin, footer | Beta site | none |
+| Three programme letters | new | Arc: black banner that opens a letter |
+| Ball on the stairs | Beta hero art | Clay: ball travelling through a 3D scene |
+| Product menu picture | Beta menu | Aside: picture follows the row |
+| Learnology tabs | Beta stage cards | Clay: tabs that recolour the panel. NextWork: project steps |
+| Crettel OS and web views | new | Notion: one workspace. Obsidian: graph view |
+| Cugent characters | new | Grok bots: simple shapes with eyes that follow |
+| Circle and ask | new | heyclicky: screen context, voice, background tasks |
+| Dominoes, calculator, search | new | Clay |
+| About circles, four hiring steps | new | Clay company pages |
 
-## Artwork and defaults
+Type: the brief mentions Arc typography. The site keeps the beta's fonts (Inter Tight, Inter, Playfair Display, JetBrains Mono). Changing them is one edit in `tokens.css` plus the font link in `tools/parts.py`.
 
-Generated and optimized four original WebP assets under `site/assets/img/art/`. `studio.webp` is the sculptural hero, `buddy.webp` the Cugent, `programme-stills.webp` the speaking/music/coding triptych, and `field-recorder.webp` the Learnology course cover. Programme stills are illustrative. Existing team photographs, brochure imagery and nine named badges were retained.
+## Placeholders to replace
 
-The curriculum strip uses names in type. Partner logos, programme videos, the remainder of the Edu Stack list, approved social links, benefits, compensation, equity and verified job arrangements are pending. Programme duration is agreed with the institution on a call. The page gives an email-draft action for enquiries and uses the waitlist form to request a call.
+- Waitlist counter shows 750, labelled "goes live at launch". It is not a real count.
+- "Ask away" says live answers arrive with the web app and gives the email address.
+- Product windows are sample content marked "Preview" or "Sample".
+- Basic, Architect and Innovator features come from the brochure plans and need confirming.
+- Programme photos are illustrative.
 
-## Verification
+## Server work still needed
 
-- Checked every new page in headless Chrome at 1440 px and 375 px, including switchers, search, runtime errors and horizontal overflow. Also checked the retained waitlist, privacy and 404 pages at both widths.
-- Reviewed landing screenshots at both widths and adjusted the mobile image crop and text placement.
-- Exercised the three letters, FAQ fallback, counter preview, calculator, project builder, founder draft form, Cugent and full school call-request journey locally at both widths. The journey used the local preview path and verified the recorded intent, programme and meeting request.
-- Checked local links, asset references and fragments across all nineteen HTML files. No live registration or external contact message was sent.
-- Opened the available live references. Hover checks succeeded on Arc, Clay, Notion, Obsidian, Kinso, Grok, NextWork and heyclicky. The secondary Kinso and Mercor pages opened, but the selected hover target did not resolve. The supplied scope has no Aside URL.
+Endpoints are set in `config` at the top of `pages.js`. Keep keys on the server.
 
-## Questions for Goutham and next steps
+| Feature | Required service |
+| --- | --- |
+| Ask away | POST `{question}`, return `{answer}` from approved documents, with rate limits |
+| Counter | GET `{count}` of confirmed waitlist entries. `countOffset` is added on the page |
+| Search with AI | Not connected. Keyword search works now |
+| Founder jobs | Sign-in, storage and publishing. `/careers/admin/` keeps drafts on the page only |
 
-1. Confirm the names of the three Learnology workspaces, final programme features and durations, gamification details, and remaining Edu Stacks.
-2. Supply approved brand assets, usable partner logos, programme footage, social profile URLs, the Aside reference and the flip-clock reel.
-3. Confirm approved jobs, salary and equity ranges, work arrangements, benefits, press guidance, launch milestones and privacy wording. Approve or replace provisional copy before publication.
-4. Choose the owner of the waitlist count service, the approved FAQ documents and the founder identity provider. Connect the services and test them on an authorized preview deployment.
-5. Review the branch before deciding on any merge or deployment.
+## Files no longer used
+
+Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `ballrun.js`, `workspaces.js`, and the images in `assets/img/clay/` and `assets/img/run/`, plus `buddy.webp`.
+
+## Questions for the founders
+
+1. Final names of the three Learnology blocks, programme features, and the rest of the Edu Stacks list (nine of about fourteen are here).
+2. Brand guidelines, partner logos, programme videos, social links, the Aside link and the flip-clock reel.
+3. Jobs, salary and equity ranges, benefits, and the privacy wording.
+4. Company name: the privacy page says "CuttrLabs Pte. Ltd.", the footer says "Cuttr Labs Private Limited" as asked. Which is right?
