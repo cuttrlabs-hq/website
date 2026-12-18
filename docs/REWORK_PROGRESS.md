@@ -52,3 +52,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build Institutions page (1440 px and 375 px checked).
 
 - Build Enterprise page (1440 px and 375 px checked).
+
+- Build Start-ups page (1440 px and 375 px checked).
