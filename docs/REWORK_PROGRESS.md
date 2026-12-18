@@ -60,3 +60,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build About page (1440 px and 375 px checked).
 
 - Build Careers page (1440 px and 375 px checked).
+
+- Add founder job draft preview (1440 px and 375 px checked).
