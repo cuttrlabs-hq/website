@@ -66,3 +66,9 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Build Contact page (1440 px and 375 px checked).
 
 - Build Press page (1440 px and 375 px checked).
+
+## Studio artwork and visual review
+
+Generated the sculptural studio landscape, porous blue Cugent, illustrative three-programme photographic strip and field recorder course cover. Optimized all four locally as WebP. The programme stills are illustrations, not documentary footage. The original team photos and nine named capability badges come from the existing site.
+
+Reviewed desktop and mobile landing screenshots, adjusted the mobile hero crop and enriched the Learnology and Crettel workspace previews. The FAQ adapter can expand a long document-grounded answer once its endpoint is connected.

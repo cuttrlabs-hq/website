@@ -94,6 +94,8 @@ if (clock) { updateCount(); if (config.countEndpoint) setInterval(updateCount, 6
 document.querySelectorAll('[data-ask]').forEach(form => form.onsubmit = async event => {
   event.preventDefault();
   const out = form.querySelector('output');
+  form.querySelector('[data-expand]')?.remove();
+  out.classList.remove('folded');
   if (!config.faqEndpoint) { out.textContent = 'Ask away is coming soon. The questions above cover the current programmes and waitlist.'; return; }
   const button = form.querySelector('button'); button.disabled = true;
   try {
@@ -102,6 +104,17 @@ document.querySelectorAll('[data-ask]').forEach(form => form.onsubmit = async ev
     const { answer } = await r.json();
     if (typeof answer !== 'string' || !answer.trim()) throw Error();
     out.textContent = answer;
+    out.classList.add('folded');
+    if (out.scrollHeight > out.clientHeight) {
+      const more = document.createElement('button');
+      more.type = 'button'; more.textContent = 'Read full answer'; more.dataset.expand = '';
+      more.onclick = () => {
+        const folded = out.classList.toggle('folded');
+        more.textContent = folded ? 'Read full answer' : 'Show less';
+        more.setAttribute('aria-expanded', String(!folded));
+      };
+      more.setAttribute('aria-expanded','false'); out.after(more);
+    }
   } catch { out.textContent = 'Answers are unavailable. Please try again later.'; }
   finally { button.disabled = false; }
 });
