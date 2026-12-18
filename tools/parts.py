@@ -1,7 +1,7 @@
 """Shared parts for the CuttrLabs site: shell, menus, footer, dialogs and repeated blocks."""
 import html
 A = "/assets/img/"
-V = "16"  # asset version: raise it when css or js changes
+V = "17"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -26,19 +26,33 @@ def tabs(items, panes, label, auto=0, left=False, attrs=None, cls=""):
     return f'<div class="sw {cls}{" auto" if auto else ""}" style="--t:{auto or 5}s">{seg}<div class="panes">{p}</div></div>'
 def win(title, body, tag="Preview", icon=True):
     ic = f'<img src="{A}art/brain.webp" alt="" width="22" height="17">' if icon else ""
-    return f'<div class="win"><div class="win-bar">{ic}{title}<em>{tag}</em></div><div class="win-body">{body}</div></div>'
-def stage(tone, tag, title, text, art, link, i=None, ui=True, extra=""):
+    return f'<div class="win"><div class="win-bar"><i class="dots" aria-hidden="true"></i>{ic}{title}<em>{tag}</em></div><div class="win-body">{body}</div></div>'
+def stage(tone, tag, title, text, art, link, i=None, ui=True, extra="", skin=""):
     t, href = link
-    return f'''<article class="stage t-{tone}{f" i{i}" if i is not None else ""}"><div class="stage-copy"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p>{extra}<a class="btn btn-color" href="{href}">{t} <span class="arr" aria-hidden="true">→</span></a></div><div class="stage-art{" ui" if ui else ""}">{art}</div></article>'''
+    return f'''<article class="stage t-{tone}{f" i{i}" if i is not None else ""}"><div class="stage-copy"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p>{extra}<a class="btn btn-color" href="{href}">{t} <span class="arr" aria-hidden="true">→</span></a></div><div class="stage-art{" ui" if ui else ""}{" " + skin if skin else ""}">{art}</div></article>'''
 def phero(eyebrow, title, lead, visual, cta=True):
     return f'<section class="phero"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="lead">{lead}</p>{ctas() if cta else ""}{visual}</div></section>'
 def card(tone, title, text, num="", link="", soft=False, body=""):
     return f'<article class="card reveal t-{tone}{" soft" if soft else ""}">' + (f'<p class="num">{num}</p>' if num else '') + f'<h3>{title}</h3><p>{text}</p>{body}' + (f'<p class="foot-link"><a class="tlink" href="{link[1]}">{link[0]}</a></p>' if link else '') + '</article>'
+# ---------------------------------------------------------------- the painted landscape: squiggle, clouds, then the ball
+SQUIG = "M2060 330 C1990 110 1800 40 1745 160 S1800 345 1650 300 1500 40 1370 110 1400 330 1260 320 1130 60 1000 90 1010 300 880 280 780 60 650 100 640 300 500 270 420 90 300 130 170 350 0 392"
+def land(eager=False):
+    ld = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'''<div class="land-breathe"><svg class="squig" viewBox="0 0 2576 1449"><path pathLength="1" d="{SQUIG}"/><path class="dry" pathLength="1" d="{SQUIG}"/></svg><img class="hero-land" src="{A}v2/land.webp" srcset="{A}v2/land-1400.webp 1400w, {A}v2/land.webp 2400w" sizes="(max-width: 700px) 175vw, max(1300px, 100vw)" alt="" width="2400" height="1350" {ld}><span class="ball-shadow"></span><span class="ball"><i></i></span><img class="arch-leg" src="{A}v2/arch-leg.webp" alt="" width="90" height="279"></div>'''
+def clouds(): return "".join(f'<img class="cl c{i}" src="{A}v2/cloud-{k}.webp" alt="" width="{w}" height="{h}" data-depth="{d}">' for i, k, w, h, d in ((1,"a",620,285,.35),(2,"b",420,262,.25),(3,"a",620,285,.45)))
+def scene(): return f'<div class="pstage scene" aria-hidden="true"><div class="sky"></div>{clouds()}{land()}</div>'
+def im(n, alt="", cls=""): return f'<img class="{cls}" src="{A}v2/{n}-1000.webp" srcset="{A}v2/{n}-1000.webp 1000w, {A}v2/{n}.webp 2000w" sizes="(max-width: 1200px) 100vw, 1200px" alt="{alt}" width="2000" height="1125">'
+SHAPES = "".join(f'<img class="shp s{i}" src="{A}v2/shape-{n}.webp" alt="" width="300" height="300" data-depth="{d}">' for i, (n, d) in enumerate((("ball",1.4),("diamond",.9),("pyramid",1.8),("cube",1.1)), 1))
+def picture(n, line="", shapes=True):
+    """One full picture for a page hero; use-case pages add floating shapes and a Cûgent with a one-liner."""
+    who = f'<div class="asks">{bot("learn", attr="data-morph")}<p>{line}</p></div>' if line else ""
+    return f'<div class="pstage pic">{im(n, cls="bg")}{SHAPES if shapes else ""}{who}</div>'
+def clip(k): return f'<video src="{A}v2/{k}.mp4" poster="{A}v2/{k}.webp" muted loop playsinline preload="none" width="640" height="640" aria-hidden="true"></video><button class="vp" type="button" aria-label="Pause the clip"></button>'
 def ticks(xs): return '<ul class="ticks">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
 # ---------------------------------------------------------------- product windows
-W_LEARN = win("Continue watching", f'''<div class="cover"><img src="{A}art/build-dish.webp" alt="" loading="lazy"><div><small>Season 1 · Episode 3</small>How machines listen</div><span class="play" aria-hidden="true"></span></div><div class="meter" style="--v:62%"><i></i></div>
-<div class="eps"><div><img src="{A}art/learn-apple.webp" alt="" loading="lazy">Why things fall</div><div><img src="{A}art/innovate-magnet.webp" alt="" loading="lazy">Invisible forces</div><div><img src="{A}art/field-recorder.webp" alt="" loading="lazy">Record your street</div></div>''')
+W_LEARN = win("Continue watching", f'''<div class="cover"><img src="{A}v2/listen-1000.webp" alt="" loading="lazy"><div><small>Season 1 · Episode 3</small>How machines listen</div><span class="play" aria-hidden="true"></span></div><div class="meter" style="--v:62%"><i></i></div>
+<div class="eps"><div><img src="{A}v2/learn.webp" alt="" loading="lazy">Why stars move</div><div><img src="{A}v2/innovate.webp" alt="" loading="lazy">How wings lift</div><div><img src="{A}v2/build.webp" alt="" loading="lazy">Why arches stand</div></div>''')
 W_BUILD = win("Build a sound classifier", '''<div class="meter" style="--v:58%"><i></i></div><ul class="todo"><li class="ok">Record three everyday sounds<small>Done</small></li><li class="ok">Label every clip<small>Done</small></li><li class="now">Train it, then try to fool it<small>Step 3 of 5</small></li><li>Explain one mistake it made</li><li>Save the certificate to Crettel</li></ul>''')
 W_INNOVATE = win("Open challenges", f'''<div class="post">{bot("scan","r-sq")}<div><strong>Sound of my city</strong><p>Map the noises of one street and pitch a fix.</p><div class="tagrow"><span>Team of 3</span><span>Showcase prize</span><span>18 applied</span></div></div></div>
 <div class="post">{bot("connect","r-arch",n=2)}<div><strong>First classifier published</strong><p>“It still thinks my dog is a tractor.”</p><div class="meta">Achievement · just now</div></div></div>
@@ -56,17 +70,17 @@ W_BRAIN = win("My Crettel", web().replace('viewBox="0 0 800 372"', 'viewBox="20 
 def os_view():
     def lk(c, a, b): return f'<li class="lk" style="--c:var(--{c})"><b></b><span><strong>{a}</strong><small>{b}</small></span></li>'
     def tile(t, a, b): return f'<div class="tile t-{t}"><small>{a}</small><strong>{b}</strong></div>'
-    return f'''<div class="os"><div class="win-bar"><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel<em>Preview</em></div><div class="os-grid"><ul>{lk("learn","Sound classifier","Machine learning project")}{lk("innovate","City film","Made with Claude + Higgsfield")}{lk("build","How machines listen","Course notes")}{lk("scan","A mentor in research","How can they help?")}</ul><div class="core">{bot("learn", attr="data-morph")}</div><div class="tiles">{tile("learn","Projects","Everything you built")}{tile("build","Courses","Everything you studied")}{tile("connect","People","Who can help next")}{tile("innovate","Edu Stacks","What it proves")}</div></div></div>'''
-def web_view(): return f'<div class="os"><div class="win-bar"><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel · web<em>Preview</em></div><div style="padding:clamp(10px,2vw,28px)">{web()}</div></div>'
+    return f'''<div class="os"><div class="win-bar"><i class="dots" aria-hidden="true"></i><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel<em>Preview</em></div><div class="os-grid"><ul>{lk("learn","Sound classifier","Machine learning project")}{lk("innovate","City film","Made with Claude + Higgsfield")}{lk("build","How machines listen","Course notes")}{lk("scan","A mentor in research","How can they help?")}</ul><div class="core">{bot("learn", attr="data-morph")}</div><div class="tiles">{tile("learn","Projects","Everything you built")}{tile("build","Courses","Everything you studied")}{tile("connect","People","Who can help next")}{tile("innovate","Edu Stacks","What it proves")}</div></div></div>'''
+def web_view(): return f'<div class="os"><div class="win-bar"><i class="dots" aria-hidden="true"></i><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel · web<em>Preview</em></div><div style="padding:clamp(10px,2vw,28px)">{web()}</div></div>'
 def brain_tabs(): return tabs(["OS view", "Web view"], [os_view(), web_view()], "Crettel views", auto=5)
 
 # ---------------------------------------------------------------- shared content
 PROGS = {
- "cuttrtalkx": dict(n="CuttrTalkX", line="Our flagship speaking programme.", lead="Turn an idea into a talk worth giving.", px="0%", tone="learn", alt="Illustrative image of a stage rehearsal",
+ "cuttrtalkx": dict(n="CuttrTalkX", line="Our flagship speaking programme.", lead="Turn an idea into a talk worth giving.", v="talkx", tone="learn", alt="Illustrative clip of a student speaking on stage",
    pts=["Shape a personal idea into a clear talk", "Rehearse pacing, pauses and stage presence", "Refine the talk through feedback"]),
- "cuttrraga": dict(n="CuttrRaga", line="Find your voice through music.", lead="Find your voice through music.", px="50%", tone="build", alt="Illustrative image of a piano session",
+ "cuttrraga": dict(n="CuttrRaga", line="Find your voice through music.", lead="Find your voice through music.", v="raga", tone="build", alt="Illustrative clip of a student at the piano",
    pts=["Listen closely to rhythm and melody", "Rehearse a piece with a group", "Reflect on the performance"]),
- "cuttrjr": dict(n="CuttrJr", line="AI and machine learning, grades 3 to 8.", lead="Meet AI by building with it.", px="100%", tone="scan", alt="Illustrative image of a classroom coding session",
+ "cuttrjr": dict(n="CuttrJr", line="AI and machine learning, grades 3 to 8.", lead="Meet AI by building with it.", v="jr", tone="scan", alt="Illustrative clip of a child typing beside a small robot",
    pts=["Recognise patterns in familiar examples", "Explore how a model learns from data", "Build and explain a small classroom project"]),
 }
 def letters():
@@ -75,7 +89,7 @@ def letters():
         out += f'''<dialog class="letter" id="l-{k}" aria-label="{p["n"]} announcement"><button class="x" data-close aria-label="Close the letter">✕</button><div class="letter-in"><p class="eyebrow">A letter to schools</p><h2>{p["n"]}</h2><p>Dear educators,</p><p>Welcome to {p["n"]}. {p["lead"]} In this programme, your learners will:</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><p>We agree the duration with you, so it fits the timetable you already run. Pricing is tailored to your school, and a short call is the best place to start.</p><p class="sig">Syed Sadiq &amp; Kunku Goutham Krishna</p><p>Founders, Cuttr Labs</p><div class="cta-row">{btn("Book a call", CALL, "btn-light btn-lg")}</div></div></dialog>'''
     return out
 def prog_cards():
-    return '<div class="progs">' + "".join(f'''<article class="prog has-photo reveal t-{p["tone"]}" id="{k}" style="--c:var(--{p["tone"]})"><div class="photo" role="img" aria-label="{p["alt"]}" style="--px:{p["px"]}"></div><h3>{p["n"]}</h3><p>{p["lead"]}</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><div class="buy"><strong>Custom</strong>{btn("Book a call", CALL, "btn-ink", False)}</div></article>''' for k, p in PROGS.items()) + '</div>'
+    return '<div class="progs">' + "".join(f'''<article class="prog has-photo reveal t-{p["tone"]}" id="{k}" style="--c:var(--{p["tone"]})"><div class="photo" role="group" aria-label="{p["alt"]}">{clip(p["v"])}</div><h3>{p["n"]}</h3><p>{p["lead"]}</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><div class="buy"><strong>Custom</strong>{btn("Book a call", CALL, "btn-ink", False)}</div></article>''' for k, p in PROGS.items()) + '</div>'
 PLANS = [("Basic","learn","Start with our interactive episodes.",["A place in a Cûttr cohort","Lyceum seasons and episodes with mentors","Limited access to Cûgents","One Arcadian project to start"]),
  ("Architect","build","Everything in Basic, plus room to build.",["Community and support channels","Extended access to Cûgents","Crettel, from idea to finished work","Arcadian projects with guided builds"]),
  ("Innovator","innovate","Everything in Architect, plus the network.",["Access to Cûttr talent worldwide","CûComm, for people and ideas","Guidance to launch a project in public","Résumé services from your Crettel"])]
@@ -96,20 +110,20 @@ def talent():
     return f'''<section class="section"><div class="wrap"><div class="talent"><div><p class="eyebrow">Talent network</p><h2>Meet people through the work they’ve <span class="serif-i">done</span>.</h2><p class="lead">Recruiters see real projects. Students get found for what they can do, without leaning on a CV.</p><p class="fine">University and Industry Leader programmes are coming soon.</p></div><div class="tn">{"".join(f'<a href="/waitlist/?intent={i}">{bot(c, s, n=k % 3 + 1)}<span>{n} →</span></a>' for k, (n, i, c, s) in enumerate(xs))}</div></div></div></section>'''
 
 # ---------------------------------------------------------------- shell
-PAGES = [("Learnology","/learnology/","Learn, build, innovate","learn","art/learn-apple.webp","learnology lessons courses projects students learning episodes robot plants science scan select"),
+PAGES = [("Learnology","/learnology/","Learn, build, innovate","learn","v2/learn.webp","learnology lessons courses projects students learning episodes robot plants science scan select"),
  ("Cûgents","/cugents/","Your newest learning buddy","connect","BOT","cugents agents agent tutor voice shortcut screen bots helper homework"),
- ("Crettel","/crettel/","A shared brain for your work","teal","art/brain-garden.webp","crettel brain recruiter recruiters share portfolio memory notes film films resume"),
- ("CûComm","/cucomm/","People, challenges and roles","innovate","art/shapes-pink.webp","cucomm community hackathons internships roles friends team club competition"),
+ ("Crettel","/crettel/","A shared brain for your work","teal","v2/crettel.webp","crettel brain recruiter recruiters share portfolio memory notes film films resume"),
+ ("CûComm","/cucomm/","People, challenges and roles","innovate","v2/cucomm.webp","cucomm community hackathons internships roles friends team club competition"),
  ("Current programmes","/current-programmes/","CuttrTalkX, CuttrRaga, CuttrJr","build","x","current programmes music song piano sing speaking stage talk school junior raga cuttrtalkx cuttrjr cuttrraga class"),
  ("Pricing","/pricing/","Plans and usage","build","x","pricing cost calculator price fees quote"),
- ("Institutions","/institutions/","For schools","learn","stacks/systems.webp","institutions school schools classroom teacher principal"),
- ("Enterprise","/enterprise/","For teams at work","teal","stacks/reality.webp","enterprise staff workforce company training"),
- ("Start-ups","/start-ups/","Upskill and recruit","connect","stacks/venture.webp","start-ups startup startups recruiting hiring founder idea business"),
- ("Universities","/universities/","Co-founders and internships","innovate","stacks/collective.webp","universities university college campus cofounder internship"),
+ ("Institutions","/institutions/","For schools","learn","v2/stack-systems.webp","institutions school schools classroom teacher principal"),
+ ("Enterprise","/enterprise/","For teams at work","teal","v2/stack-reality.webp","enterprise staff workforce company training"),
+ ("Start-ups","/start-ups/","Upskill and recruit","connect","v2/stack-venture.webp","start-ups startup startups recruiting hiring founder idea business"),
+ ("Universities","/universities/","Co-founders and internships","innovate","v2/stack-collective.webp","universities university college campus cofounder internship"),
  ("About","/about/","Our story and team","connect","art/brain.webp","about founders story team singapore"),
- ("Careers","/careers/","Build with us","scan","stacks/agency.webp","careers jobs job work vacancy"),
- ("Contact","/contact/","Demo, quote or a question","teal","stacks/human-centred.webp","contact demo quote sales email call"),
- ("Press","/press/","Name, mark and media","innovate","stacks/possibility.webp","press logo media guidelines brand")]
+ ("Careers","/careers/","Build with us","scan","v2/stack-agency.webp","careers jobs job work vacancy"),
+ ("Contact","/contact/","Demo, quote or a question","teal","v2/stack-human-centred.webp","contact demo quote sales email call"),
+ ("Press","/press/","Name, mark and media","innovate","v2/stack-possibility.webp","press logo media guidelines brand")]
 P = {n: x for n, *x in PAGES}
 TONE = {"learn":("var(--learn)","var(--learn-soft)"),"build":("#B87200","var(--build-soft)"),"innovate":("var(--innovate)","var(--innovate-soft)"),"scan":("var(--scan)","#E7F6EE"),"connect":("#D9530B","#FFF0E6"),"teal":("var(--teal)","#E6F1F3")}
 def mi(n, pic=None, kind="", line="", ico=None, href=None, sub=None):
@@ -122,7 +136,7 @@ def nav(cur):
     def b(k, t): return f'<button class="nl" data-menu="{k}" aria-expanded="false" aria-controls="mega">{roll(t)}<i class="chev" aria-hidden="true"></i></button>'
     def pmi(k, img): 
         p = PROGS[k]; return mi(p["n"], "prog", "Current programme", p["lead"], (p["tone"], img), f"/current-programmes/#{k}", p["line"])
-    swap = f'''<a class="feat feat-swap" href="/learnology/"><span class="feat-art"><img class="on" data-k="apple" src="{A}art/learn-apple.webp" alt="" loading="lazy"><img data-k="bot" src="{A}art/float-trio.webp" alt="" loading="lazy"><img data-k="brain" src="{A}art/brain-garden.webp" alt="" loading="lazy"><img data-k="comm" src="{A}art/innovate-magnet.webp" alt="" loading="lazy"><img data-k="prog" src="{A}art/build-dish.webp" alt="" loading="lazy"></span><small>Platform</small><strong>Go from a first question to a finished project.</strong></a>'''
+    swap = f'''<a class="feat feat-swap" href="/learnology/"><span class="feat-art"><img class="on" data-k="apple" src="{A}v2/learn.webp" alt="" loading="lazy"><img data-k="bot" src="{A}v2/listen-1000.webp" alt="" loading="lazy"><img data-k="brain" src="{A}v2/crettel.webp" alt="" loading="lazy"><img data-k="comm" src="{A}v2/cucomm.webp" alt="" loading="lazy"><img data-k="prog" src="{A}v2/talkx.webp" alt="" loading="lazy"></span><small>Platform</small><strong>Go from a first question to a finished project.</strong></a>'''
     mob = lambda t, ns: f'<details><summary>{t}</summary>' + "".join(f'<a href="{P[n][0]}">{n}</a>' for n in ns) + '</details>'
     cp = ' aria-current="page"' if cur == "/pricing/" else ""
     mag = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.4 13.4 3.6 3.6"/></svg>'
@@ -133,9 +147,9 @@ def nav(cur):
 <div class="nav-cta" style="margin-left:0">{btn("Book a call", CALL, "btn-ghost", False)}{btn("Join the waitlist", JOIN, "btn-ink magnetic", False)}</div>
 <button class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
 <div class="mega" id="mega" aria-hidden="true"><div class="mega-card">
-<div class="pane" data-pane="product"><div class="pane-cols"><div class="col"><p class="col-h">Platform</p>{mi("Learnology","apple","Platform","Go from a first question to a finished project.")}{mi("Cûgents","bot","Platform","A guide who asks before it answers.")}{mi("Crettel","brain","Platform","All your context in one place.")}{mi("CûComm","comm","Platform","Find the people who build what you build.")}</div><div class="col"><p class="col-h">Current programmes</p>{pmi("cuttrtalkx","stacks/agency.webp")}{pmi("cuttrraga","stacks/human-centred.webp")}{pmi("cuttrjr","stacks/ai-fluency.webp")}</div>{swap}</div></div>
+<div class="pane" data-pane="product"><div class="pane-cols"><div class="col"><p class="col-h">Platform</p>{mi("Learnology","apple","Platform","Go from a first question to a finished project.")}{mi("Cûgents","bot","Platform","A guide who asks before it answers.")}{mi("Crettel","brain","Platform","All your context in one place.")}{mi("CûComm","comm","Platform","Find the people who build what you build.")}</div><div class="col"><p class="col-h">Current programmes</p>{pmi("cuttrtalkx","v2/talkx.webp")}{pmi("cuttrraga","v2/raga.webp")}{pmi("cuttrjr","v2/jr.webp")}</div>{swap}</div></div>
 <div class="pane" data-pane="use"><div class="pane-cols"><div class="col"><p class="col-h">Cûttr for</p>{mi("Institutions")}{mi("Universities")}</div><div class="col"><p class="col-h">&nbsp;</p>{mi("Enterprise")}{mi("Start-ups")}</div></div></div>
-<div class="pane" data-pane="company"><div class="pane-cols"><div class="col"><p class="col-h">CûttrLabs</p>{mi("About")}{mi("Careers")}{mi("Contact")}{mi("Press")}</div><a class="feat feat-teal" href="{CALL}"><span class="feat-art"><img src="{A}art/float-trio.webp" alt="" loading="lazy"></span><small>Schools and partners</small><strong>Book a call with the founders</strong></a></div></div>
+<div class="pane" data-pane="company"><div class="pane-cols"><div class="col"><p class="col-h">CûttrLabs</p>{mi("About")}{mi("Careers")}{mi("Contact")}{mi("Press")}</div><a class="feat feat-teal" href="{CALL}"><span class="feat-art"><img src="{A}v2/about-1000.webp" alt="" loading="lazy"></span><small>Schools and partners</small><strong>Book a call with the founders</strong></a></div></div>
 </div></div>
 <div class="mnav" id="mnav" hidden>{mob("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{mob("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{mob("Company",["About","Careers","Contact","Press"])}<a href="/pricing/" style="padding:14px 4px;font:600 1.05rem/1 var(--f-head);text-decoration:none">Pricing</a>{btn("Join the waitlist", JOIN, "btn-ink", False)}{btn("Book a call", CALL, "btn-ghost", False)}</div>
 <span class="progress" aria-hidden="true"></span></header>'''
@@ -153,7 +167,7 @@ def page(path, title, desc, main, headx="", noindex=False, extra=""):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{u}"><meta name="theme-color" content="#FFFFFF">{'<meta name="robots" content="noindex">' if noindex else ''}
-<meta property="og:type" content="website"><meta property="og:site_name" content="CûttrLabs"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://cuttrlabs.com/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CûttrLabs"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://cuttrlabs.com/assets/img/v2/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="/assets/css/tokens.css?v={V}"><link rel="stylesheet" href="/assets/css/site.css?v={V}"><link rel="stylesheet" href="/assets/css/pages.css?v={V}">{headx}

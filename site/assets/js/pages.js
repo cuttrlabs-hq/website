@@ -46,31 +46,61 @@
     if (sw.classList.contains("auto")) seen([sw], function (el, on) { el.classList.toggle("live", on); }, { threshold: .35 });
   });
 
-  /* ---------- hero ball: hops down the temple stairs ---------- */
-  (function () {
-    var box = $(".hero .land-breathe"), ball = $(".ball"), sh = $(".ball-shadow");
-    if (!box || !ball || reduce) return;
-    var P = [[800, 612, 13], [775, 655, 16], [838, 700, 18], [925, 748, 20], [1025, 796, 23], [1120, 842, 26], [1165, 888, 28], [1120, 938, 31], [1010, 984, 34], [885, 1034, 37], [770, 1084, 40], [715, 1146, 44], [725, 1218, 47], [765, 1290, 50], [825, 1362, 54], [905, 1436, 58]];
-    var W = 2500, HOP = .36, PAUSE = 2.4, T = (P.length - 1) * HOP, t = 0, last, on = true;
-    function draw(s) {
-      var w = box.offsetWidth, k = w / W, i = Math.min(P.length - 2, Math.floor(s / HOP)), u = Math.min(1, s / HOP - i), a = P[i], b = P[i + 1];
-      var r = (a[2] + (b[2] - a[2]) * u) * k, x = (a[0] + (b[0] - a[0]) * u) * k, g = (a[1] + (b[1] - a[1]) * u) * k, h = 4 * u * (1 - u) * r * 2.6;
-      var sq = Math.max(0, 1 - Math.min(u, 1 - u) / .12) * .16, f = r * 2 / (w * .04);
-      var o = Math.min(1, s / .35, (T - s) / .4);
-      ball.style.opacity = sh.style.opacity = Math.max(0, o);
-      sh.style.opacity = Math.max(0, o) * (1 - h / (r * 4));
-      ball.style.transform = "translate(" + (x - w * .02).toFixed(1) + "px," + (g - h - r - w * .02 + r * sq).toFixed(1) + "px) scale(" + (f * (1 + sq)).toFixed(3) + "," + (f * (1 - sq)).toFixed(3) + ")";
-      sh.style.transform = "translate(" + (x - w * .02 + r * .25).toFixed(1) + "px," + (g - w * .0067).toFixed(1) + "px) scale(" + f.toFixed(3) + ")";
+  /* ---------- painted landscape: the squiggle leads in, then a ball runs the track into the bowl ----------
+     Points are the floor of the track in the picture: x, y, ball radius (picture is 2576 wide). */
+  $$(".land-breathe").forEach(function (box) {
+    var ball = $(".ball", box), sh = $(".ball-shadow", box), sq = $(".squig", box), skin = $(".ball i", box);
+    if (!ball || reduce) return;
+    var P = [[-40,388,12],[150,414,13],[300,441,14],[450,468,15],[560,486,16],[632,511,17],[668,546,18],[664,582,19],[620,612,19],[530,642,20],[425,674,20],[350,708,21],[318,746,22],[336,786,23],[400,815,23],[500,831,24],[640,832,24],[780,817,23],[920,789,22],[1060,758,21],[1160,745,21],[1226,753,21],[1234,778,22],[1180,805,23],[1080,828,24],[960,851,25],[820,880,26],[680,908,27],[560,944,28],[492,988,29],[482,1032,30],[530,1070,31],[640,1094,31],[790,1100,31],[940,1085,31],[1090,1045,30],[1240,991,29],[1380,942,28],[1500,912,27],[1620,902,27],[1740,906,27],[1840,927,28],[1920,966,29],[1990,1021,30],[2050,1084,31],[2105,1138,32],[2170,1172,32],[2240,1166,32],[2300,1142,31],[2330,1126,31],[2300,1144,31],[2235,1166,32],[2262,1160,32],[2248,1164,32]];
+    var S = [], n, u, a, b, c, d, cr = function (p0, p1, p2, p3, t) { return .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t); };
+    var t = 0, roll = 0, last;
+    for (n = 0; n < P.length - 1; n++) for (u = 0; u < 1; u += .1) {
+      a = P[Math.max(0, n - 1)]; b = P[n]; c = P[n + 1]; d = P[Math.min(P.length - 1, n + 2)];
+      var s = [cr(a[0], b[0], c[0], d[0], u), cr(a[1], b[1], c[1], d[1], u), b[2] + (c[2] - b[2]) * u];
+      if (last) {
+        var ds = Math.hypot(s[0] - last[0], (s[1] - last[1]) * 1.5), slope = (s[1] - last[1]) / (ds || 1), end = n < 45 ? 1 : Math.max(.22, 1 - (n - 45) * .14);
+        t += ds / (s[2] * (13.5 + slope * 7) * end); roll += ds / s[2];
+      }
+      S.push([s[0], s[1], s[2], t, roll]); last = s;
     }
-    function loop(n) {
-      if (!on) { last = undefined; return; }
-      if (last !== undefined) t = (t + Math.min(n - last, 50) / 1000) % (T + PAUSE);
-      last = n;
-      if (t < T) draw(t); else ball.style.opacity = sh.style.opacity = 0;
+    var T = t, LEAD = 1.9, REST = 3.2, clock = 0, prev, on = false, k = 0, w = box.offsetWidth;
+    addEventListener("resize", function () { w = box.offsetWidth; });
+    function draw(x) {
+      while (k < S.length - 2 && S[k + 1][3] < x) k++;
+      var a = S[k], b = S[k + 1], u = Math.min(1, Math.max(0, (x - a[3]) / (b[3] - a[3] || 1))), m = w / 2576, at = function (i) { return a[i] + (b[i] - a[i]) * u; };
+      var X = at(0) * m, Y = at(1) * m, r = at(2) * m, B = w * .026, o = Math.min(1, x / .25, (T + REST - .6 - x) / .6);
+      ball.style.opacity = Math.max(0, o); sh.style.opacity = Math.max(0, o * .9);
+      ball.style.transform = "translate(" + (X - B / 2).toFixed(2) + "px," + (Y - r * .86 - B / 2).toFixed(2) + "px) scale(" + (r * 2 / B).toFixed(4) + ")";
+      sh.style.transform = "translate(" + (X - w * .0145 + r * .3).toFixed(2) + "px," + (Y - w * .0056).toFixed(2) + "px) scale(" + (r * 2 / B).toFixed(4) + ")";
+      skin.style.transform = "rotate(" + (at(4) * 57.3 % 360).toFixed(1) + "deg)";
+    }
+    function loop(now) {
+      if (!on) { prev = undefined; return; }
+      if (prev !== undefined) clock += Math.min(now - prev, 50) / 1000;
+      prev = now;
+      if (clock > LEAD + T + REST) { clock = 0; k = 0; sq.classList.remove("go"); void sq.getBoundingClientRect(); sq.classList.add("go"); }
+      if (clock > LEAD) draw(clock - LEAD);
       requestAnimationFrame(loop);
     }
-    setTimeout(function () { seen([$(".hero-stage")], function (el, v) { var was = on; on = v; if (v && (!was || last === undefined)) requestAnimationFrame(loop); }, { threshold: .05 }); }, 1900);
-  })();
+    setTimeout(function () { sq.classList.add("go"); seen([box.parentNode], function (el, v) { var was = on; on = v; if (v && !was) requestAnimationFrame(loop); }, { threshold: .05 }); }, 1500);
+  });
+
+  /* ---------- pictures: shapes and clouds shift gently with the pointer ---------- */
+  if (!reduce && matchMedia("(hover: hover)").matches) $$(".pstage.pic, .pstage.scene").forEach(function (st) {
+    var ls = $$("[data-depth]", st), raf = 0, tx = 0, ty = 0, x = 0, y = 0;
+    function step() { raf = 0; x += (tx - x) * .08; y += (ty - y) * .08; ls.forEach(function (l) { l.style.transform = "translate3d(" + (x * -20 * l.dataset.depth).toFixed(2) + "px," + (y * -14 * l.dataset.depth).toFixed(2) + "px,0)"; }); if (Math.abs(tx - x) + Math.abs(ty - y) > .003) raf = requestAnimationFrame(step); }
+    st.addEventListener("pointermove", function (e) { var r = st.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; if (!raf) raf = requestAnimationFrame(step); });
+    st.addEventListener("pointerleave", function () { tx = ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+  });
+
+  /* ---------- programme clips: play only while on screen; the still stays if a clip cannot play ---------- */
+  if (!reduce) seen($$(".photo video"), function (v, on) {
+    if (on && !v.dataset.stop) { var p = v.play(); p && p.catch(function () {}); } else v.pause();
+  }, { threshold: .3 });
+  $$(".vp").forEach(function (b) { b.addEventListener("click", function () {
+    var v = b.previousElementSibling, stop = !v.paused; v.dataset.stop = stop ? "1" : ""; stop ? v.pause() : v.play();
+    b.classList.toggle("off", stop); b.setAttribute("aria-label", stop ? "Play the clip" : "Pause the clip");
+  }); });
 
   /* ---------- bots: eyes follow the pointer, moods change shape and colour ---------- */
   var bots = $$(".bot");
@@ -116,12 +146,8 @@
     });
   });
 
-  /* ---------- dominoes fall when seen, and again on hover ---------- */
-  $$(".invite.dom").forEach(function (c) {
-    var go = function () { if (reduce) return; c.classList.remove("fell"); setTimeout(function () { c.classList.add("fell"); }, 520); };
-    seen([c], function (el, on, io) { if (on) { io.unobserve(el); setTimeout(function () { c.classList.add("fell"); }, 300); } }, { threshold: .6 });
-    c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && c.classList.contains("fell")) go(); });
-  });
+  /* ---------- dominoes fall, rest and stand up again while on screen ---------- */
+  if (!reduce) seen($$(".invite.dom"), function (c, on) { c.classList.toggle("fell", on); }, { threshold: .4 });
   seen($$(".tl, .inview"), function (el, on, io) { if (on) { el.classList.add("in"); io.unobserve(el); } });
 
   /* ---------- dialogs open and close with motion ---------- */

@@ -57,3 +57,10 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 2. Brand guidelines, partner logos, programme videos, social links, the Aside link and the flip-clock reel.
 3. Jobs, salary and equity ranges, benefits, and the privacy wording.
 4. Company name: the privacy page says "CuttrLabs Pte. Ltd.", the footer says "Cuttr Labs Private Limited" as asked. Which is right?
+
+## 18 December, second pass: new pictures, texture and motion
+- Every old picture is replaced except the logo and the four team portraits. New files are in `site/assets/img/v2/`. The old files in `art/`, `stacks/` and `og.jpg` are kept but no longer used by the pages (logo and grain texture excepted).
+- Hero: squiggle, clouds, then a ball that runs the track into the bowl. It runs again on Learnology.
+- Sponge cards on the Cûgents, curved domino run, floating shapes and a changing Cûgent on the four use-case pages, three programme clips (generated, fictional people).
+- Still to do: close visual check of each view on desktop and phone, transition timing, Safari and a real phone, references from Mahesh.
+- Question for the founders: what should the Catalyst page say? It is in the scope but has no content, so it is not built.
