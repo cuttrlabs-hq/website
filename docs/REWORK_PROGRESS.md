@@ -20,3 +20,5 @@ Please confirm programme durations and features, Learnology stage names, the rem
 - Navigation and programme announcement letters (1440 px and 375 px checked).
 
 - Learning studio hero and curriculum strip (1440 px and 375 px checked).
+
+- Interactive Learnology preview (1440 px and 375 px checked).
