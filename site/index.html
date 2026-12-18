@@ -1,523 +1,235 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>CûttrLabs · Agentic education from Grade 3 to university</title>
-  <meta name="description" content="CûttrLabs is an end-to-end agentic education platform from Grade 3 through university. Learn, build and innovate with Cûttr's Learnology. Join the Beta Cohort waitlist." />
-  <link rel="canonical" href="https://cuttrlabs.com/" />
-  <meta name="theme-color" content="#FFFFFF" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="CûttrLabs" />
-  <meta property="og:title" content="CûttrLabs · Think beyond the unimagined" />
-  <meta property="og:description" content="An end-to-end agentic education platform, from Grade 3 through university. Join the Beta Cohort waitlist." />
-  <meta property="og:url" content="https://cuttrlabs.com/" />
-  <meta property="og:image" content="https://cuttrlabs.com/assets/img/og.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/assets/img/art/hero-landscape.webp" imagesrcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" imagesizes="(max-width: 700px) 175vw, max(1300px, 100vw)" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=2" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=6" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "CûttrLabs",
-    "legalName": "CûttrLabs Pte. Ltd.",
-    "url": "https://cuttrlabs.com/",
-    "email": "hello@cuttrlabs.com",
-    "slogan": "Think beyond the unimagined",
-    "description": "An end-to-end agentic education platform from Grade 3 through university, aligned with NEP 2020 and working across CBSE, ICSE/ISC, IB and Cambridge (IGCSE) curricula.",
-    "foundingLocation": "Singapore",
-    "founder": [
-      { "@type": "Person", "name": "Syed Sadiq" },
-      { "@type": "Person", "name": "Kunku Goutham Krishna" }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan, Select, Learn, Build · CûttrLabs</title>
+<meta name="description" content="Explore the learning studio, current programmes and agentic education waitlist.">
+<link rel="canonical" href="https://cuttrlabs.com/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/css/studio.css">
+<script defer src="/assets/js/studio.js">
+</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <div class="announce" role="region" aria-label="Announcement">
-    <p><span class="dot" aria-hidden="true"></span> The Beta Cohort waitlist is open.<span class="long"> Schools and families who join now will be among the first in the world to try Cûttr.</span> <a href="/waitlist/">Join the waitlist <span aria-hidden="true">→</span></a></p>
-  </div>
-
-  <header class="nav" id="top">
-    <div class="nav-in wrap">
-      <a class="brand" href="/" aria-label="CûttrLabs home">
-        <img src="/assets/img/art/brain.webp" alt="" width="40" height="31" />
-        <span class="wordmark">CûttrLabs</span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <span class="nl-glow" aria-hidden="true"></span>
-        <button class="nl" data-menu="programmes" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Programmes</span><span aria-hidden="true">Programmes</span></span><i class="chev" aria-hidden="true"></i></button>
-        <button class="nl" data-menu="features" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Features</span><span aria-hidden="true">Features</span></span><i class="chev" aria-hidden="true"></i></button>
-        <button class="nl" data-menu="solutions" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Solutions</span><span aria-hidden="true">Solutions</span></span><i class="chev" aria-hidden="true"></i></button>
-        <button class="nl" data-menu="resources" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Resources</span><span aria-hidden="true">Resources</span></span><i class="chev" aria-hidden="true"></i></button>
-        <button class="nl" data-menu="company" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Company</span><span aria-hidden="true">Company</span></span><i class="chev" aria-hidden="true"></i></button>
-        <a href="#" class="nl soon" aria-disabled="true" tabindex="-1">Pricing <em>soon</em></a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-ghost" href="/waitlist/?intent=call"><span class="roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
-        <a class="btn btn-ink magnetic" href="/waitlist/"><span class="roll"><span>Join the waitlist</span><span aria-hidden="true">Join the waitlist</span></span></a>
-      </div>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-
-    <!-- MEGA MENU: one card that reshapes itself for each menu -->
-    <div class="mega" id="mega" aria-hidden="true">
-      <div class="mega-card">
-        <span class="mega-arrow" aria-hidden="true"></span>
-
-        <div class="pane" data-pane="programmes">
-          <div class="pane-cols">
-            <div class="col">
-              <p class="col-h">Programmes</p>
-              <a class="mi" href="#programmes" style="--c:var(--learn);--soft:var(--learn-soft)"><span class="ico"><img src="/assets/img/art/learn-apple.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Cûttr Jr.</strong><small>Grades 3–5 · Integrated Programme</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#programmes" style="--c:#D98700;--soft:var(--build-soft)"><span class="ico"><img src="/assets/img/art/build-dish.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Cûttr High</strong><small>Grades 6–12 · Specialised Programme</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#programmes" style="--c:var(--innovate);--soft:var(--innovate-soft)"><span class="ico"><img src="/assets/img/art/innovate-magnet.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Cûttr Uni</strong><small>University · Innovator Success Programme</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#programmes" style="--c:var(--teal);--soft:#E6F1F3"><span class="ico"><img src="/assets/img/art/float-trio.webp" alt="" loading="lazy" /></span><span class="mt"><strong>For schools</strong><small>Three plans, each building on the last</small></span><span class="ma">→</span></a>
-            </div>
-            <a class="feat" href="/waitlist/">
-              <span class="feat-art"><img src="/assets/img/art/brain-garden.webp" alt="" loading="lazy" /></span>
-              <small>Now open</small>
-              <strong>Join the Beta Cohort waitlist</strong>
-            </a>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="features">
-          <div class="pane-cols">
-            <div class="col">
-              <p class="col-h">Cûttr's Learnology</p>
-              <a class="mi" href="#learnology" style="--c:var(--learn);--soft:var(--learn-soft)"><span class="ico"><img src="/assets/img/art/learn-apple.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Learn</strong><small>The most immersive way to start</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#learnology" style="--c:#D98700;--soft:var(--build-soft)"><span class="ico"><img src="/assets/img/art/build-dish.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Build</strong><small>Projects that test what you know</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#learnology" style="--c:var(--innovate);--soft:var(--innovate-soft)"><span class="ico"><img src="/assets/img/art/innovate-magnet.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Innovate</strong><small>Ventures as fast as your ideas</small></span><span class="ma">→</span></a>
-            </div>
-            <div class="col">
-              <p class="col-h">The platform</p>
-              <a class="mi" href="#features" style="--c:var(--learn);--soft:var(--learn-soft)"><span class="ico"><img src="/assets/img/stacks/ai-fluency.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Cûgents</strong><small>Socratic guides at every step</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#features" style="--c:var(--teal);--soft:#E6F1F3"><span class="ico"><img src="/assets/img/stacks/systems.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Crettel</strong><small>A graph of every project</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#features" style="--c:var(--connect);--soft:#FFF0E6"><span class="ico"><img src="/assets/img/stacks/collective.webp" alt="" loading="lazy" /></span><span class="mt"><strong>CûComm</strong><small>Find your people</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#features" style="--c:var(--scan);--soft:#E7F6EE"><span class="ico"><img src="/assets/img/stacks/venture.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Catalyst</strong><small>Live industry challenges</small></span><span class="ma">→</span></a>
-            </div>
-            <div class="col">
-              <p class="col-h">Edu Stacks</p>
-              <a class="mi" href="#stacks" style="--c:var(--innovate);--soft:var(--innovate-soft)"><span class="ico"><img src="/assets/img/stacks/possibility.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Nine capabilities</strong><small>The ways of thinking that matter</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#how" style="--c:var(--scan);--soft:#E7F6EE"><span class="ico"><img src="/assets/img/stacks/reality.webp" alt="" loading="lazy" /></span><span class="mt"><strong>How it works</strong><small>From a scan to a venture</small></span><span class="ma">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="solutions">
-          <div class="pane-cols">
-            <div class="col">
-              <p class="col-h">Who Cûttr is for</p>
-              <a class="mi" href="#programmes" style="--c:var(--learn);--soft:var(--learn-soft)"><span class="ico"><img src="/assets/img/stacks/possibility.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Students</strong><small>Learn, build and launch real ideas</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#programmes" style="--c:var(--connect);--soft:#FFF0E6"><span class="ico"><img src="/assets/img/stacks/human-centred.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Parents</strong><small>See progress, not just marks</small></span><span class="ma">→</span></a>
-            </div>
-            <div class="col">
-              <p class="col-h">&nbsp;</p>
-              <a class="mi" href="/waitlist/?intent=call" style="--c:var(--teal);--soft:#E6F1F3"><span class="ico"><img src="/assets/img/stacks/systems.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Schools</strong><small>Fits NEP 2020, CBSE, ICSE, IB, IGCSE</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#programmes" style="--c:var(--innovate);--soft:var(--innovate-soft)"><span class="ico"><img src="/assets/img/stacks/venture.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Universities</strong><small>Industry exposure and a talent network</small></span><span class="ma">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="resources">
-          <div class="pane-cols">
-            <div class="col">
-              <p class="col-h">Learn more</p>
-              <a class="mi" href="#how" style="--c:var(--scan);--soft:#E7F6EE"><span class="ico"><img src="/assets/img/stacks/reality.webp" alt="" loading="lazy" /></span><span class="mt"><strong>How it works</strong><small>Five steps, scan to venture</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#stacks" style="--c:var(--innovate);--soft:var(--innovate-soft)"><span class="ico"><img src="/assets/img/stacks/agency.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Edu Stacks</strong><small>Nine capabilities explained</small></span><span class="ma">→</span></a>
-              <a class="mi" href="/privacy/" style="--c:var(--ink-2);--soft:#F2F1EC"><span class="ico"><img src="/assets/img/stacks/responsible.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Privacy</strong><small>How we treat your data</small></span><span class="ma">→</span></a>
-            </div>
-            <div class="col">
-              <p class="col-h">Coming soon</p>
-              <span class="mi is-soon"><span class="ico"><img src="/assets/img/art/float-duo.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Docs</strong><small>Guides for schools and teachers</small></span><em>soon</em></span>
-              <span class="mi is-soon"><span class="ico"><img src="/assets/img/stacks/collective.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Blog</strong><small>Stories from Cûttr classrooms</small></span><em>soon</em></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pane" data-pane="company">
-          <div class="pane-cols">
-            <div class="col">
-              <p class="col-h">CûttrLabs</p>
-              <a class="mi" href="#origin" style="--c:var(--connect);--soft:#FFF0E6"><span class="ico"><img src="/assets/img/art/brain.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Our story</strong><small>It started with conversations</small></span><span class="ma">→</span></a>
-              <a class="mi" href="#origin" style="--c:var(--learn);--soft:var(--learn-soft)"><span class="ico"><img src="/assets/img/stacks/collective.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Team</strong><small>The people raising Cûttr</small></span><span class="ma">→</span></a>
-              <a class="mi" href="mailto:hello@cuttrlabs.com" style="--c:var(--teal);--soft:#E6F1F3"><span class="ico"><img src="/assets/img/stacks/human-centred.webp" alt="" loading="lazy" /></span><span class="mt"><strong>Contact</strong><small>hello@cuttrlabs.com</small></span><span class="ma">→</span></a>
-            </div>
-            <a class="feat feat-teal" href="/waitlist/?intent=call">
-              <span class="feat-art"><img src="/assets/img/art/float-trio.webp" alt="" loading="lazy" /></span>
-              <small>Schools and partners</small>
-              <strong>Book a call with the founders</strong>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mnav" id="mnav" hidden>
-      <details><summary>Programmes</summary><a href="#programmes">Cûttr Jr.</a><a href="#programmes">Cûttr High</a><a href="#programmes">Cûttr Uni</a></details>
-      <details><summary>Features</summary><a href="#learnology">Learnology</a><a href="#features">Cûgents, Crettel, CûComm, Catalyst</a><a href="#stacks">Edu Stacks</a></details>
-      <details><summary>Solutions</summary><a href="#programmes">Students</a><a href="#programmes">Parents</a><a href="/waitlist/?intent=call">Schools</a><a href="#programmes">Universities</a></details>
-      <details><summary>Resources</summary><a href="#how">How it works</a><a href="/privacy/">Privacy</a><span class="soon">Docs <em>soon</em></span></details>
-      <details><summary>Company</summary><a href="#origin">Our story</a><a href="mailto:hello@cuttrlabs.com">Contact</a></details>
-      <span class="soon">Pricing <em>soon</em></span>
-      <a class="btn btn-ink" href="/waitlist/">Join the waitlist</a>
-      <a class="btn btn-ghost" href="/waitlist/?intent=call">Book a call</a>
-    </div>
-    <span class="progress" aria-hidden="true"></span>
-  </header>
-
-  <main id="main">
-    <!-- HERO: brochure cover layout. The clay world spills out of a window; shapes break the frame. -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-copy">
-        <h1 id="hero-title">
-          <span class="wm">CûttrLabs</span>
-          <span class="tagline">Think beyond the unimagined</span>
-        </h1>
-        <span class="rule" aria-hidden="true"></span>
-        <p class="pill-row" aria-label="Learn, Build, Connect">
-          <span class="pill" style="--c:var(--learn)">Learn</span>
-          <span class="pill" style="--c:#D98700">Build</span>
-          <span class="pill" style="--c:var(--innovate)">Connect</span>
-        </p>
-        <p class="pill pill-wide">Collaborate to spark change</p>
-        <p class="lead">The world’s first end-to-end agentic education platform, from Grade&nbsp;3 to university.</p>
-        <div class="cta-row">
-          <a class="btn btn-ink btn-lg magnetic" href="/waitlist/"><span class="roll"><span>Join the waitlist</span><span aria-hidden="true">Join the waitlist</span></span> <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="/waitlist/?intent=call"><span class="roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
-        </div>
-      </div>
-
-      <div class="hero-stage" aria-hidden="true">
-        <div class="frame">
-          <div class="sky"></div>
-          <div class="sun" data-depth="0.15"></div>
-          <div class="cloud c1" data-depth="0.35"></div>
-          <div class="cloud c2" data-depth="0.25"></div>
-          <div class="cloud c3" data-depth="0.45"></div>
-        </div>
-        <div class="land">
-          <div class="land-breathe">
-            <img class="hero-land" src="/assets/img/art/hero-landscape.webp" srcset="/assets/img/art/hero-landscape-1200.webp 1200w, /assets/img/art/hero-landscape.webp 2500w" sizes="(max-width: 700px) 175vw, max(1300px, 100vw)" alt="" width="2500" height="2630" fetchpriority="high" />
-          </div>
-        </div>
-        <img class="float f1" src="/assets/img/art/float-trio.webp" alt="" width="640" height="614" data-depth="1.2" />
-        <img class="float f2" src="/assets/img/art/float-duo.webp" alt="" width="622" height="640" data-depth="1.6" />
-      </div>
-    </section>
-
-    <!-- CURRICULA MARQUEE -->
-    <section class="strip" aria-label="Curricula Cûttr works with">
-      <p class="strip-label">Built to fit the classroom a school already runs</p>
-      <div class="marquee">
-        <ul class="strip-list">
-          <li>NEP 2020</li><li>CBSE</li><li>ICSE / ISC</li><li>IB</li><li>Cambridge IGCSE</li>
-          <li class="sg"><span class="flag" aria-hidden="true"></span>Born in Singapore</li>
-          <li>Grade 3 to university</li>
-        </ul>
-        <ul class="strip-list" aria-hidden="true">
-          <li>NEP 2020</li><li>CBSE</li><li>ICSE / ISC</li><li>IB</li><li>Cambridge IGCSE</li>
-          <li class="sg"><span class="flag"></span>Born in Singapore</li>
-          <li>Grade 3 to university</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ASK A CUGENT -->
-    <section class="section ask" id="ask" aria-labelledby="ask-title">
-      <div class="wrap">
-        <header class="sec-head center">
-          <p class="eyebrow">Meet a Cûgent</p>
-          <h2 id="ask-title" class="split">What do you want to <span class="serif-i">learn</span> today?</h2>
-          <p class="lead">Cûttr's Socratic guides don't just hand over answers. They ask the question that gets you thinking.</p>
-        </header>
-        <form class="askbox" action="/waitlist/" method="get" novalidate>
-          <img class="ask-deco d1" src="/assets/img/art/learn-apple.webp" alt="" aria-hidden="true" loading="lazy" />
-          <img class="ask-deco d2" src="/assets/img/art/float-duo.webp" alt="" aria-hidden="true" loading="lazy" />
-          <label class="sr" for="ask-q">Your question</label>
-          <textarea id="ask-q" name="q" rows="2" maxlength="160" placeholder="Why does a satellite dish curve?"></textarea>
-          <div class="ask-foot">
-            <div class="chips" role="group" aria-label="Example questions">
-              <button type="button" class="chip" style="--c:var(--learn)">How do rockets steer?</button>
-              <button type="button" class="chip" style="--c:#D98700">Can I build a plant-watering robot?</button>
-              <button type="button" class="chip" style="--c:var(--innovate)">How do I start a film club?</button>
-            </div>
-            <button class="btn btn-ink ask-go" type="submit">Ask Cûttr <span class="arr" aria-hidden="true">→</span></button>
-          </div>
-          <div class="ask-thread" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- LEARNOLOGY -->
-    <section class="section" id="learnology" aria-labelledby="lg-title">
-      <div class="wrap">
-        <header class="sec-head center">
-          <p class="eyebrow">Cûttr's Learnology</p>
-          <h2 id="lg-title">One journey, three stages.</h2>
-          <p class="lead">From a curious learner to a confident innovator. Each stage builds on the one before.</p>
-        </header>
-
-        <div class="stack">
-          <article class="stage stage-learn">
-            <div class="stage-copy">
-              <span class="tag">Learn</span>
-              <h3>Get started with the most <span>immersive educational experience</span>.</h3>
-              <p>Go beyond where the textbook stops. Learn from experts, ask what they'd do differently, and keep going. <strong>Curiosity is the only prerequisite.</strong></p>
-              <p class="stage-sub"><strong>Start with one question.</strong> Join a cohort of learners who will help you to ask your next.</p>
-              <a class="btn btn-color" href="/waitlist/">Get started now <span aria-hidden="true">→</span></a>
-            </div>
-            <figure class="stage-art"><img src="/assets/img/art/learn-apple.webp" alt="A clay apple on a blue stage" width="700" height="700" loading="lazy" /></figure>
-          </article>
-
-          <article class="stage stage-build">
-            <div class="stage-copy">
-              <span class="tag">Build</span>
-              <h3>Create projects that <span>test your knowledge</span>.</h3>
-              <p>Don't just memorise it. Turn what you learn into a personalised project you can hold, show and explain. <strong>Build it, break it, build it better and record it.</strong></p>
-              <p class="stage-sub"><strong>Every project you finish is proof of how far you’ve come.</strong> Not just for you to admire, but for parents, educators and recruiters to take a quick peek as well.</p>
-              <a class="btn btn-color" href="/waitlist/">Get started now <span aria-hidden="true">→</span></a>
-            </div>
-            <figure class="stage-art"><img src="/assets/img/art/build-dish.webp" alt="A clay satellite dish on an orange stage" width="1100" height="1100" loading="lazy" /></figure>
-          </article>
-
-          <article class="stage stage-innovate">
-            <div class="stage-copy">
-              <span class="tag">Innovate</span>
-              <h3>Curate new ventures as <span>fast as you have ideas</span>.</h3>
-              <p>Take your idea out of your head and into the world. Test it in the open, learn from what happens, and try again. <strong>No one is coming to hand you the moment, so take it.</strong></p>
-              <p class="stage-sub"><strong>Your idea deserves a real try.</strong> Start with a community that wants to see it and we will support you in making it a reality.</p>
-              <a class="btn btn-color" href="/waitlist/">Get started now <span aria-hidden="true">→</span></a>
-            </div>
-            <figure class="stage-art"><img src="/assets/img/art/innovate-magnet.webp" alt="A clay magnet holding a paper clip on a pink stage" width="700" height="700" loading="lazy" /></figure>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="section section-tint" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">Five steps, from a scan to a venture.</h2>
-        </header>
-        <ol class="steps">
-          <li class="step" style="--c: var(--scan)"><span class="n">01</span><h3>Scan</h3><p>Your next interactive lesson is just one scan away. Find out what’s new today!</p></li>
-          <li class="step" style="--c: var(--learn)"><span class="n">02</span><h3>Explore</h3><p>Curiosity is contagious! Learn alongside people who contain the same curiosity within.</p></li>
-          <li class="step" style="--c: var(--build)"><span class="n">03</span><h3>Build</h3><p>Find help in our Cûttr community, and from our Socratic agents alongside user-generated projects.</p></li>
-          <li class="step" style="--c: var(--connect)"><span class="n">04</span><h3>Connect</h3><p>Meet other builders, and the people you'll make the future with.</p></li>
-          <li class="step" style="--c: var(--innovate)"><span class="n">05</span><h3>Innovate</h3><p>Ideas don’t need to wait for permission anymore. Take yours out into the world today.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="section" id="features" aria-labelledby="ft-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow">The platform</p>
-          <h2 id="ft-title">Critical features.</h2>
-        </header>
-        <div class="features">
-          <article class="feature f-guide">
-            <p class="kicker">Education</p>
-            <h3>Cûgents</h3>
-            <p>A guide beside you at every step of your learning. Because nobody should ever feel small for asking. Be fearless to question again!</p>
-            <div class="chat" aria-hidden="true">
-              <p class="q">Why does a satellite dish curve?</p>
-              <p class="a">Good question. What do you think happens to a signal that hits a flat surface?</p>
-            </div>
-          </article>
-          <article class="feature f-graph">
-            <p class="kicker">Documentation</p>
-            <h3>Crettel</h3>
-            <p>Build a graph of connected experiences that starts on a trigger, branches on your logic, and acts as a web of your entire journey.</p>
-            <svg class="graph" viewBox="0 0 300 110" aria-hidden="true">
-              <path d="M20 80 C70 80 70 30 120 30 S170 70 210 60 S260 20 285 25" />
-              <path d="M120 30 C150 30 160 90 200 92" />
-              <circle cx="20" cy="80" r="7" /><circle cx="120" cy="30" r="7" /><circle cx="210" cy="60" r="7" /><circle cx="285" cy="25" r="7" /><circle cx="200" cy="92" r="7" />
-            </svg>
-          </article>
-          <article class="feature f-comm">
-            <p class="kicker">Curation</p>
-            <h3>CûComm</h3>
-            <p>Somewhere out there is the person who completes your sentence. Find your people from across the world, and build the ideas worth bringing to reality.</p>
-            <ul class="faces" aria-hidden="true"><li style="--h:226"></li><li style="--h:38"></li><li style="--h:316"></li><li style="--h:150"></li><li style="--h:18"></li></ul>
-          </article>
-          <article class="feature f-cat">
-            <p class="kicker">Interaction</p>
-            <h3>Catalyst</h3>
-            <p>Enrol in teams from across the world to solve live industrial issues and stand a chance to win prizes and opportunities from internationally renowned enterprises.</p>
-            <p class="badge-live" aria-hidden="true"><span></span>Live challenge</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDU STACKS -->
-    <section class="section section-tint" id="stacks" aria-labelledby="st-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow">Edu Stacks</p>
-          <h2 id="st-title">Nine capabilities every learner builds.</h2>
-          <p class="lead">Not more facts. The ways of thinking that matter when machines can answer almost anything.</p>
-        </header>
-        <ul class="stacks">
-          <li><img src="/assets/img/stacks/ai-fluency.webp" alt="" width="420" height="421" loading="lazy" /><h3>AI Fluency</h3><p>Not simply using AI, but understanding, questioning, directing and creating with intelligent systems.</p></li>
-          <li><img src="/assets/img/stacks/systems.webp" alt="" width="420" height="421" loading="lazy" /><h3>Systems Intelligence</h3><p>Seeing how people, technology, data and systems connect, and learning to design solutions across them.</p></li>
-          <li><img src="/assets/img/stacks/agency.webp" alt="" width="420" height="421" loading="lazy" /><h3>Independent Agency</h3><p>Challenging information, testing assumptions and forming their own conclusions, even when machines can answer almost anything.</p></li>
-          <li><img src="/assets/img/stacks/possibility.webp" alt="" width="420" height="421" loading="lazy" /><h3>Possibility Creation</h3><p>Beyond “being creative”: imagining possibilities that do not yet exist and turning ideas into something tangible.</p></li>
-          <li><img src="/assets/img/stacks/human-centred.webp" alt="" width="420" height="421" loading="lazy" /><h3>Human-Centred Creation</h3><p>Understanding real human needs before building solutions, products, experiences or technologies.</p></li>
-          <li><img src="/assets/img/stacks/venture.webp" alt="" width="420" height="421" loading="lazy" /><h3>Venture-based Thinking</h3><p>Seeing problems as opportunities: transforming an insight into value, impact and a viable venture.</p></li>
-          <li><img src="/assets/img/stacks/responsible.webp" alt="" width="420" height="421" loading="lazy" /><h3>Responsible Intelligence</h3><p>Making decisions where AI can influence people and society, with responsibility, empathy and ethics at the centre.</p></li>
-          <li><img src="/assets/img/stacks/collective.webp" alt="" width="420" height="421" loading="lazy" /><h3>Collective Intelligence</h3><p>The future won’t belong to people who know everything, but to people who can think, build and lead together.</p></li>
-          <li><img src="/assets/img/stacks/reality.webp" alt="" width="420" height="421" loading="lazy" /><h3>Reality-to-Solution Thinking</h3><p>Not textbook problems: students investigate real situations, navigate ambiguity and build solutions that live beyond the classroom.</p></li>
-        </ul>
-        <p class="more">and <span aria-label="infinitely">∞</span> many more in the pipeline</p>
-      </div>
-    </section>
-
-    <!-- PROGRAMMES -->
-    <section class="section" id="programmes" aria-labelledby="pg-title">
-      <div class="wrap">
-        <header class="sec-head center">
-          <p class="eyebrow">Programmes</p>
-          <h2 id="pg-title">A programme for every age.</h2>
-          <p class="lead">Each one fits the questions learners ask at that stage, and grows with them into the next.</p>
-        </header>
-        <div class="progs">
-          <article class="prog prog-jr">
-            <p class="grade">Grades 3–5</p>
-            <h3>Cûttr Jr.</h3>
-            <p class="sub">Integrated Programme (IP)</p>
-            <ul>
-              <li>Guided, hands-on projects suited to young learners, building AI literacy from a young age</li>
-              <li>Standardised mentor training for all teachers, to aid students in their learning journey</li>
-              <li>Curiosity-led sessions where children choose which stream to explore: Robotics, Aerospace, Filmmaking and more</li>
-              <li>Individual progress tracking for students, monitored by parents and teachers</li>
-            </ul>
-          </article>
-          <article class="prog prog-high">
-            <p class="grade">Grades 6–12</p>
-            <h3>Cûttr High</h3>
-            <p class="sub">Specialised Programme (SP)</p>
-            <ul>
-              <li>AAEL (Agentic Academic Execution Layer) workspace within and beyond the school syllabus (CBSE, ICSE/ISC, IB, IGCSE)</li>
-              <li>Access to experts and mentors in the fields students are curious about (Cûttr Community)</li>
-              <li>A portfolio of real work to present to universities and potential work opportunities</li>
-              <li>Peer cohorts of students with similar interests worldwide</li>
-            </ul>
-          </article>
-          <article class="prog prog-uni">
-            <p class="grade">University</p>
-            <h3>Cûttr Uni</h3>
-            <p class="sub">Innovator Success Programme (ISP)</p>
-            <ul>
-              <li>The opportunity to pursue an external accredited degree programme alongside current university education</li>
-              <li>Real-time exposure to on-site industry experiences alongside experts from reputable enterprises worldwide</li>
-              <li>Access to the international Cûttr talent network</li>
-              <li>Support to launch a project, startup or portfolio piece</li>
-              <li>Career advice and AI-native résumé services (via Crettel)</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="plans">
-          <div class="plans-copy">
-            <p class="eyebrow">For schools and institutions</p>
-            <h3>Three plans, each building on the last.</h3>
-            <p>Start with interactive episodes, grow into guided builds, then open the door to Cûttr talent worldwide. Full plan details are coming to our pricing page.</p>
-            <a class="btn btn-ink" href="/waitlist/?intent=call">Talk to us about your school</a>
-          </div>
-          <ol class="plan-list">
-            <li><span class="pk">Curiosity</span><strong>Learner's Lyceum</strong><span>Start off with our interactive episodes and capture a glimpse of our AI-native assistance</span><ul><li>Access to a Cûttr Cohort</li><li>Interactive Learning Series: Lyceum Seasons and Episodes featuring mentors from renowned enterprises worldwide</li><li>Limited access to Cûgents (Socratic learning)</li><li>Bonus starter pack: one Arcadian Project</li></ul></li>
-            <li><span class="pk">Creation</span><strong>Architect's Arcadia</strong><span>Everything in Learner's Lyceum, plus</span><ul><li>Internal community and support channels</li><li>Extended access to Cûgents</li><li>Crettel: map projects from idea to finished work</li><li>Arcadian Projects with guided builds</li></ul></li>
-            <li><span class="pk">Community</span><strong>Innovator's Ithaca <em class="best">Best value</em></strong><span>Everything in Architect's Arcadia, plus</span><ul><li>Access to Cûttr talent worldwide</li><li>CûComm: find the right people and ideas</li><li>Guidance to launch a project publicly</li><li>Catalyst: globally organised competitions</li><li>AI-native résumé services from your Crettel</li></ul></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ORIGIN -->
-    <section class="section section-tint" id="origin" aria-labelledby="or-title">
-      <div class="wrap origin">
-        <div class="origin-copy">
-          <p class="eyebrow">Our origin</p>
-          <h2 id="or-title">It all started with conversations.</h2>
-          <p>Every child is born curious. They ask without hesitation, imagine without limits and dream without fear. Somewhere along the way, education often teaches them what to think instead of how to think. We started CûttrLabs to change that.</p>
-          <p>Three years ago, we had no business plan and no product roadmap. All we had were fruitful conversations. We sat with students, listened to teachers, learned from educators and spoke with school leaders. We asked one question again and again: what kind of education will truly prepare today’s children for tomorrow’s world?</p>
-          <p>The answers were strikingly alike. Children wanted learning that felt exciting. Teachers wanted AI that helps learning, not another technology to teach. Schools wanted something that fit their curriculum and prepared students for a future powered by artificial intelligence.</p>
-          <p>Those conversations became ideas. The ideas became prototypes. The prototypes became classrooms. And the classrooms became a movement.</p>
-          <p>For more than three years, we refined every lesson, redesigned every activity, tested every project and improved every experience. We brought patience, care and purpose to the work, the way a parent raises a child.</p>
-          <p class="quote">"CûttrLabs is not just something we built. It is something we raised."</p>
-          <h3>What we believe.</h3>
-          <p>We don’t see ourselves as a traditional EdTech company. We see ourselves as partners in every child’s future. What began as a vision in Singapore is growing into a global mission: agentic AI education for every learner, everywhere. Geography should never decide the quality of a child’s education.</p>
-          <p>Every activity we create, every project we design and every challenge we launch carries the voices of the students and educators who have helped us shape it.</p>
-          <p>Our mission is simple: <strong>to inspire curiosity, to nurture creativity, to empower innovation.</strong> And to make sure every learner is ready not only for the future, but to create it.</p>
-        </div>
-        <div class="origin-side">
-        <ul class="team">
-          <li><img src="/assets/img/team/syed-sadiq.webp" alt="Syed Sadiq" width="520" height="781" loading="lazy" /><strong>Syed Sadiq</strong><span>Co-founder</span></li>
-          <li><img src="/assets/img/team/goutham-krishna.webp" alt="Kunku Goutham Krishna" width="520" height="434" loading="lazy" /><strong>Kunku Goutham Krishna</strong><span>Co-founder</span></li>
-          <li><img src="/assets/img/team/hariharan.webp" alt="Hariharan S V" width="520" height="347" loading="lazy" /><strong>Hariharan S V</strong><span>Head of Sales</span></li>
-          <li><img src="/assets/img/team/padmashini.webp" alt="Padmashini Patro" width="520" height="347" loading="lazy" /><strong>Padmashini Patro</strong><span>Head of Content &amp; Curriculum</span></li>
-        </ul>
-        <div class="era">
-          <h3>A new era of learning is beginning.</h3>
-          <p>From a child’s first question to crafting a future that changes the world. This is CûttrLabs. The schools and families who join us now will be among the first worldwide to experience it all.</p>
-          <p>Looking to bring CûttrLabs to your school or begin your child’s journey with Cûttr? Sign up to our Beta Cohort waitlist now. Refer others and be prioritised as well.</p>
-          <a class="btn btn-ink" href="/waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
-          <p class="born">Born in Singapore. Built for learners worldwide.</p>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final" aria-labelledby="fc-title">
-      <div class="wrap final-in">
-        <img class="final-art" src="/assets/img/art/brain-garden.webp" alt="" width="1100" height="1100" loading="lazy" />
-        <div class="final-copy">
-          <p class="eyebrow">The Beta Cohort</p>
-          <h2 id="fc-title">The future of education is waiting for you.</h2>
-          <p class="lead">Join the waitlist to be among the first to try Cûttr. Bring others along and move up the list.</p>
-          <div class="cta-row">
-            <a class="btn btn-light btn-lg" href="/waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline-light btn-lg" href="/waitlist/?intent=call">Book a call</a>
-          </div>
-          <p class="fine">No credit card required.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <div class="foot-brand">
-        <span class="wordmark">CûttrLabs</span>
-        <p>Think beyond the unimagined.</p>
-        <p class="muted">Cûttr isn't built for today's education. It's built for the world students will experience tomorrow.</p>
-      </div>
-      <nav class="foot-nav" aria-label="Footer">
-        <div><h4>Platform</h4><a href="#learnology">Learnology</a><a href="#features">Features</a><a href="#stacks">Edu Stacks</a><a href="#programmes">Programmes</a></div>
-        <div><h4>Company</h4><a href="#origin">About</a><a href="mailto:hello@cuttrlabs.com">hello@cuttrlabs.com</a><a href="/privacy/">Privacy</a></div>
-        <div><h4>Coming soon</h4><span>Docs</span><span>Pricing</span></div>
-      </nav>
-    </div>
-    <div class="wrap foot-base"><p>Born in Singapore · © 2026 CûttrLabs Pte. Ltd.</p></div>
-  </footer>
-
-  <script src="/assets/js/site.js?v=3" defer></script>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Main">
+<a href="/" class="logo">CûttrLabs</a>
+<div class="menus">
+<details>
+<summary>Product ⌄</summary>
+<div class="drop">
+<a href="/learnology/" data-preview="/assets/img/art/learn-apple.webp">Learnology</a>
+<a href="/cugents/" data-preview="/assets/img/art/buddy.webp">Cugents</a>
+<a href="/crettel/" data-preview="/assets/img/art/brain-garden.webp">Crettel</a>
+<a href="/cucomm/" data-preview="/assets/img/art/innovate-magnet.webp">Cucomm</a>
+<a href="/current-programmes/" data-preview="/assets/img/art/programme-stills.webp">Current programmes</a>
+<a href="/current-programmes/#cuttrtalkx" class="">CuttrTalkX</a>
+<a href="/current-programmes/#cuttrraga" class="">CuttrRaga</a>
+<a href="/current-programmes/#cuttrjr" class="">CuttrJr</a>
+<img class="art" src="/assets/img/art/learn-apple.webp" alt="" loading="lazy">
+</div>
+</details>
+<details>
+<summary>Use cases ⌄</summary>
+<div class="drop">
+<a href="/institutions/" >Institutions</a>
+<a href="/enterprise/" >Enterprise</a>
+<a href="/start-ups/" >Start-ups</a>
+<a href="/universities/" >Universities</a>
+</div>
+</details>
+<details>
+<summary>Company ⌄</summary>
+<div class="drop">
+<a href="/about/" >About</a>
+<a href="/careers/" >Careers</a>
+<a href="/contact/" >Contact</a>
+<a href="/press/" >Press</a>
+</div>
+</details>
+<a href="/pricing/" class="">Pricing</a>
+</div>
+<details class="mobile">
+<summary>Menu</summary>
+<div class="drop">
+<a href="/learnology/" class="">Learnology</a>
+<a href="/cugents/" class="">Cugents</a>
+<a href="/crettel/" class="">Crettel</a>
+<a href="/cucomm/" class="">Cucomm</a>
+<a href="/current-programmes/" class="">Current programmes</a>
+<a href="/pricing/" class="">Pricing</a>
+<a href="/institutions/" class="">Institutions</a>
+<a href="/enterprise/" class="">Enterprise</a>
+<a href="/start-ups/" class="">Start-ups</a>
+<a href="/universities/" class="">Universities</a>
+<a href="/about/" class="">About</a>
+<a href="/careers/" class="">Careers</a>
+<a href="/contact/" class="">Contact</a>
+<a href="/press/" class="">Press</a>
+<a href="/current-programmes/#cuttrtalkx" class="">CuttrTalkX</a>
+<a href="/current-programmes/#cuttrraga" class="">CuttrRaga</a>
+<a href="/current-programmes/#cuttrjr" class="">CuttrJr</a>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+</div>
+</details>
+<div class="actions">
+<button class="search-open" data-search aria-label="Search site">⌕ <kbd>⌘K</kbd>
+</button>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+<a href="/waitlist/" class="btn">Join the waitlist</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section class="band" aria-label="Current programmes">
+<div class="band-in">
+<article>
+<h3>CuttrTalkX</h3>
+<p>Turn an idea into a talk worth giving.</p>
+<div class="actions">
+<button data-letter="letter0">Read announcement</button>
+<a href="/waitlist/?intent=call" class="">Book a call</a>
+</div>
+</article>
+<article>
+<h3>CuttrRaga</h3>
+<p>Find your voice through music.</p>
+<div class="actions">
+<button data-letter="letter1">Read announcement</button>
+<a href="/waitlist/?intent=call" class="">Book a call</a>
+</div>
+</article>
+<article>
+<h3>CuttrJr</h3>
+<p>Explore AI and ML in grades 3–8.</p>
+<div class="actions">
+<button data-letter="letter2">Read announcement</button>
+<a href="/waitlist/?intent=call" class="">Book a call</a>
+</div>
+</article>
+</div>
+</section>
+<dialog id="letter0" aria-label="CuttrTalkX announcement">
+<button class="close">Close</button>
+<p class="kicker">A letter to schools</p>
+<h2>CuttrTalkX</h2>
+<p>Dear educators,</p>
+<p>Welcome to CuttrTalkX. Turn an idea into a talk worth giving. In this programme, your learners will:</p>
+<ul>
+<li>Shape a personal idea into a clear talk</li>
+<li>Rehearse pacing, pauses and stage presence</li>
+<li>Refine a talk through feedback</li>
+</ul>
+<p>Duration is agreed with your institution to fit your timetable.</p>
+<p>Custom / Book a call</p>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+<p>With thanks,<br>Syed Sadiq &amp; Kunku Goutham Krishna<br>
+<em>Founders, Cuttr Labs</em>
+</p>
+</dialog>
+<dialog id="letter1" aria-label="CuttrRaga announcement">
+<button class="close">Close</button>
+<p class="kicker">A letter to schools</p>
+<h2>CuttrRaga</h2>
+<p>Dear educators,</p>
+<p>Welcome to CuttrRaga. Find your voice through music. In this programme, your learners will:</p>
+<ul>
+<li>Listen closely to rhythm and melody</li>
+<li>Rehearse a piece with a group</li>
+<li>Reflect on your performance</li>
+</ul>
+<p>Duration is agreed with your institution to fit your timetable.</p>
+<p>Custom / Book a call</p>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+<p>With thanks,<br>Syed Sadiq &amp; Kunku Goutham Krishna<br>
+<em>Founders, Cuttr Labs</em>
+</p>
+</dialog>
+<dialog id="letter2" aria-label="CuttrJr announcement">
+<button class="close">Close</button>
+<p class="kicker">A letter to schools</p>
+<h2>CuttrJr</h2>
+<p>Dear educators,</p>
+<p>Welcome to CuttrJr. Explore AI and ML in grades 3–8. In this programme, your learners will:</p>
+<ul>
+<li>Recognise patterns in familiar examples</li>
+<li>Explore how a model learns from data</li>
+<li>Build and explain a small classroom project</li>
+</ul>
+<p>Duration is agreed with your institution to fit your timetable.</p>
+<p>Custom / Book a call</p>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+<p>With thanks,<br>Syed Sadiq &amp; Kunku Goutham Krishna<br>
+<em>Founders, Cuttr Labs</em>
+</p>
+</dialog>
+<section class="section closing">
+<div class="wrap">
+<h2>Join the new era of education.</h2>
+<div class="clock" role="img">
+</div>
+<p>Waitlist count preview</p>
+<div class="actions">
+<a href="/waitlist/" class="btn">Join the waitlist</a>
+<a href="/waitlist/?intent=call" class="btn alt">Book a call</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<a href="/" class="logo">CûttrLabs</a>
+<div>
+<small>Product</small>
+<a href="/learnology/" class="">Learnology</a>
+<a href="/cugents/" class="">Cugents</a>
+<a href="/crettel/" class="">Crettel</a>
+<a href="/cucomm/" class="">Cucomm</a>
+<a href="/current-programmes/" class="">Current programmes</a>
+</div>
+<div>
+<small>Use cases</small>
+<a href="/institutions/" class="">Institutions</a>
+<a href="/enterprise/" class="">Enterprise</a>
+<a href="/start-ups/" class="">Start-ups</a>
+<a href="/universities/" class="">Universities</a>
+</div>
+<div>
+<small>Company</small>
+<a href="/about/" class="">About</a>
+<a href="/careers/" class="">Careers</a>
+<a href="/contact/" class="">Contact</a>
+<a href="/press/" class="">Press</a>
+</div>
+<div>
+<a href="/pricing/" class="">Pricing</a>
+<a href="/privacy/" class="">Privacy</a>
+<a href="mailto:hello@cuttrlabs.com" class="">Email us</a>
+</div>
+<small>© 2026 Cuttr Labs Private Limited</small>
+</footer>
+<dialog id="search" aria-label="Search the site">
+<button class="close">Close</button>
+<h3>Find a page</h3>
+<label>Where would you like to go?<input type="search" placeholder="Try “take me to music”">
+</label>
+<div role="status">
+</div>
+<a href="/learnology/" data-terms="learnology lessons courses projects students learning">Learnology ↗</a>
+<a href="/cugents/" data-terms="cugents agents tutor voice shortcut screen">Cugents ↗</a>
+<a href="/crettel/" data-terms="crettel brain recruiter share portfolio memory">Crettel ↗</a>
+<a href="/cucomm/" data-terms="cucomm community hackathons internships roles">Cucomm ↗</a>
+<a href="/current-programmes/" data-terms="current-programmes music piano speaking stage ai school junior talk raga">Current programmes ↗</a>
+<a href="/pricing/" data-terms="pricing cost calculator price fees">Pricing ↗</a>
+<a href="/institutions/" data-terms="institutions school classroom">Institutions ↗</a>
+<a href="/enterprise/" data-terms="enterprise staff workforce company">Enterprise ↗</a>
+<a href="/start-ups/" data-terms="start-ups startup recruiting hiring">Start-ups ↗</a>
+<a href="/universities/" data-terms="universities university college campus">Universities ↗</a>
+<a href="/about/" data-terms="about founders story team">About ↗</a>
+<a href="/careers/" data-terms="careers jobs hiring roles">Careers ↗</a>
+<a href="/contact/" data-terms="contact demo quote contact sales">Contact ↗</a>
+<a href="/press/" data-terms="press logo media guidelines">Press ↗</a>
+</dialog>
 </body>
 </html>
