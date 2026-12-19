@@ -136,11 +136,19 @@
   /* ---------- the joined scene: the same four machines, one long run ---------- */
   var OFF = [0, 420, 745, 1000], ORDER = ["ask", "keep", "bridge", "relay"], TOP = 70;
   $$("[data-joined]").forEach(function (el) {
-    var jm = $$(".jm", el).map(partsOf), balls = $$(":scope > .cb", el).map(function (b) { return new Ball(b); }), runs = [], u = 1, n = 0, pan = 0, box = el.parentNode, next = 0;
-    var starts = [], T = 0; ORDER.forEach(function (k, i) { var m = M[k], a = i ? m.t0 : 0; starts.push(T - a); T += m.t1 - a; }); var END = T + 1.5;
+    var jm = $$(".jm", el).map(partsOf), cups = $$(".cup", el), balls = $$(":scope > .cb", el).map(function (b) { return new Ball(b); }), runs = [], u = 1, n = 0, pan = 0, box = el.parentNode, next = 0;
+    var starts = [], T = 0; ORDER.forEach(function (k, i) { var m = M[k], a = i ? m.t0 : 0; starts.push(T - a); T += m.t1 - a; }); var FADE = 1.3, END = T + FADE + .5;
+    /* off the last rail, through the opening of the cup, one small bounce, a short rock, then it rests and fades */
+    function into(q) {
+      var p;
+      if (q < .38) { p = q / .38; return [4000 + 160 * p, 1602 + 26 * p + 182 * p * p, p * p * p]; }
+      if (q < .62) { p = (q - .38) / .24; return [4160 + 14 * p, 1810 - 92 * p * (1 - p), 1 - 2.4 * p * (1 - p)]; }
+      p = q - .62; return [4167 + 7 * Math.exp(-6 * p) * Math.cos(9 * p), 1810, 1];
+    }
+    function cupDip(t) { var q = t - T - .38; return q > 0 && q < .7 ? Math.exp(-7 * q) * Math.sin(17 * q) : 0; }
     function at(t) {
       for (var i = 3; i > 0 && t < starts[i] + M[ORDER[i]].t0; i--);
-      if (t >= T) { var q = t - T, p = path(q, [[0, 4000, 1602], [.26, 4128, 1764, "f"], [.5, 4196, 1770, "b"], [.8, 4160, 1774], [1.5, 4166, 1860]]); return [p[0], p[1], 5, true]; }
+      if (t >= T) { var q = t - T, p = into(q); return [p[0], p[1], 5, true, p[2], q < FADE ? 1 : 1 - E.io(clamp((q - FADE) / .5, 0, 1))]; }
       var b = M[ORDER[i]].ball(t - starts[i]); return [b[0] + i * 1000, b[1] + OFF[i], b[2], b[3] !== false, b[4]];
     }
     function draw() {
@@ -148,7 +156,8 @@
         var lead = runs.filter(function (r) { var l = r.t - starts[i]; return l > 0 && l < RESET; })[0];
         apply(jm[i], M[k].pose(lead ? lead.t - starts[i] : 0, u));
       });
-      balls.forEach(function (b, i) { var r = runs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = at(r.t); b.put(p[0] * u, (p[1] - TOP) * u, p[2] || 3, 76 * u, r.t > 0 && r.t < END && p[3], r.col, p[4]); });
+      balls.forEach(function (b, i) { var r = runs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = at(r.t); b.put(p[0] * u, (p[1] - TOP) * u, p[2] || 3, 76 * u, r.t > 0 && r.t < END && p[3], r.col, p[4]); b.el.style.opacity = p[5] === undefined ? "" : p[5].toFixed(3); });
+      var d = 0; runs.forEach(function (r) { d += cupDip(r.t); }); cups.forEach(function (c) { c.style.transform = d ? "scale(" + (1 + .025 * d).toFixed(4) + "," + (1 - .05 * d).toFixed(4) + ")" : ""; });
     }
     function narrow() { return el.clientWidth > box.clientWidth + 4; }
     var s = { size: function () { u = el.clientWidth / 4330; if (!narrow()) { pan = 0; el.style.transform = ""; } },

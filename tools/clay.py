@@ -58,7 +58,7 @@ JW, JH, JT = 4330, 1890, 70
 def joined(head=True):
     m = "".join(f'<i class="terr" style="left:{(i*1000 - (40 if i else 400))/JW*100:.3f}%;top:{(OFF[i]+835-JT)/JH*100:.3f}%;width:{((1000 + (40 if i else 400)) if i < 3 else 1400)/JW*100:.3f}%"></i>' for i in (3, 2, 1, 0))
     m += "".join(f'<div class="jm" style="left:{i*1000/JW*100:.3f}%;top:{(OFF[i]-JT)/JH*100:.3f}%;width:{1000/JW*100:.3f}%">{MACH[k]}</div>' for i, k in enumerate(MACH))
-    cup = f'<i class="ms" style="left:{4050/JW*100:.2f}%;top:{(1882-JT)/JH*100:.2f}%;width:{310/JW*100:.2f}%"></i><img class="mp cup" src="{V3}cup.webp" alt="" loading="lazy" style="left:{4030/JW*100:.3f}%;top:{(1730-JT)/JH*100:.3f}%;width:{280/JW*100:.3f}%;aspect-ratio:520/340;z-index:6">'
+    cup = f'<i class="ms" style="left:{4050/JW*100:.2f}%;top:{(1882-JT)/JH*100:.2f}%;width:{310/JW*100:.2f}%"></i>' + "".join(f'<img class="mp cup{c}" src="{V3}cup.webp" alt="" loading="lazy" style="left:{4030/JW*100:.3f}%;top:{(1730-JT)/JH*100:.3f}%;width:{280/JW*100:.3f}%;aspect-ratio:520/340;z-index:{z}">' for c, z in (("", 4), (" cup-f", 6)))  # whole cup behind the ball, front wall in front of it
     b = "".join(BALL for _ in range(4))
     scene = f'<div class="joined"><div class="jn" data-joined aria-hidden="true">{m}{cup}{b}</div>{PAUSE}</div>'
     h = '<div class="jhead"><h3>Four tools, one <span class="serif-i">path</span>.</h3><p>Ask a question, keep what you find, build with it, share it.</p></div>' if head else ""
