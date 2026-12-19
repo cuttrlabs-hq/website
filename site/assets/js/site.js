@@ -142,37 +142,7 @@
     }, 140); }, { passive: true });
   } else { targets.forEach(function (t) { t.classList.add("in"); }); }
 
-  /* ---------- hero: entrance, scroll camera, pointer depth ---------- */
-  var hero = $(".hero"), h1 = $("#hero-title");
-  if (hero) {
-    var go = function () { hero.classList.add("is-in"); h1 && h1.classList.add("in"); };
-    if (reduce) go(); else requestAnimationFrame(function () { setTimeout(go, 60); });
-  }
-  var frameEl = $(".hero .frame"), land = $(".hero .land"), copy = $(".hero-copy"), clouds = $$(".hero .cl"), floats = $$(".hero .float");
-  var mx = 0, my = 0, tx = 0, ty = 0, sy = window.scrollY, raf = null;
-  function frame() {
-    raf = null;
-    tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
-    var y = Math.min(sy, 1200);
-    // the land sinks a little slower than the page and eases closer, so the bowl stays in view while the ball arrives
-    if (land) land.style.transform = "translate3d(" + (tx * -10).toFixed(2) + "px," + (y * 0.03 + ty * -6).toFixed(2) + "px,0) scale(" + (1 + y * 0.00008).toFixed(4) + ")";
-    if (frameEl) frameEl.style.translate = (tx * -4).toFixed(2) + "px " + (y * 0.1).toFixed(2) + "px";
-    clouds.forEach(function (c) { var d = +c.dataset.depth || .3; c.style.transform = "translate3d(" + (tx * -24 * d).toFixed(2) + "px," + (y * 0.06 + ty * -10 * d).toFixed(2) + "px,0)"; });
-    floats.forEach(function (f) { var d = +f.dataset.depth || 1; f.style.transform = "translate3d(" + (tx * -22 * d).toFixed(2) + "px," + (y * -0.25 * d + ty * -16 * d).toFixed(2) + "px,0)"; });
-    if (copy) { copy.style.opacity = Math.max(0, 1 - y / 700).toFixed(3); copy.style.transform = "translate3d(0," + (y * 0.12).toFixed(1) + "px,0)"; }
-    if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) tick();
-  }
-  function tick() { if (!raf) raf = requestAnimationFrame(frame); }
-  if (hero && !reduce) {
-    if (fine) hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; tick();
-    });
-    hero.addEventListener("pointerleave", function () { mx = my = 0; tick(); });
-    tick();
-  }
-
-  window.addEventListener("scroll", function () { sy = window.scrollY; onScrollNav(); if (!reduce && sy < 1400) tick(); }, { passive: true });
+  window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
   /* ---------- ask a Cûgent: typewriter placeholder + Socratic reply ---------- */
@@ -238,16 +208,6 @@
         var r = c.getBoundingClientRect();
         c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px");
       });
-    });
-    $$(".stage").forEach(function (s) {
-      var art = $(".stage-art", s);
-      if (!art) return;
-      art.style.transition = "transform .6s var(--ease)";
-      s.addEventListener("pointermove", function (e) {
-        var r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        art.style.transform = "perspective(900px) rotateY(" + (x * 8).toFixed(2) + "deg) rotateX(" + (y * -8).toFixed(2) + "deg)";
-      });
-      s.addEventListener("pointerleave", function () { art.style.transform = ""; });
     });
   }
 })();

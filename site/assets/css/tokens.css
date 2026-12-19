@@ -13,14 +13,15 @@
   --ink-2: #3D3D40;
   --ink-3: #6E6E72;
 
-  /* brand */
-  --teal: #0D5466;
-  --teal-ink: #083A47;
-  --learn: #3A5BFF;      --learn-soft: #EEF2FF;   --learn-ink: #0E1A5C;
-  --build: #FFAA14;      --build-soft: #FFF6E3;   --build-ink: #4A2A00;
-  --innovate: #C8139E;   --innovate-soft: #FFEFF9; --innovate-ink: #4D0A3C;
-  --scan: #11934F;
-  --connect: #FF6B1A;
+  /* brand: one set for type and buttons, a tint for cards, and the brighter clay set (--c-*) for pictures and characters */
+  --teal: #0F6A66;       --teal-ink: #0A3F3D;
+  --learn: #2457D6;      --learn-soft: #EDF3FF;   --learn-ink: #10205C;
+  --build: #F6C43C;      --build-soft: #FFF5DA;   --build-ink: #4A2A00;   --build-text: #8A5300;
+  --innovate: #84357C;   --innovate-soft: #FBEEF8; --innovate-ink: #43123A;
+  --scan: #1B6E3C;       --scan-soft: #EAF6E6;
+  --connect: #F07F2E;    --connect-soft: #FFF0E4; --connect-text: #B2480F;
+  --c-learn: #2F6FE4; --c-teal: #3FA79B; --c-build: #F6C43C; --c-innovate: #A2549A; --c-scan: #4FA968; --c-connect: #F07F2E;
+  --rail: #F3E6CC; --ground: #12696A;
 
   /* type */
   --f-head: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -45,6 +46,9 @@
   --shadow-2: 0 2px 6px rgba(20, 20, 10, .06), 0 18px 40px rgba(20, 20, 10, .10);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-settle: cubic-bezier(.3, 1.35, .5, 1);
 
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
