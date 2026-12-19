@@ -68,3 +68,13 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 - Question for the founders: what should the Catalyst page say? It is in the scope but has no content, so it is not built.
 - Also checked: every tab, the three menus, the letter, search, the phone menu and the waitlist screens. Fixed: share image rebuilt, phones pan to follow the ball, the Crettel map has a tall phone version, menu picture fills its card. The ball waits until the track is on screen.
 - Founders also to confirm: what the Catalyst page should say.
+
+## 19 December, second round: scope cross-check and full review
+- The founders' scope page was read again in full. Only the pricing section had changed. Missing parts were added in `tools/more.py`, with behaviour in `site/assets/js/more.js` and styles at the end of `world.css`.
+- Home: spaces switch, colour dial, three link cards. Crettel: context, spark ideas, shelf, sharing. Cûgents: build flow, every-step card, team chat, six ready-made jobs, safety, its own FAQ. Pricing: Cûttr AI (coming soon) and Current programmes. Open roles links.
+- Full design review done; findings fixed: chat panel, builder text, flip clock under reduced motion, Cûgents FAQ, joined lines, menu position, tab heights, tick marks, small labels.
+- The waitlist clock shows a sample number and says so. When a live count is connected it shows only the real count; nothing is added to it.
+- Not checked: Safari, a real phone, a real waitlist entry.
+- Open with the founders: legal company name (privacy page and footer differ) and approval of the privacy text, "world's first" and "three years" wording, how the referral list moves people up, Catalyst, blog, social links, prices, live count, role pay and benefits, typeface.
+- `/careers/admin/` opens without a sign-in. It saves nothing. Leave it out of the public release until sign-in exists.
+- Unused older art and files are still in the repo; removal needs the owner's approval.

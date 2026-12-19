@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "23"  # asset version: raise it when css or js changes
+V = "26"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -99,12 +99,12 @@ FAQ = [("Who can join the waitlist?","Learners, families, educators, schools and
 def faq(items=FAQ, title='Before you <span class="serif-i">join</span>.'):
     d = "".join(f'<details><summary>{q}</summary><div class="ans"><div><p>{a}</p></div></div></details>' for q, a in items)
     return section(head("Questions", title) + f'<div class="faq reveal">{d}</div><form class="askaway reveal"><h3>Anything else… Ask away!</h3><div class="askrow"><input name="question" maxlength="500" required aria-label="Your question" placeholder="Type your question"><button class="btn btn-ink" type="submit" style="min-height:54px">Ask away</button></div><output aria-live="polite"></output></form>', id="faq")
-def flip(): return '<div class="flip" role="img" aria-label="Waitlist counter"></div><p class="flip-note">Waitlist counter · goes live at launch</p>'
+def flip(): return '<div class="flip" role="img" aria-label="Sample waitlist counter"></div><p class="flip-note">Sample number · the live count starts at launch</p>'
 def closing(clock=True):
     return f'''<section class="fin" aria-label="Join the waitlist"><div class="wrap fin-in"><h2 class="split">Join the new era of <span class="serif-i">education</span>.</h2><p class="lead">Be among the first to try Cûttr. Bring others along and move up the list.</p>{'<div class="fin-flip">' + flip() + '</div>' if clock else ''}{ctas()}</div>{hills()}</section>'''
 def talent():
     xs = [("Start-ups","start-ups","connect","r-arch"),("Universities","universities","innovate","r-leaf"),("Enterprises","enterprise","learn","r-sq"),("Institutions","institutions","build","")]
-    return f'''<section class="section"><div class="wrap"><div class="talent"><div><p class="eyebrow">Talent network</p><h2>Meet people through the work they’ve <span class="serif-i">done</span>.</h2><p class="lead">Recruiters see real projects. Students get found for what they can do, without leaning on a CV.</p><p class="fine">University and Industry Leader programmes are coming soon.</p></div><div class="tn">{"".join(f'<a href="/waitlist/?intent={i}">{bot(c, s, n=k % 3 + 1)}<span>{n} →</span></a>' for k, (n, i, c, s) in enumerate(xs))}</div></div></div></section>'''
+    return f'''<section class="section"><div class="wrap"><div class="talent"><div><p class="eyebrow">Talent network</p><h2>Meet people through the work they’ve <span class="serif-i">done</span>.</h2><p class="lead">Recruiters see real projects. Students get found for what they can do, without leaning on a CV.</p><p class="fine">University and Industry Leader programmes are coming soon.</p></div><div class="tn">{"".join(f'<a href="/waitlist/?intent={i}">{bot(c, s, n=k % 3 + 1)}<span>{n}&nbsp;→</span></a>' for k, (n, i, c, s) in enumerate(xs))}</div></div></div></section>'''
 
 # ---------------------------------------------------------------- shell
 PAGES = [("Learnology","/learnology/","Learn, build, innovate","learn","v3/f-learnology.webp","learnology lessons courses projects students learning episodes robot plants science scan select"),

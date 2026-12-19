@@ -1,4 +1,4 @@
-/* CuttrLabs waitlist: one question per screen (Kinso-style pacing).
+/* CuttrLabs waitlist: one question per screen.
    Questions + branch logic live in waitlist-schema.js.
    Storage: Netlify Forms (form "waitlist"; form detection must be ON in the Netlify project).
    Set window.CUTTR_WAITLIST_ENDPOINT to send JSON somewhere else instead. On localhost nothing is sent. */

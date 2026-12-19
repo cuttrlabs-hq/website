@@ -53,7 +53,8 @@
       var w = pane.offsetWidth, h = pane.offsetHeight;
       var host = mega.getBoundingClientRect(), br = btn.getBoundingClientRect();
       var left = br.left + br.width / 2 - host.left - w / 2;
-      left = Math.max(16, Math.min(left, host.width - w - 16));
+      var brand = document.querySelector(".brand"), edge = brand ? Math.max(16, brand.getBoundingClientRect().left - host.left) : 16;
+      left = Math.max(edge, Math.min(left, host.width - w - 16));
       card.style.setProperty("--mw", w + "px");
       card.style.setProperty("--mh", h + "px");
       card.style.setProperty("--mx", left + "px");
