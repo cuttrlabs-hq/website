@@ -385,3 +385,4 @@ html.scenes-off .oc { animation-play-state: paused; }
 .cup { transform-origin: 50% 100%; } .cup-f { clip-path: polygon(0 28%, 12% 28%, 14.5% 35%, 20% 41.5%, 28% 46.5%, 38% 50%, 48% 51.5%, 60% 50.5%, 72% 47%, 80% 42%, 85.5% 35%, 87.5% 28%, 100% 28%, 100% 101%, 0 101%); }
 @media (max-width: 1100px) { .joined { border-radius: 14px; } } /* a big corner would slice the cup */
 .pstage.plain2 { border-radius: 0; overflow: visible; }
+.price .alt { display: block; margin-top: 8px; font-size: .62em; letter-spacing: -.01em; color: var(--ink-2); }
