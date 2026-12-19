@@ -32,6 +32,9 @@ def spark():
     plug = '<ul class="shr">' + "".join(f'<li><span><strong>{a}</strong><small>{b}</small></span><button type="button" role="switch" aria-checked="{str(c).lower()}" aria-label="{a}"></button></li>' for a, b, c in (("Calendar","See what you made each day",True),("Project board","Move work from idea to done",True),("Practice timer","Short sessions, one goal",False))) + '</ul>'
     xs = [("Links","Type two brackets and join one idea to another. Soon your notes answer each other.",links),("Map","Step back and see the shape of what you know. The gaps are often the best projects.",cmap([(240,124,24,"learn","Sound"),(96,62,15,"teal","Waves"),(384,58,15,"connect","Music"),(88,190,15,"build","Bridges"),(392,188,15,"innovate","City noise"),(240,214,12,"scan","Why wings lift")],((0,1),(0,2),(0,3),(0,4),(1,3),(3,5)))),("Canvas","A table with no edges. Put the sketch, the clip and the question next to each other.",canvas),("Add-ons","Switch on what helps you work and leave the rest off.",plug)]
     return '<div class="grid2 spark">' + "".join(f'<article class="card reveal inview"><h3>{t}</h3><p>{p}</p><div class="sk">{a}</div></article>' for t, p, a in xs) + '</div>'
+def rail(label, items, cls="", id=""):
+    """A row to drag, swipe, scroll with the arrow keys, or move with two buttons."""
+    return f'<div class="shelf {cls}"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><ul tabindex="0" aria-label="{label}">{items}</ul><div class="sh-b"><button type="button" data-d="-1" aria-label="Back">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div>'
 def shelf():
     xs = [("teal","Course","How machines listen","v3/c-listen.webp",("Episode 1 to 3","Watched",1),("Notes","14 pages",1),("Episode 4","Next")),
      ("learn","Project","Sound classifier","v3/f-collect.webp",("Field recordings","Done",1),("First model","Done",1),("Fool the model","Step 3")),
@@ -39,7 +42,7 @@ def shelf():
      ("scan","Project","City film","v3/f-publish.webp",("Storyboard","Done",1),("First cut","Feedback",1),("Final cut","Editing")),
      ("connect","Course","Why arches stand","v3/c-arch.webp",("Episode 1","Watched",1),("Card arch","Built",1),("Load test","Next")),
      ("teal","Innovators","Looking for a co-founder","v3/f-cugents.webp",("Post","Open",1),("Replies","2",1),("First call","To plan"))]
-    return '<div class="shelf" id="shelf"><ul tabindex="0" aria-label="Examples of what a Crettel holds">' + "".join(f'<li class="t-{t}"><img src="{A}{im}" alt="" loading="lazy"><div class="sh-h"><small>{k}</small><strong>{n}</strong></div>{mini({"Course": "Course notes", "Project": "Project board", "Innovators": "Team space"}[k], rows(*r))}</li>' for t, k, n, im, *r in xs) + '</ul><div class="sh-b"><button type="button" data-d="-1" aria-label="Back">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div>'
+    return rail("Examples of what a Crettel holds", "".join(f'<li class="t-{t}"><img src="{A}{im}" alt="" loading="lazy"><div class="sh-h"><small>{k}</small><strong>{n}</strong></div>{mini({"Course": "Course notes", "Project": "Project board", "Innovators": "Team space"}[k], rows(*r))}</li>' for t, k, n, im, *r in xs), id="shelf")
 def sharing():
     pts = [("Every version","Go back to the first sketch whenever you need to remember why."),("Work together","Build with a team, and keep your own notes private."),("Fine control","Choose who can look, who can edit and for how long.")]
     ppl = "".join(f'<li>{bot(c, s, n=i % 3 + 1)}<span>{n}</span><small>{r}</small></li>' for i, (c, s, n, r) in enumerate((("learn","","You","Owner"),("connect","r-arch","Project partner","Can edit"),("innovate","r-leaf","Mentor","Can comment"),("build","r-drop","Recruiter","Can view"))))
@@ -73,10 +76,10 @@ def safe():
 
 # ---------------------------------------------------------------- pricing
 def ai_plans():
-    xs = [("Individual","learn","For one curious person, at home or on campus.",["Three levels: Basic, Architect, Innovator","Episodes, projects and your own Crettel","Cûgents that ask before they answer"],("See the three levels","/current-programmes/#upcoming")),
-     ("Institution","scan","For schools and universities.",["Classrooms, cohorts and timetables","Skills reports for every learner","A school view for principals and teachers"],("For institutions","/institutions/")),
-     ("Enterprise","innovate","For teams that want to learn on real work.",["Sprints built around one problem","A shared Crettel for the team","Introductions through CûComm"],("For enterprise","/enterprise/"))]
-    return '<div class="grid3">' + "".join(f'<article class="card t-{t}"><div class="planhead"><h3>{n}</h3><span>Coming soon</span></div><p>{d}</p>{ticks(x)}<p class="foot-link plan-foot">{btn("Join the waitlist", JOIN, "btn-ink", False)}<a class="tlink" href="{l[1]}">{l[0]} →</a></p></article>' for n, t, d, x, l in xs) + '</div>'
+    xs = [("Individual","learn","Learning at home or on campus.",("Join the waitlist",JOIN)),
+     ("Institution","scan","Cohorts, timetables and skills reports for schools and universities.",("For institutions","/institutions/")),
+     ("Enterprise","innovate","Teams that want to learn on real work.",("For enterprise","/enterprise/"))]
+    return plan_cards().replace(" reveal", "") + '<h3 class="forh">Who is it for?</h3><div class="grid3 fors">' + "".join(f'<a class="for t-{t}" href="{l[1]}"><strong>{n}</strong><span>{d}</span><em>{l[0]} →</em></a>' for n, t, d, l in xs) + '</div>'
 def talent_in(): return talent().split('<div class="wrap">', 1)[1].rsplit("</div></section>", 1)[0].replace("Recruiters see real projects.", "Cûttr AI is coming soon, and the talent network opens with it. Recruiters see real projects.")
 
 # ---------------------------------------------------------------- home: three more doors

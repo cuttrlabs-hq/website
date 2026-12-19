@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "30"  # asset version: raise it when css or js changes
+V = "31"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -72,28 +72,28 @@ def brain_tabs(): return tabs(["OS view", "Web view"], [os_view(), web_view()], 
 
 # ---------------------------------------------------------------- shared content
 PROGS = {
- "cuttrtalkx": dict(n="CuttrTalkX", line="Our flagship speaking programme.", lead="Turn an idea into a talk worth giving.", v="talkx", tone="learn", alt="Illustrative clip of a student speaking on stage",
+ "cuttrtalkx": dict(n="CuttrTalkX", tag="Speak, Express, Lead.", line="Our flagship speaking programme.", lead="Turn an idea into a talk worth giving.", v="talkx", tone="learn", alt="Illustrative clip of a student speaking on stage",
    pts=["Shape a personal idea into a clear talk", "Rehearse pacing, pauses and stage presence", "Refine the talk through feedback"]),
- "cuttrraga": dict(n="CuttrRaga", line="Find your voice through music.", lead="Find your voice through music.", v="raga", tone="build", alt="Illustrative clip of a student at the piano",
+ "cuttrraga": dict(n="CuttrRaga", tag="Explore, Play, Perform.", line="Find your voice through music.", lead="Find your voice through music.", v="raga", tone="build", alt="Illustrative clip of a student at the piano",
    pts=["Listen closely to rhythm and melody", "Rehearse a piece with a group", "Reflect on the performance"]),
- "cuttrjr": dict(n="CuttrJr", line="AI and machine learning, grades 3 to 8.", lead="Meet AI by building with it.", v="jr", tone="scan", alt="Illustrative clip of a child typing beside a small robot",
+ "cuttrjr": dict(n="CuttrJr", tag="Build, Code, Dream.", line="AI and machine learning, grades 3 to 8.", lead="Meet AI by building with it.", v="jr", tone="scan", alt="Illustrative clip of a child typing beside a small robot",
    pts=["Recognise patterns in familiar examples", "Explore how a model learns from data", "Build and explain a small classroom project"]),
 }
 def letters():
     out = ""
     for k, p in PROGS.items():
-        out += f'''<dialog class="letter" id="l-{k}" aria-label="{p["n"]} announcement"><button class="x" data-close aria-label="Close the letter">✕</button><div class="letter-in"><p class="eyebrow">A letter to schools</p><h2>{p["n"]}</h2><p>Dear educators,</p><p>Welcome to {p["n"]}. {p["lead"]} In this programme, your learners will:</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><p>We agree the duration with you, so it fits the timetable you already run. Pricing is tailored to your school, and a short call is the best place to start.</p><p class="sig">Syed Sadiq &amp; Kunku Goutham Krishna</p><p>Founders, Cuttr Labs</p><div class="cta-row">{btn("Book a call", CALL, "btn-light btn-lg")}</div></div></dialog>'''
+        out += f'''<dialog class="letter" id="l-{k}" aria-label="{p["n"]} announcement"><button class="x" data-close aria-label="Close the letter">✕</button><div class="letter-in"><p class="eyebrow">A letter to schools</p><h2>{p["n"]}</h2><p>Dear educators,</p><p>Welcome to {p["n"]}. {p["lead"]} In this programme, your learners will:</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><p>We agree the duration with you, so it fits the timetable you already run. Pricing is tailored to your school, and a short call is the best place to start.</p><p class="sig">Syed Sadiq &amp; Kunku Goutham Krishna</p><p>Founders, CuttrLabs</p><div class="cta-row">{btn("Book a call", CALL, "btn-light btn-lg")}</div></div></dialog>'''
     return out
 def prog_cards():
-    return '<div class="progs">' + "".join(f'''<article class="prog has-photo reveal t-{p["tone"]}" id="{k}" style="--c:var(--{p["tone"]})"><div class="photo" role="group" aria-label="{p["alt"]}">{clip(p["v"])}</div><h3>{p["n"]}</h3><p>{p["lead"]}</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><div class="buy"><strong>Custom</strong>{btn("Book a call", CALL, "btn-ink", False)}</div></article>''' for k, p in PROGS.items()) + '</div>'
-PLANS = [("Basic","learn","Start with our interactive episodes.",["A place in a Cûttr cohort","Lyceum seasons and episodes with mentors","Limited access to Cûgents","One Arcadian project to start"]),
- ("Architect","build","Everything in Basic, plus room to build.",["Community and support channels","Extended access to Cûgents","Crettel, from idea to finished work","Arcadian projects with guided builds"]),
- ("Innovator","innovate","Everything in Architect, plus the network.",["Access to Cûttr talent worldwide","CûComm, for people and ideas","Guidance to launch a project in public","Résumé services from your Crettel"])]
-def plan_cards(): return '<div class="grid3">' + "".join(f'<article class="card reveal t-{t}"><div class="planhead"><h3>{n}</h3><span>Coming soon</span></div><p>{d}</p>{ticks(x)}<p class="foot-link">{btn("Join the waitlist", JOIN, "btn-ghost", False)}</p></article>' for n, t, d, x in PLANS) + '</div>'
+    return '<div class="progs">' + "".join(f'''<article class="prog has-photo reveal t-{p["tone"]}" id="{k}" style="--c:var(--{p["tone"]})"><div class="photo" role="group" aria-label="{p["alt"]}">{clip(p["v"])}</div><h3>{p["n"]}</h3><p class="ptag">{p["tag"]}</p><p>{p["lead"]}</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><div class="buy"><strong>Custom</strong>{btn("Book a call", CALL, "btn-ink", False)}</div></article>''' for k, p in PROGS.items()) + '</div>'
+PLANS = [("Learner","learn",("Price","SGD 5","Per student","Every month",""),"Start with our interactive episodes.",["A place in a Cûttr cohort","Lyceum seasons and episodes with mentors","Limited access to Cûgents","One Arcadian project to start"]),
+ ("Architect","build",("Waitlist price","₹4,75,000","Per school","For 4 months","Standard price ₹6,00,000"),"Everything in Learner, plus room to build.",["Community and support channels","Extended access to Cûgents","Crettel, from idea to finished work","Arcadian projects with guided builds"]),
+ ("Innovator","innovate",("Waitlist price","₹6,75,000","Per school","For 4 months","Standard price ₹8,00,000"),"Everything in Architect, plus the network.",["Access to Cûttr talent worldwide","CûComm, for people and ideas","Guidance to launch a project in public","Résumé services from your Crettel"])]
+def plan_cards(): return '<div class="grid3">' + "".join(f'<article class="card reveal t-{t}"><div class="planhead"><h3>{n}</h3><span>Coming soon</span></div><div class="price"><small>{m[0]}</small><strong>{m[1]}</strong><ul><li>{m[2]}</li><li>{m[3]}</li></ul><p>{m[4] or "&nbsp;"}</p></div><p>{d}</p>{ticks(x)}<p class="foot-link">{btn("Join the waitlist", JOIN, "btn-ghost", False)}</p></article>' for n, t, m, d, x in PLANS) + '</div>'
 FAQ = [("Who can join the waitlist?","Learners, families, educators, schools and companies. Tell us who you are and we will write to you about what fits."),
  ("Which programmes can a school book today?","CuttrTalkX, CuttrRaga and CuttrJr. All three are booked by institutions."),
  ("How long does a programme run?","We agree the schedule with each school on a call, so it fits the timetable you already have."),
- ("What does it cost?","Current programmes are quoted for each school. Plans for individuals will be announced later."),
+ ("What does it cost?","CuttrTalkX, CuttrRaga and CuttrJr are quoted for each school. Learner is SGD 5 per student, per month. Architect and Innovator are priced per school for 4 months, and schools that join the waitlist pay less."),
  ("Can I try the web app now?","Not yet. It is planned for 2027, and people on the waitlist will hear first."),
  ("What can recruiters see in my Crettel?","Only what you choose to share. Sharing is planned as your decision, project by project.")]
 def faq(items=FAQ, title='Before you <span class="serif-i">join</span>.'):
@@ -111,8 +111,8 @@ PAGES = [("Learnology","/learnology/","Learn, build, innovate","learn","v3/f-lea
  ("Cûgents","/cugents/","Your newest learning buddy","connect","BOT","cugents agents agent tutor voice shortcut screen bots helper homework"),
  ("Crettel","/crettel/","A shared brain for your work","teal","v3/f-crettel.webp","crettel brain recruiter recruiters share portfolio memory notes film films resume"),
  ("CûComm","/cucomm/","People, challenges and roles","innovate","v3/f-cucomm.webp","cucomm community hackathons internships roles friends team club competition"),
- ("Current programmes","/current-programmes/","CuttrTalkX, CuttrRaga, CuttrJr","build","x","current programmes music song piano sing speaking stage talk school junior raga cuttrtalkx cuttrjr cuttrraga class"),
- ("Pricing","/pricing/","Plans and usage","build","x","pricing cost calculator price fees quote"),
+ ("Current programmes","/current-programmes/","CuttrTalkX, CuttrRaga, CuttrJr","build","x","current programmes music song piano sing speaking stage talk school junior raga cuttrtalkx cuttrjr cuttrraga cuttrhigh cuttruni high class"),
+ ("Pricing","/pricing/","Plans and usage","build","x","pricing cost calculator price fees quote learner architect innovator"),
  ("Institutions","/institutions/","For schools","learn","v3/stack-systems.webp","institutions school schools classroom teacher principal"),
  ("Enterprise","/enterprise/","For teams at work","teal","v3/stack-reality.webp","enterprise staff workforce company training"),
  ("Start-ups","/start-ups/","Upskill and recruit","connect","v3/stack-venture.webp","start-ups startup startups recruiting hiring founder idea business"),
@@ -152,7 +152,7 @@ def nav(cur):
 <span class="progress" aria-hidden="true"></span></header>'''
 def footer():
     col = lambda t, ns: f'<div><h4>{t}</h4>' + "".join(f'<a href="{P[n][0]}">{n}</a>' for n in ns) + '</div>'
-    return f'''<footer class="foot"><div class="wrap foot-in"><div class="foot-brand"><a class="foot-logo" href="/" aria-label="CûttrLabs home"><img src="{A}art/brain.webp" alt="" width="56" height="44" loading="lazy"><span class="wordmark">CûttrLabs</span></a><p>Think beyond the unimagined.</p><p class="muted">Cûttr isn’t built for today’s education. It’s built for the world students will experience tomorrow.</p></div><nav class="foot-nav" aria-label="Footer">{col("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{col("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{col("Company",["About","Careers","Contact","Press"]).replace(">Careers</a>", ">Careers</a><a href='/careers/#roles'>Open roles</a>")}<div><h4>More</h4><a href="/pricing/">Pricing</a><a href="/waitlist/">Waitlist</a><a href="/privacy/">Privacy</a><a href="mailto:hello@cuttrlabs.com">Email us</a></div></nav></div><div class="wrap foot-base"><p>Born in Singapore · © 2026 Cuttr Labs Private Limited</p></div></footer>'''
+    return f'''<footer class="foot"><div class="wrap foot-in"><div class="foot-brand"><a class="foot-logo" href="/" aria-label="CûttrLabs home"><img src="{A}art/brain.webp" alt="" width="56" height="44" loading="lazy"><span class="wordmark">CûttrLabs</span></a><p>Think beyond the unimagined.</p><p class="muted">Cûttr isn’t built for today’s education. It’s built for the world students will experience tomorrow.</p></div><nav class="foot-nav" aria-label="Footer">{col("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{col("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{col("Company",["About","Careers","Contact","Press"]).replace(">Careers</a>", ">Careers</a><a href='/careers/#roles'>Open roles</a>")}<div><h4>More</h4><a href="/pricing/">Pricing</a><a href="/waitlist/">Waitlist</a><a href="/privacy/">Privacy</a><a href="mailto:hello@cuttrlabs.com">Email us</a></div></nav></div><div class="wrap foot-base"><p>Born in Singapore · © 2026 CuttrLabs Pvt Ltd</p></div></footer>'''
 def finder():
     rows = "".join(f'<a href="{h}" data-terms="{t}" style="--c:{TONE[c][0]}"><b></b><strong>{n}</strong><small>{s}</small></a>' for n, h, s, c, _, t in PAGES)
     return f'<dialog class="finder" id="finder" aria-label="Search the site"><div class="finder-top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.4 13.4 3.6 3.6"/></svg><input type="search" aria-label="Where would you like to go?" placeholder="Try “take me to music”" autocomplete="off"><button type="button" data-close>Esc</button></div><div class="finder-list">{rows}</div><p class="finder-none" hidden>Nothing matches yet. Try music, jobs or pricing.</p></dialog>'

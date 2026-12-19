@@ -23,12 +23,11 @@
     $$(".sw6 button", ti).forEach(function (b) { b.addEventListener("click", function () { col(b); }); });
     put(6); ti._put = put; ti._col = col; ti._get = function () { return v; };
   }
-  var sh = $("#shelf");
-  if (sh) {
+  $$(".shelf").forEach(function (sh) {
     var l = $("ul", sh), bt = $$(".sh-b button", sh), ends = function () { bt[0].disabled = l.scrollLeft < 8; bt[1].disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 8; sh.classList.toggle("end", bt[1].disabled); };
     bt.forEach(function (b) { b.addEventListener("click", function () { l.scrollBy({ left: b.dataset.d * (l.firstElementChild.offsetWidth + 16), behavior: reduce ? "auto" : "smooth" }); }); });
-    l.addEventListener("scroll", ends, { passive: true }); addEventListener("resize", ends); ends();
-  }
+    l.addEventListener("scroll", ends, { passive: true }); "ResizeObserver" in window ? new ResizeObserver(ends).observe(l) : addEventListener("resize", ends); ends();
+  });
   var ch = $("#chat");
   if (ch) {
     var T = [

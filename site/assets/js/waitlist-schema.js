@@ -89,7 +89,7 @@ window.CUTTR_WAITLIST = {
       when: a => a.role === "school",
       title: "Which upcoming plan interests you?",
       options: [
-        { value: "basic", label: "Basic · Coming soon" },
+        { value: "basic", label: "Learner · Coming soon" },
         { value: "architect", label: "Architect · Coming soon" },
         { value: "innovator", label: "Innovator · Coming soon" },
         { value: "undecided", label: "Current programmes only" }
