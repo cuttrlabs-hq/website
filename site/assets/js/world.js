@@ -102,6 +102,8 @@
     $$(".mpause").forEach(function (x) { x.setAttribute("aria-label", off ? "Play the moving scenes" : "Pause the moving scenes"); }); wake();
   }); });
 
+  window.CLW = { scene: scene, wake: wake, reduce: reduce, off: function () { return off; }, play: function () { var b = $(".mpause"); if (off && b) b.click(); } };
+
   /* ---------- cards: one machine each; the ball is handed to the next card ---------- */
   var machs = $$(".mach").map(function (el) {
     var m = M[el.dataset.mach], parts = partsOf(el), first = $(".cb", el), two = first.cloneNode(true), art = el.closest(".fc-art"), card = el.closest(".fcard"), u = 1, c = 0;
