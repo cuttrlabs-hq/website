@@ -87,7 +87,7 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 
 **Landing.** `assets/js/hero.js` lays moving parts over the same still picture, on the same pixels:
 
-- The ball rolls from the book under the bridge, comes back from behind the periscope, hops through the tray and climbs home. It follows the rails measured from the picture, with gravity.
+- The ball rolls from the book under the bridge, comes out of the periscope's opening (the lens slides up), drops to the rail, is thrown into the tray and climbs home. It follows the rails measured from the picture, with gravity.
 - The block taps the bridge, the hand lifts, the lens looks toward the pointer.
 - Visitors can drag or throw the ball, tap it, or use "Roll the ball". A pause button stops all moving scenes.
 - Layers load only after the page has loaded (about 95 KB on desktop, 60 KB on phone). With reduced motion, data saver or any loading error, the still picture stays.

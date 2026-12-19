@@ -28,6 +28,7 @@
 .la-eye { border-radius: 50%; overflow: hidden; } .la-glint { inset: -20% 25%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5) 45%, rgba(255,255,255,.5) 55%, transparent); opacity: 0; }
 .la-wedge { transform-origin: 94.5% 45.5%; } .la-hand { transform-origin: 90% 74%; }
 .la-shade { background: radial-gradient(closest-side, rgba(40,20,4,.8), rgba(40,20,4,.34) 55%, transparent); transform-origin: 50% 50%; }
+.la-cast { left: 0; top: 0; width: 84%; height: 72%; background: radial-gradient(closest-side, rgba(4,12,40,.85) 62%, rgba(4,12,40,.35) 82%, transparent); opacity: 0; }
 .la-tap { background: radial-gradient(closest-side, rgba(0,26,26,.55), transparent); opacity: 0; }
 .la-shade, .la-ball, .la-marks, .la-hc { margin-left: 0; translate: -50% -50%; will-change: transform; } .la-marks { opacity: 0; } .lp-scene .la-marks img { width: 100%; height: 100%; display: block; -webkit-mask-image: none; mask-image: none; }
 .lh { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; } .lp-scene .la-hc { min-width: 48px; min-height: 48px; cursor: grab; border-radius: 50%; touch-action: pan-y; } .lp-ani.held .la-hc { cursor: grabbing; }

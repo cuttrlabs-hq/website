@@ -4,7 +4,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   var W = window.CLW, scene = document.querySelector(".lp-scene"), box = document.querySelector(".lp-play");
   if (!W || !scene || !box || W.reduce || (navigator.connection && navigator.connection.saveData)) return;
-  var X0 = 280, Y0 = 380, R = 64.7, G = 1254, AIR = 1755, CREST = 1559.1, MX = 553, MY = 628, OUT = 2336, WALL = 1226;
+  var X0 = 280, Y0 = 380, R = 64.7, G = 1254, AIR = 1755, CREST = 1559.1, MX = 552, MY = 639, OUT = 2336, WALL = 1226;
   /* height of the ball's centre along each rail, every 10 units */
   var RL = { a: 390, y: [742.7,748.5,754.4,760.3,766.2,772.2,778.4,784.8,791.5,798.7,806.5,814.9,823.9,833.2,842.5,851.4,859.6,866.9,872.9,877.8,881.4,884,885.6,886.6,887.1,887.4,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5] };
   var RR = { a: 1110, y: [888.5,888.5,888.5,888.4,888.3,888.2,888.1,887.9,887.7,887.5,887.3,887.1,886.8,886.3,885.6,884.4,882.7,880.4,877.2,873,867.9,861.9,855.1,847.8,840.2,832.6,825.1,817.9,811.2,805,799.4,794.5,790.2,786.5,783.3,780.6,778.4,776.5,775.1,774,773.3,772.7,772.4,772.3,772.3,772.4,772.7,773.2,773.9,774.9,776.2,777.9,780,782.6,785.7,789.3,793.6,798.4,803.7,809.6,815.9,822.6,829.7,836.9,844.4,851.8,859.1,866.1,872.5,878.1,882.9,886.7,889.6,891.8,893.3,894.4,895.1,895.6,895.9,896.1,896.2,896.2,896.2,896.1,895.9,895.6,895.3,894.9,894.5,893.9,893.2,892.4,891.3,889.8,888.1,886,883.6,880.9,877.9,874.6,871.1,867.3,863.4,859.2,854.9,850.4,845.8,841.1,836.2,831.3,826.3,821.3,816.4,811.7,807,802.4,797.8,793.3,788.7,784.2,779.7,775.2,770.7,766.1,761.6,757.1,752.6] };
@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   add("back", 280, 380, 2200, 640, "back");
   var eye = document.createElement("div"); eye.className = "la la-eye"; eye.style.cssText = "left:" + (490 - X0) / 22 + "%;top:" + (539 - Y0) / 6.4 + "%;width:" + 134 / 22 + "%;height:" + 174 / 6.4 + "%"; st.appendChild(eye);
   var lens = new Image(); lens.alt = ""; lens.src = V + "lens" + sfx + ".webp"; lens.className = "la"; lens.style.cssText = "left:-1.49%;top:-1.15%;width:102.99%;height:102.3%"; eye.appendChild(lens); var glint = document.createElement("i"); glint.className = "la la-glint"; eye.appendChild(glint);
+  var rim = document.createElement("div"), cast = document.createElement("i"); rim.className = "la la-eye"; rim.style.cssText = "left:" + (442 - X0) / 22 + "%;top:" + (508 - Y0) / 6.4 + "%;width:" + 202 / 22 + "%;height:" + 236 / 6.4 + "%"; cast.className = "la la-cast"; rim.appendChild(cast); st.appendChild(rim); /* the ball's shadow on the pipe's rim */
   add("tap", 2096, 590, 90, 44); add("wedge", 2064, 402, 264, 191, "wedge"); add("hand", 802, 513, 298, 233, "hand");
   add("shade", -95, -32, 190, 64); add("ball", -69.2, -69.2, 138.4, 138.4, "ball"); add("marks", -64.7, -64.7, 129.4, 129.4);
   [el.shade, el.ball, el.marks].forEach(function (e) { e.style.left = e.style.top = "0"; });
@@ -72,9 +73,9 @@ document.addEventListener("DOMContentLoaded", function () {
       v += ((CREST - x) * 22 - v * 7) * dt; x += v * dt; y = at(RR, x); if (Math.abs(x - CREST) < .25 && Math.abs(v) < 1.5) { x = CREST; y = at(RR, x); settle(); }
     }
     else if (mode === "away") { seen = false; if (t > .15 && gT > 2) gT = 0; if (t > 1.15) lidTo = 1; if (t > 1.4) { x = px = MX; y = MY; v = 0; far = .6; roll = spin0; go("out"); } }
-    else if (mode === "out") { /* the lens slides up and the ball rolls out of the dark of the pipe, then drops to the rail and bounces into the tray */
-      var o = clamp(t / .5, 0, 1); x = MX + 34 * o * o; y = MY + 3 * o; far = .6 + .4 * io(o / .85);
-      if (o === 1) { far = 1; fly(x, y, 655, y - 2, 887.5, function () { hT = 0; fly(655, 887.5, 815, 800, 817, function () { go("tray"); }); }); }
+    else if (mode === "out") { /* the lens slides up and the ball rolls out of the dark of the pipe, tips over the lip, drops to the sloping rail and is thrown into the tray */
+      var o = clamp(t / .5, 0, 1); x = MX + 20 * (.35 * o + .65 * io(o)); y = MY + 9 * o; far = .6 + .4 * Math.pow(o, 1.3); /* on the floor of the pipe, toward us */
+      if (o === 1) { far = 1; fly(x, y, 582, y, 878.6, function () { hT = 0; fly(582, 878.6, 815, 800, 817, function () { go("tray"); }); }); }
     }
     else if (mode === "tray") { if (x > 940) v += Math.min(climb - v, 1500 * dt); x += v * dt; y = 817; if (x > 1062) { v = climb; fly(x, y, 0, 795, 0, function () { v = need(x, CREST - 40, 70); home = true; go("roll"); }, true); } }
     else if (mode === "air") {
@@ -108,6 +109,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var oa = mode === "out" ? clamp(t / .12, 0, 1).toFixed(2) : ""; if (el.ball._a !== oa) { el.ball._a = oa; el.ball.style.opacity = oa; }
       glow = Math.max(glow, clamp(Math.abs(roll) / Math.PI, 0, 1)); /* the skin shows as it first turns, never on the spot */ var o = (glow * (oa === "" ? 1 : oa * oa)).toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
     }
+    var cs = mode === "out" ? clamp((t - .18) / .26, 0, 1) : mode === "air" && x < 600 && air.y1 > 870 ? clamp((790 - y) / 110, 0, 1) : 0, co = (cs * .8).toFixed(2);
+    if (cast._o !== co) { cast._o = co; cast.style.opacity = co; } if (cs) tr(cast, "translate3d(" + ((x - 442 + 14) * k).toFixed(2) + "px," + ((y - 508 + 24) * k).toFixed(2) + "px,0) translate(-50%,-50%) scale(" + far.toFixed(3) + ")");
     /* the block on its peg: down to tap the bridge, a short rest, back with a little give */
     wT += dt; hT += dt; gT += dt;
     var w = wT < .3 ? -7.3 * (wT / .3) * (wT / .3) : wT < .4 ? -7.3 : wT < 1.3 ? -7.3 + 7.3 * out3((wT - .4) / .5) + 1.1 * Math.sin(Math.PI * clamp((wT - .62) / .5, 0, 1)) : 0;
