@@ -72,7 +72,9 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 ## 19 December, second round: scope cross-check and full review
 - The founders' scope page was read again in full. Only the pricing section had changed. Missing parts were added in `tools/more.py`, with behaviour in `site/assets/js/more.js` and styles at the end of `world.css`.
 - Home: spaces switch, colour dial, three link cards. Crettel: context, spark ideas, shelf, sharing. Cûgents: build flow, every-step card, team chat, six ready-made jobs, safety, its own FAQ. Pricing: Cûttr AI (coming soon) and Current programmes. Open roles links.
-- Full design review done; findings fixed: chat panel, builder text, flip clock under reduced motion, Cûgents FAQ, joined lines, menu position, tab heights, tick marks, small labels.
+- Full design review done; most findings fixed: chat panel, builder text, flip clock under reduced motion, Cûgents FAQ, joined lines, menu position, tab heights, tick marks, small labels.
+- Last look over every page at 1440 and 375 px: reworded headings that sat close to the reference sites, fixed the domino overlap, the programme tick marks and the Start-ups map.
+- Known and not fixed: about 1.27 MB of pictures on the phone home page after a full scroll (target 0.7 MB); spare space inside the Learnology tabs on a phone; Cûgents is long and has two builders; waitlist intro is the same for every entry point.
 - The waitlist clock shows a sample number and says so. When a live count is connected it shows only the real count; nothing is added to it.
 - Not checked: Safari, a real phone, a real waitlist entry.
 - Open with the founders: legal company name (privacy page and footer differ) and approval of the privacy text, "world's first" and "three years" wording, how the referral list moves people up, Catalyst, blog, social links, prices, live count, role pay and benefits, typeface.

@@ -13,12 +13,12 @@
   var ti = $("#tint");
   if (ti) {
     var d = $(".dial", ti), out = $("output", d), tk = $$(".tk", d), v = 6, held = false, name = "Green";
-    var put = function (n) { v = Math.max(0, Math.min(11, n)); var r = Math.round(v); ti.style.setProperty("--v", v.toFixed(2)); d.setAttribute("aria-valuenow", r); d.setAttribute("aria-valuetext", r + " of 11, " + name); out.textContent = r; tk.forEach(function (t, i) { t.classList.toggle("on", i <= r); }); };
-    var from = function (e) { var b = $("svg", d).getBoundingClientRect(), a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI, n = (Math.max(-135, Math.min(135, a)) + 135) / 270 * 11; if (held && Math.abs(n - v) > 7) return; put(n); };
+    var put = function (n) { v = Math.max(0, Math.min(10, n)); var r = Math.round(v); ti.style.setProperty("--v", v.toFixed(2)); d.setAttribute("aria-valuenow", r); d.setAttribute("aria-valuetext", r + " of 10, " + name); out.textContent = r; tk.forEach(function (t, i) { t.classList.toggle("on", i <= r); }); };
+    var from = function (e) { var b = $("svg", d).getBoundingClientRect(), a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI, n = (Math.max(-135, Math.min(135, a)) + 135) / 270 * 10; if (held && Math.abs(n - v) > 7) return; put(n); };
     d.addEventListener("pointerdown", function (e) { from(e); held = true; d.setPointerCapture(e.pointerId); });
     d.addEventListener("pointermove", function (e) { if (held) from(e); });
     ["pointerup", "pointercancel"].forEach(function (n) { d.addEventListener(n, function () { if (held) { held = false; put(Math.round(v)); } }); });
-    d.addEventListener("keydown", function (e) { var k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -11, End: 11 }[e.key]; if (k) { e.preventDefault(); put(Math.round(v) + k); } });
+    d.addEventListener("keydown", function (e) { var k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -10, End: 10 }[e.key]; if (k) { e.preventDefault(); put(Math.round(v) + k); } });
     $$(".sw6 button", ti).forEach(function (b) { b.addEventListener("click", function () { $$(".sw6 button", ti).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); name = b.getAttribute("aria-label"); ti.style.setProperty("--k", "var(--c-" + b.dataset.col + ")"); put(v); }); });
     put(6);
   }
