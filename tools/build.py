@@ -3,6 +3,7 @@
 import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from parts import *
+from more import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 I = lambda t: f'<span class="serif-i">{t}</span>'
 def out(path, html_):
@@ -52,10 +53,10 @@ ORG = '<script type="application/ld+json">{"@context": "https://schema.org", "@t
 landing = "\n".join([BAND, HERO, STRIP,
     section(head("Cûttr’s Learnology", f"One journey, {I('three')} ways in.", "Start as a learner, grow into an architect, finish as an innovator.") + learn_tabs(), id="learnology"),
     ASK,
-    section(head("The platform", f"Be part of pioneering {I('agentic')} education.", "Agents that ask before they answer, so you learn how to think it through.") + feature_stack() + joined(), id="features"),
+    section(head("The platform", f"Be part of pioneering {I('agentic')} education.", "Agents that ask before they answer, so you learn how to think it through.") + feature_stack() + joined() + spaces(), id="features"),
     section(head("Crettel", f"Your work, seen {I('two')} ways.", "Read it like a desktop, or follow it like a map. Switch whenever you like.") + '<div class="reveal">' + brain_tabs() + '</div>' + RECRUIT, tint=True, id="crettel"),
     section(head("Edu Stacks", "Nine capabilities every learner builds.", "Not more facts. The ways of thinking that matter when machines can answer almost anything.", False) + stacks() + '<p class="more">and <span aria-label="infinitely">∞</span> many more in the pipeline</p>', id="stacks"),
-    section(INVITES), ORIGIN, faq(), closing()])
+    section(INVITES + doors()), ORIGIN, faq(), closing()])
 out("/", page("/", "CûttrLabs · Think beyond the unimagined", "Agentic education from Grade 3 to university. Learn, build and innovate with Cûttr. Book CuttrTalkX, CuttrRaga or CuttrJr for your school.", landing, headx=ORG, extra=letters()))
 
 # ================================================================= inner pages
@@ -83,26 +84,34 @@ MOODS = [("learn","","Curious.","What do you notice first?|What changed between 
 w("/cugents/", "Cûgents", "Cûgents are learning buddies that ask before they answer. Voice, drawing and background tasks, with your permission.",
   phero("Cûgents", f"Your newest learning {I('buddy')}.", "It never hands you the answer. It asks the question that gets you there.",
     pst("learn", '<div style="display:grid;justify-items:center;width:100%"><p class="bubble-top" id="say" aria-live="polite">Tap one of us. We all ask, in our own way.</p><div class="crowd">' + "".join(f'<button class="botbtn" type="button" aria-label="{t} Cûgent: ask me something" data-say="{s}">{bot(c, r, n=i % 3 + 1)}</button>' for i, (c, r, t, s) in enumerate(MOODS)) + '</div></div>', "paper")),
+  section(head("Build one", f"You set the job. It finds the {I('question')}.", "Describe what you are working on, choose what it may read, and change your mind whenever you like.") + flow()),
   section(head("What it can do", f"A hint, right where you {I('need')} it.", "You hold the key. A Cûgent looks, listens or works only when you ask it to.") + cards([
     ("learn","On screen","Circle the part that <span>puzzles you</span>.","Hold a shortcut and draw around anything. Your Cûgent sees that part and asks about it.",W_AGENT,JW_,None),
     ("learn","Voice","Talk it <span>through</span>.","Explain your idea in your own words. It listens, then asks the one thing you skipped.",W_VOICE,JW_,None),
-    ("learn","Tasks","Work in the <span>background</span>.","Give it access to one project and a job to do. You check the result before anything is saved.",W_TASK,JW_,("Read about permissions","/privacy/"))], "What a Cûgent can do").replace('class="fstack"', 'class="fstack blue"')),
+    ("learn","Tasks","Work in the <span>background</span>.","Give it access to one project and a job to do. You check the result before anything is saved.",W_TASK,JW_,("Read about permissions","/privacy/")),
+    ("learn","In the open","See every <span>step it took</span>.","What it read, what it noticed and why it chose that question. Nothing happens behind a curtain.",W_GLASS,JW_,None)], "What a Cûgent can do").replace('class="fstack"', 'class="fstack blue"')),
   f'<section class="section"><div class="wrap"><div class="count paper-lt"><p class="eyebrow">The Beta Cohort</p><h2>Curious minds are already in line.</h2><div class="count-in">{flip()}<div class="count-bot">{bot("learn")}</div></div>{"".join(f'<span class="stroll s{i}">{bot(c, s, n=i)}</span>' for i, (c, s) in enumerate((("connect","r-arch"),("scan","r-drop"),("innovate","r-leaf")), 1))}</div></div></section>',
-  section(two(h("Agent builder", f"Teach one {I('your')} subject.", "Pick a topic, set a goal and choose what it may read. Custom Cûgents are planned as a paid extra."), BUILDER), tint=True),
+  section(head("Work side by side", f"A small team, always {I('curious')}.", "Give each Cûgent one job. Tap a name to see how it talks.") + team_chat()),
+  section(head("Ready-made", f"Start with one that knows the {I('job')}.", "No blank page. Pick a Cûgent, then make it yours.") + jobs(), tint=True),
+  section(two(h("Agent builder", f"Teach one {I('your')} subject.", "Pick a topic, set a goal and choose what it may read. Custom Cûgents are planned as a paid extra."), BUILDER), id="builder-sec"),
+  section(head("Safety", f"You are always in {I('charge')}.") + safe(), tint=True),
   faq(title=f"Before you {I('meet')}."), closing(False))
 
 def persp(tag, title, text, items, tone, b): return stage(tone, tag, title, text, win(b, '<ul class="todo">' + "".join(f'<li class="{"now" if i == 2 else "ok"}">{a}<small>{s}</small></li>' for i, (a, s) in enumerate(items)) + '</ul>'), ("Join the waitlist", JOIN))
 w("/crettel/", "Crettel", "Crettel is a shared brain for your projects, notes and people. Show recruiters how you think.",
   phero("Crettel", f"A brain for {I('everything')} you make.", "Your projects, notes and people, connected. Nothing you learn gets lost again.", f'<div class="pstage plain t-teal" style="padding:clamp(14px,3vw,40px)"><div class="os" style="width:100%;height:auto"><div class="win-bar"><img src="{A}art/brain.webp" alt="" width="22" height="17">My Crettel<em>Preview</em></div><div style="padding:clamp(8px,2vw,26px)">{web()}{web(True)}</div></div></div>'),
-  section(head("Two views", f"A desk, or a {I('map')}.", "The OS view keeps things tidy. The web view shows what led to what.") + brain_tabs()),
+  section(head("One brain", f"It knows what your assistants {I('don’t')}.") + context()),
+  section(head("Two views", f"Everything you know, in one {I('place')}.", "Read it like a desk, or follow it like a map.") + cols3([("Never lose the thread","The video, the note and the half idea from last term are one search away."),("Explain it once","Your projects already say what you tried, so you can start from there."),("Spot the link","Two subjects, one pattern. The map shows you where they touch.")]) + brain_tabs()),
+  section(head("Spark ideas", f"Where one thought finds {I('another')}.", "Four ways to work with what you already have.") + spark(), tint=True),
   section(head("From every seat", f"The same brain, for {I('different')} people.") + tabs(["Junior","High school","University","Recruiter","Principal"], [
     persp("Junior","Keep every <span>“why?”</span>","Questions, drawings and small experiments, saved from the first day.",[("Why do leaves fall?","Question"),("Leaf drawing","Notes"),("Two-week leaf count","Experiment")],"learn","Discovery journal"),
     persp("High school","Build a portfolio <span>as you go</span>","Each project adds itself, with the steps and the result. Nothing to rebuild in Grade 12.",[("Project proposal","Done"),("Model comparison","Done"),("Reflection","Writing")],"build","Capstone"),
     persp("University","Research that <span>stays connected</span>","Link a paper to the experiment it started and the people who helped.",[("Literature review","12 sources"),("Experiment results","3 runs"),("Peer feedback","2 open")],"innovate","Research notebook"),
     persp("Recruiter","See how someone <span>thinks</span>","Open a project a learner chose to share and follow the decisions behind it.",[("Selected projects","4 shared"),("Skills shown","6"),("Learner’s notes","Reading")],"scan","Shared portfolio"),
     persp("Principal","See the school’s <span>progress</span>","Project milestones and skills reports for a whole cohort, in one place.",[("Cohort briefs","Grade 8"),("Milestones","On track"),("Skills reports","Ready to review")],"teal","School overview")], "Who is looking"), tint=True),
-  section(two(h("Connections", f"Bring the tools you {I('already')} use.", "Connect an assistant and choose what it may read. These connections are planned for the web app."), '<div class="logos">' + "".join(f"<span>{x}</span>" for x in ("ChatGPT","Claude","Gemini","Grok")) + '</div>')),
-  section(two(h("For recruiters", f"Hire the {I('thinking')}, not the CV.", "Learners choose which projects to share. You see the first draft, the mistake and the fix.", f'<div class="cta-row">{btn("Share your portfolio","/waitlist/?intent=portfolio","btn-ink btn-lg")}</div>'), f'<img class="art" src="{V3}f-crettel.webp" alt="A clay tower with three drawers, each keeping one small shape" width="1000" height="800" loading="lazy">'), tint=True),
+  section(head("On the shelf", f"Courses, projects and the people you {I('met')}.", "A look at what one Crettel could hold after a year.", False) + shelf()),
+  section(sharing(), tint=True),
+  section(two(h("For recruiters", f"Hire the {I('thinking')}, not the CV.", "Learners choose which projects to share. You see the first draft, the mistake and the fix.", f'<div class="cta-row">{btn("Share your portfolio","/waitlist/?intent=portfolio","btn-ink btn-lg")}</div>'), f'<img class="art" src="{V3}f-crettel.webp" alt="A clay tower with three drawers, each keeping one small shape" width="1000" height="800" loading="lazy">')),
   closing())
 
 w("/cucomm/", "CûComm", "Find teammates, challenges, internships and roles in the Cûttr community.",
@@ -115,17 +124,17 @@ w("/cucomm/", "CûComm", "Find teammates, challenges, internships and roles in t
   section(two(h("The table", f"Pull up a {I('chair')}.", "Every project on the board has room for someone who thinks differently from the person who started it.", f'<p style="margin-top:24px"><a class="tlink" href="/waitlist/">Save your seat →</a></p>'), f'<img class="art" src="{V3}f-cucomm.webp" alt="Two clay figures with their arms up" width="1000" height="800" loading="lazy">')),
   talent(), closing())
 
-UP = '<div class="grid3">' + "".join(f'<article class="card t-{t} soft"><h3>{n}</h3><p>{d}</p><p class="foot-link"><strong>Coming soon</strong></p></article>' for n, t, d, _ in PLANS) + f'</div><div class="cta-row" style="justify-content:center;margin-top:30px">{btn("Join the waitlist", JOIN)}{btn("Book a call", CALL, "btn-ghost", False)}</div><div class="crowd upc" data-roll aria-hidden="true">{bot("learn")}{bot("build","r-drop","happy",n=2)}{bot("scan","r-sq",n=3)}</div>'
+UP = plan_cards().replace(' reveal', '') + f'<div class="cta-row" style="justify-content:center;margin-top:30px">{btn("Join the waitlist", JOIN)}{btn("Book a call", CALL, "btn-ghost", False)}</div><div class="crowd upc" data-roll aria-hidden="true">{bot("learn")}{bot("build","r-drop","happy",n=2)}{bot("scan","r-sq",n=3)}</div>'
 w("/current-programmes/", "Current programmes", "CuttrTalkX for speaking, CuttrRaga for music, CuttrJr for AI and machine learning in grades 3 to 8. Booked by schools.",
   phero("Current programmes", f"Three programmes. {I('Your')} timetable.", "Speaking, music and AI, booked by schools and shaped around your cohort.", ""),
-  section(tabs(["Current","Upcoming"], [prog_cards().replace(" reveal", ""), UP], "Programmes"), id="programmes"),
+  section(tabs(["Current","Upcoming"], [prog_cards().replace(" reveal", ""), UP], "Programmes", attrs=['data-hash="current" id="current"','data-hash="upcoming" id="upcoming"']), id="programmes"),
   section(head("How it starts", "From first call to first class.", "", False) + '<div class="grid3">' + card("learn","Tell us about your school","Share the grades, the group size and what you hope changes.","01") + card("build","Agree the plan","We set the schedule with you, and send a quote for your school.","02") + card("innovate","Begin","Learners start making in the first session, and finish with something to show.","03") + '</div>', tint=True),
   closing())
 
 w("/pricing/", "Pricing", "Current school programmes are quoted for each school. Plans for individuals are coming soon.",
   phero("Pricing", f"Pay for what your learners {I('use')}.", "Current programmes are quoted for each school. New plans are on their way.", "").replace('<section class="phero">', '<section class="phero" style="padding-bottom:0">'),
-  section(tabs(["Schools and institutions","Individuals"], [prog_cards().replace(" reveal", "").replace(' id="cuttr', ' data-p="cuttr'), plan_cards().replace(" reveal", "")], "Who is it for?", attrs=['data-hash="schools"','data-hash="individuals"'])),
-  section(head("Usage calculator", f"See the size of a {I('month')}.", "Move the sliders. It shows usage only, since prices will be announced later.") + '<div class="calc reveal" id="calc"><form class="form" onsubmit="return false">' + "".join(f'<label><span>{l}<b>{v}</b></span><input type="range" name="{n}" min="{a}" max="{b}" step="{s}" value="{v}"></label>' for l, n, a, b, s, v in (("Students","students",5,5000,5,60),("Learning hours per student","hours",1,40,1,8),("Cûgent credits per student","credits",10,500,10,50))) + '</form><div class="calc-out" aria-live="polite"><div><strong id="o-hours">480</strong><span>learning hours a month</span></div><div><strong id="o-cred">3,000</strong><span>Cûgent credits a month</span></div><p class="fine">An estimate for planning, not a quote.</p></div></div>', tint=True),
+  section(tabs(["Cûttr AI <em>Coming soon</em>","Current programmes"], [ai_plans() + talent_in(), prog_cards().replace(" reveal", "").replace(' id="cuttr', ' data-p="cuttr')], "Choose a plan", attrs=['data-hash="cuttr-ai" id="cuttr-ai"','data-hash="programmes"'], cls="big")),
+  section(head("Usage-based pricing", f"See the size of a {I('month')}.", "Move the sliders. It shows usage only, since prices will be announced later.") + '<div class="calc reveal" id="calc"><form class="form" onsubmit="return false">' + "".join(f'<label><span>{l}<b>{v}</b></span><input type="range" name="{n}" min="{a}" max="{b}" step="{s}" value="{v}"></label>' for l, n, a, b, s, v in (("Students","students",5,5000,5,60),("Learning hours per student","hours",1,40,1,8),("Cûgent credits per student","credits",10,500,10,50))) + '</form><div class="calc-out" aria-live="polite"><div><strong id="o-hours">480</strong><span>learning hours a month</span></div><div><strong id="o-cred">3,000</strong><span>Cûgent credits a month</span></div><p class="fine">An estimate for planning, not a quote.</p></div></div>', tint=True),
   faq([("When can we get a quote?","Book a call with your cohort size and the programme you like. We prepare a quote for your school after that."),FAQ[2],("When will individual plans open?","Basic, Architect and Innovator are coming soon. Join the waitlist and we will write to you first."),("What is a Cûgent credit?","A planned measure of how much help a Cûgent gives. The final rate will be shared before plans open.")], f"Good to {I('know')}."),
   closing())
 
@@ -167,7 +176,7 @@ ROLES = [("learning","Learning",["Learning Designer","Curriculum Editor","AI Cur
 w("/careers/", "Careers", "Roles opening soon at CûttrLabs across learning, product, research and community.",
   phero("Careers", f"Build the thing you {I('wished')} you had at school.", "Small team, real classrooms, and a lot left to invent.", picture("careers", shapes=False), cta=False),
   section(head("How we work", "Three habits.", "", False) + '<div class="grid3">' + card("learn","Start in the classroom","Watch a learner try it before you change it. Write down what surprised you.","01") + card("build","Share early","Bring the sketch, the rough cut or the half-built version.","02") + card("innovate","Leave a trail","Say why you chose it, so the next person can build on it.","03") + '</div>'),
-  section(head("Roles", f"Opening {I('soon')}.", "Titles, pay and terms will be confirmed when each role opens.", False) + '<div class="seg-wrap">' + tabs(["All teams","Learning","Product","Research","Community"], [""]*5, "Filter roles by team", left=True, attrs=[f'data-team-tab="{x}"' for x in ("all","learning","product","research","community")]).replace('<div class="panes">','<div class="panes" hidden>') + '</div><div class="roles">' + "".join(f'<div class="role" data-team="{k}"><strong>{r}</strong><span>{n}<br><small>Salary, equity and full-time or hybrid: to be confirmed</small></span><em class="cs">Coming soon</em></div>' for k, n, rs in ROLES for r in rs) + '</div>', tint=True),
+  section(head("Roles", f"Opening {I('soon')}.", "Titles, pay and terms will be confirmed when each role opens.", False) + '<div class="seg-wrap">' + tabs(["All teams","Learning","Product","Research","Community"], [""]*5, "Filter roles by team", left=True, attrs=[f'data-team-tab="{x}"' for x in ("all","learning","product","research","community")]).replace('<div class="panes">','<div class="panes" hidden>') + '</div><div class="roles">' + "".join(f'<div class="role" data-team="{k}"><strong>{r}</strong><span>{n}<br><small>Salary, equity and full-time or hybrid: to be confirmed</small></span><em class="cs">Coming soon</em></div>' for k, n, rs in ROLES for r in rs) + '</div>', tint=True, id="roles"),
   section(head("The process", "Four steps, no surprises.", "", False) + '<div class="grid4">' + card("learn","Hello","A short first chat.","01") + card("build","The work","Talk through something you made.","02") + card("innovate","The team","Meet the people you would work with.","03") + card("scan","The offer","In writing, with pay and terms.","04") + '</div>'), closing())
 
 w("/careers/admin/", "Draft a role", "Founder preview for drafting job openings.",

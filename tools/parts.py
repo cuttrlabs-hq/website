@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "21"  # asset version: raise it when css or js changes
+V = "23"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -144,15 +144,15 @@ def nav(cur):
 <div class="nav-cta" style="margin-left:0">{btn("Book a call", CALL, "btn-ghost", False)}{btn("Join the waitlist", JOIN, "btn-ink magnetic", False)}</div>
 <button class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
 <div class="mega" id="mega" aria-hidden="true"><div class="mega-card">
-<div class="pane" data-pane="product"><div class="pane-cols"><div class="col"><p class="col-h">Platform</p>{mi("Learnology","apple","Platform","Go from a first question to a finished project.")}{mi("Cûgents","bot","Platform","A guide who asks before it answers.")}{mi("Crettel","brain","Platform","All your context in one place.")}{mi("CûComm","comm","Platform","Find the people who build what you build.")}</div><div class="col"><p class="col-h">Current programmes</p>{pmi("cuttrtalkx","v2/talkx.webp")}{pmi("cuttrraga","v2/raga.webp")}{pmi("cuttrjr","v2/jr.webp")}</div>{swap}</div></div>
+<div class="pane" data-pane="product"><div class="pane-cols"><div class="col"><p class="col-h">Learn</p>{mi("Learnology","apple","Platform","Go from a first question to a finished project.")}<p class="col-h col-h2">Features</p>{mi("Cûgents","bot","Platform","A guide who asks before it answers.")}{mi("Crettel","brain","Platform","All your context in one place.")}{mi("CûComm","comm","Platform","Find the people who build what you build.")}</div><div class="col"><p class="col-h">Current programmes</p>{pmi("cuttrtalkx","v2/talkx.webp")}{pmi("cuttrraga","v2/raga.webp")}{pmi("cuttrjr","v2/jr.webp")}</div>{swap}</div></div>
 <div class="pane" data-pane="use"><div class="pane-cols"><div class="col"><p class="col-h">Cûttr for</p>{mi("Institutions")}{mi("Universities")}</div><div class="col"><p class="col-h">&nbsp;</p>{mi("Enterprise")}{mi("Start-ups")}</div></div></div>
-<div class="pane" data-pane="company"><div class="pane-cols"><div class="col"><p class="col-h">CûttrLabs</p>{mi("About")}{mi("Careers")}{mi("Contact")}{mi("Press")}</div><a class="feat feat-teal" href="{CALL}"><span class="feat-art"><img src="{A}v3/about-1000.webp" alt="" loading="lazy"></span><small>Schools and partners</small><strong>Book a call with the founders</strong></a></div></div>
+<div class="pane" data-pane="company"><div class="pane-cols"><div class="col"><p class="col-h">CûttrLabs</p>{mi("About")}{mi("Careers")}{mi("Open roles", ico=("connect", "v3/f-publish.webp"), href="/careers/#roles", sub="See every team")}</div><div class="col"><p class="col-h">Get in touch</p>{mi("Contact")}{mi("Press")}</div><a class="feat feat-teal" href="{CALL}"><span class="feat-art"><img src="{A}v3/about-1000.webp" alt="" loading="lazy"></span><small>Schools and partners</small><strong>Book a call with the founders</strong></a></div></div>
 </div></div>
 <div class="mnav" id="mnav" hidden>{mob("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{mob("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{mob("Company",["About","Careers","Contact","Press"])}<a href="/pricing/" style="padding:14px 4px;font:600 1.05rem/1 var(--f-head);text-decoration:none">Pricing</a>{btn("Join the waitlist", JOIN, "btn-ink", False)}{btn("Book a call", CALL, "btn-ghost", False)}</div>
 <span class="progress" aria-hidden="true"></span></header>'''
 def footer():
     col = lambda t, ns: f'<div><h4>{t}</h4>' + "".join(f'<a href="{P[n][0]}">{n}</a>' for n in ns) + '</div>'
-    return f'''<footer class="foot"><div class="wrap foot-in"><div class="foot-brand"><a class="foot-logo" href="/" aria-label="CûttrLabs home"><img src="{A}art/brain.webp" alt="" width="56" height="44" loading="lazy"><span class="wordmark">CûttrLabs</span></a><p>Think beyond the unimagined.</p><p class="muted">Cûttr isn’t built for today’s education. It’s built for the world students will experience tomorrow.</p></div><nav class="foot-nav" aria-label="Footer">{col("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{col("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{col("Company",["About","Careers","Contact","Press"])}<div><h4>More</h4><a href="/pricing/">Pricing</a><a href="/waitlist/">Waitlist</a><a href="/privacy/">Privacy</a><a href="mailto:hello@cuttrlabs.com">Email us</a></div></nav></div><div class="wrap foot-base"><p>Born in Singapore · © 2026 Cuttr Labs Private Limited</p></div></footer>'''
+    return f'''<footer class="foot"><div class="wrap foot-in"><div class="foot-brand"><a class="foot-logo" href="/" aria-label="CûttrLabs home"><img src="{A}art/brain.webp" alt="" width="56" height="44" loading="lazy"><span class="wordmark">CûttrLabs</span></a><p>Think beyond the unimagined.</p><p class="muted">Cûttr isn’t built for today’s education. It’s built for the world students will experience tomorrow.</p></div><nav class="foot-nav" aria-label="Footer">{col("Product",["Learnology","Cûgents","Crettel","CûComm","Current programmes"])}{col("Use cases",["Institutions","Universities","Enterprise","Start-ups"])}{col("Company",["About","Careers","Contact","Press"]).replace(">Careers</a>", ">Careers</a><a href='/careers/#roles'>Open roles</a>")}<div><h4>More</h4><a href="/pricing/">Pricing</a><a href="/waitlist/">Waitlist</a><a href="/privacy/">Privacy</a><a href="mailto:hello@cuttrlabs.com">Email us</a></div></nav></div><div class="wrap foot-base"><p>Born in Singapore · © 2026 Cuttr Labs Private Limited</p></div></footer>'''
 def finder():
     rows = "".join(f'<a href="{h}" data-terms="{t}" style="--c:{TONE[c][0]}"><b></b><strong>{n}</strong><small>{s}</small></a>' for n, h, s, c, _, t in PAGES)
     return f'<dialog class="finder" id="finder" aria-label="Search the site"><div class="finder-top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.4 13.4 3.6 3.6"/></svg><input type="search" aria-label="Where would you like to go?" placeholder="Try “take me to music”" autocomplete="off"><button type="button" data-close>Esc</button></div><div class="finder-list">{rows}</div><p class="finder-none" hidden>Nothing matches yet. Try music, jobs or pricing.</p></dialog>'
@@ -177,7 +177,7 @@ def page(path, title, desc, main, headx="", noindex=False, extra=""):
 </main>
 {footer()}
 {finder()}{extra}
-<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script>
+<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/more.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script>
 </body>
 </html>
 '''

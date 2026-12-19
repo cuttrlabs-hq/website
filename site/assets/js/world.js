@@ -297,6 +297,6 @@
   $$(".stacks.fans li").forEach(function (li) { li.addEventListener("click", function () { var on = li.classList.contains("tap"); $$(".stacks.fans li.tap").forEach(function (x) { x.classList.remove("tap"); }); li.classList.toggle("tap", !on); }); });
   $$(".shr").forEach(function (u) { var out = u.nextElementSibling; u.addEventListener("click", function (e) {
     var b = e.target.closest("[role=switch]"); if (!b) return; b.setAttribute("aria-checked", String(b.getAttribute("aria-checked") !== "true"));
-    var n = $$('[aria-checked="true"]', u).length; out.innerHTML = n ? "<b>" + n + (n === 1 ? " project" : " projects") + "</b> shared with 1 recruiter" : "<b>Nothing</b> is shared";
+    if (!out) return;     var n = $$('[aria-checked="true"]', u).length; out.innerHTML = n ? "<b>" + n + (n === 1 ? " project" : " projects") + "</b> shared with 1 recruiter" : "<b>Nothing</b> is shared";
   }); });
 })();
