@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "29"  # asset version: raise it when css or js changes
+V = "30"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'

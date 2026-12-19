@@ -4,7 +4,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   var W = window.CLW, scene = document.querySelector(".lp-scene"), box = document.querySelector(".lp-play");
   if (!W || !scene || !box || W.reduce || (navigator.connection && navigator.connection.saveData)) return;
-  var X0 = 280, Y0 = 380, R = 64.7, G = 1254, AIR = 1755, CREST = 1559.1, OUT = 2336, WALL = 1226;
+  var X0 = 280, Y0 = 380, R = 64.7, G = 1254, AIR = 1755, CREST = 1559.1, MX = 553, MY = 628, OUT = 2336, WALL = 1226;
   /* height of the ball's centre along each rail, every 10 units */
   var RL = { a: 390, y: [742.7,748.5,754.4,760.3,766.2,772.2,778.4,784.8,791.5,798.7,806.5,814.9,823.9,833.2,842.5,851.4,859.6,866.9,872.9,877.8,881.4,884,885.6,886.6,887.1,887.4,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5,887.5] };
   var RR = { a: 1110, y: [888.5,888.5,888.5,888.4,888.3,888.2,888.1,887.9,887.7,887.5,887.3,887.1,886.8,886.3,885.6,884.4,882.7,880.4,877.2,873,867.9,861.9,855.1,847.8,840.2,832.6,825.1,817.9,811.2,805,799.4,794.5,790.2,786.5,783.3,780.6,778.4,776.5,775.1,774,773.3,772.7,772.4,772.3,772.3,772.4,772.7,773.2,773.9,774.9,776.2,777.9,780,782.6,785.7,789.3,793.6,798.4,803.7,809.6,815.9,822.6,829.7,836.9,844.4,851.8,859.1,866.1,872.5,878.1,882.9,886.7,889.6,891.8,893.3,894.4,895.1,895.6,895.9,896.1,896.2,896.2,896.2,896.1,895.9,895.6,895.3,894.9,894.5,893.9,893.2,892.4,891.3,889.8,888.1,886,883.6,880.9,877.9,874.6,871.1,867.3,863.4,859.2,854.9,850.4,845.8,841.1,836.2,831.3,826.3,821.3,816.4,811.7,807,802.4,797.8,793.3,788.7,784.2,779.7,775.2,770.7,766.1,761.6,757.1,752.6] };
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     while (n--) { var mid = (lo + hi) / 2, a = from, b = mid, i = 0, ok = false; while (i++ < 900) { b += accel(RR, a, b) * .008; var m = slope(RR, a); a += b * .008 / Math.sqrt(1 + m * m); if (a >= to) { ok = b >= pace; break; } if (b <= 0) break; } if (ok) hi = mid; else lo = mid; }
     return hi;
   }
-  var spin0 = 0, vt = 0, climb = 0, drive = false, home = false; /* drive: on its own runs the ball loses no speed, so it always reaches the bridge */
+  var lid = 0, lidTo = 0, far = 1, spin0 = 0, vt = 0, climb = 0, drive = false, home = false; /* drive: on its own runs the ball loses no speed, so it always reaches the bridge */
   function go(m) { mode = m; t = 0; }
   function push(to) { v = to; go("roll"); }
   function start() {
@@ -71,10 +71,10 @@ document.addEventListener("DOMContentLoaded", function () {
     else if (mode === "rock") { /* the top is a shallow seat: the ball eases into it */
       v += ((CREST - x) * 22 - v * 7) * dt; x += v * dt; y = at(RR, x); if (Math.abs(x - CREST) < .25 && Math.abs(v) < 1.5) { x = CREST; y = at(RR, x); settle(); }
     }
-    else if (mode === "away") { seen = false; if (t > .35 && px !== null && gT > 2) gT = 0; if (t > 1.5) { x = 395; y = at(RL, x); v = 150; roll = spin0; go("enter"); } }
-    else if (mode === "enter") {
-      move(RL, dt);
-      if (x > 655) { hT = 0; fly(x, y, 820, 800, 817, function () { go("tray"); }); } /* it meets the tray and bumps up over the lip */
+    else if (mode === "away") { seen = false; if (t > .15 && gT > 2) gT = 0; if (t > 1.15) lidTo = 1; if (t > 1.4) { x = px = MX; y = MY; v = 0; far = .6; roll = spin0; go("out"); } }
+    else if (mode === "out") { /* the lens slides up and the ball rolls out of the dark of the pipe, then drops to the rail and bounces into the tray */
+      var o = clamp(t / .5, 0, 1); x = MX + 34 * o * o; y = MY + 3 * o; far = .6 + .4 * io(o / .85);
+      if (o === 1) { far = 1; fly(x, y, 655, y - 2, 887.5, function () { hT = 0; fly(655, 887.5, 815, 800, 817, function () { go("tray"); }); }); }
     }
     else if (mode === "tray") { if (x > 940) v += Math.min(climb - v, 1500 * dt); x += v * dt; y = 817; if (x > 1062) { v = climb; fly(x, y, 0, 795, 0, function () { v = need(x, CREST - 40, 70); home = true; go("roll"); }, true); } }
     else if (mode === "air") {
@@ -82,7 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
       else { x = air.x0 + (air.x1 - air.x0) * air.t / air.T; y = air.y0 - air.u * air.t + AIR * air.t * air.t / 2; sq = air.t < .05 ? .04 : -.018; }
     }
     else if (mode === "held") { var to = clamp(held.to, WALL, 2230), m0 = slope(RR, x), was = x; x += (to - x) * Math.min(1, dt * 26); y = at(RR, x); held.v += ((x - was) * Math.sqrt(1 + m0 * m0) / dt - held.v) * Math.min(1, dt * 18); }
-    if (seen && mode !== "enter0") roll += arc(px, x);
+    if (lidTo && mode === "air" && y > 740) lidTo = 0;
+    lid = clamp(lid + (lidTo ? dt / .26 : -dt / .34), 0, 1);
+    if (seen) roll += arc(px, x);
     draw(dt);
   }
   function arc(a, b) { if (Math.abs(b - a) > 120) return 0; var r = b < 900 ? RL : RR, m = mode === "air" || mode === "tray" ? 0 : slope(r, clamp(b, r.a + 20, r.a + r.y.length * 10 - 40)); return (b - a) * Math.sqrt(1 + m * m) / R; }
@@ -97,11 +99,13 @@ document.addEventListener("DOMContentLoaded", function () {
   function floor() { if (mode === "tray" || (mode === "air" && x > 742 && x < 1120)) return 817; return x < 900 ? at(RL, Math.min(x, 730)) : at(RR, Math.max(x, 1130)); }
   function tr(e, s) { if (e._s !== s) { e._s = s; e.style.transform = s; } }
   function draw(dt) {
-    var px = (x - X0) * k, py = (y - Y0) * k, f = floor(), up = clamp((f - y) / 90, 0, 1), T = "translate3d(" + px.toFixed(2) + "px," + (py + sq * R * k).toFixed(2) + "px,0)", S = " scale(" + (1 + sq * .7).toFixed(4) + "," + (1 - sq).toFixed(4) + ")";
+    var px = (x - X0) * k, py = (y - Y0) * k, f = floor(), up = clamp((f - y) / 90, 0, 1), T = "translate3d(" + px.toFixed(2) + "px," + (py + sq * R * k).toFixed(2) + "px,0)", S = " scale(" + (far * (1 + sq * .7)).toFixed(4) + "," + (far * (1 - sq)).toFixed(4) + ")";
     if (st._v !== seen) { st._v = seen; [el.ball, el.marks, el.shade].forEach(function (e) { e.style.visibility = seen ? "" : "hidden"; }); hBall.style.display = seen ? "" : "none"; }
     if (seen) {
       tr(el.ball, T + S); tr(el.marks, T + S + " rotate(" + roll.toFixed(3) + "rad)"); tr(hBall, T);
-      tr(el.shade, "translate3d(" + (px + (46 + up * 10) * k).toFixed(2) + "px," + ((f - Y0 + 45) * k).toFixed(2) + "px,0) scale(" + (1 + up * .25).toFixed(3) + ")"); el.shade.style.opacity = ((.9 - up * .6) * clamp(x < 900 ? (x - 420) / 90 : (2300 - x) / 110, 0, 1)).toFixed(2);
+      tr(el.shade, "translate3d(" + (px + (46 + up * 10) * k).toFixed(2) + "px," + ((f - Y0 + 45) * k).toFixed(2) + "px,0) scale(" + (1 + up * .25).toFixed(3) + ")"); el.shade.style.opacity = ((mode === "out" ? 0 : x < 700 ? .9 * clamp(1 - (f - y) / 235, 0, 1) : .9 - up * .6) * clamp(x < 900 ? (x - 420) / 90 : (2300 - x) / 110, 0, 1)).toFixed(2);
+      var dk = far < 1 ? "brightness(" + (.25 + .75 * clamp((far - .6) / .36, 0, 1)).toFixed(2) + ")" : ""; if (el.ball._d !== dk) { el.ball._d = dk; el.ball.style.filter = el.marks.style.filter = dk; }
+      var oa = mode === "out" ? clamp(t / .12, 0, 1).toFixed(2) : ""; if (el.ball._a !== oa) { el.ball._a = oa; el.ball.style.opacity = oa; }
       glow = Math.max(glow, clamp(Math.abs(roll) / Math.PI, 0, 1)); /* the skin shows as it first turns, never on the spot */ var o = glow.toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
     }
     /* the block on its peg: down to tap the bridge, a short rest, back with a little give */
@@ -111,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var h = hT < .5 ? 4 * io(hT / .5) : hT < .75 ? 4 : hT < 1.7 ? 4 - 4 * io((hT - .75) / .8) : 0;
     hNow += (hHover - hNow) * Math.min(1, dt * 8); tr(el.hand, "rotate(" + Math.max(h, hNow).toFixed(3) + "deg)");
     if (!peek) { var a = gT < 1.5 ? io(gT / .45) * (1 - io((gT - .95) / .5)) : 0; lxTo = 5.5 * a; lyTo = 1.5 * a; }
-    lx += (lxTo - lx) * Math.min(1, dt * 10); ly += (lyTo - ly) * Math.min(1, dt * 10); tr(lens, "translate3d(" + (lx * k).toFixed(2) + "px," + (ly * k).toFixed(2) + "px,0)");
+    lx += (lxTo - lx) * Math.min(1, dt * 10); ly += (lyTo - ly) * Math.min(1, dt * 10); tr(lens, "translate3d(" + (lx * k).toFixed(2) + "px," + ((ly - 182 * io(lid)) * k).toFixed(2) + "px,0)");
     var gp = clamp((gT - .1) / .9, 0, 1); tr(glint, "translate3d(" + (-160 + 320 * io(gp)).toFixed(1) + "%,0,0) rotate(24deg)"); var go1 = gp > 0 && gp < 1 ? "1" : "0"; if (glint._o !== go1) { glint._o = go1; glint.style.opacity = go1; }
   }
 
@@ -120,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function mine() { hold = 6; if (W.off()) W.play(); W.wake(); }
   function local(e) { var b = st.getBoundingClientRect(); return X0 + (e.clientX - b.left) / b.width * 2200; }
   hBall.addEventListener("pointerdown", function (e) {
-    if (e.button || x < WALL - 1 || mode === "air" || mode === "enter" || mode === "tray") return;
+    if (e.button || x < WALL - 1 || mode === "air" || mode === "out" || mode === "tray") return;
     mine(); drive = home = false; live = { id: e.pointerId, x0: e.clientX, off: local(e) - x, moved: false }; held.to = x; held.v = 0; v = 0; go("held"); hBall.setPointerCapture(e.pointerId); if (e.pointerType === "mouse") e.preventDefault(); st.classList.add("held");
   });
   hBall.addEventListener("pointermove", function (e) { if (!live || e.pointerId !== live.id) return; if (Math.abs(e.clientX - live.x0) > 4) live.moved = true; if (live.moved) held.to = local(e) - live.off; });
