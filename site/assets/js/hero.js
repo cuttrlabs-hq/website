@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tr(el.shade, "translate3d(" + (px + (46 + up * 10) * k).toFixed(2) + "px," + ((f - Y0 + 45) * k).toFixed(2) + "px,0) scale(" + (1 + up * .25).toFixed(3) + ")"); el.shade.style.opacity = ((mode === "out" ? 0 : x < 700 ? .9 * clamp(1 - (f - y) / 235, 0, 1) : .9 - up * .6) * clamp(x < 900 ? (x - 420) / 90 : (2300 - x) / 110, 0, 1)).toFixed(2);
       var dk = far < 1 ? "brightness(" + (.25 + .75 * clamp((far - .6) / .36, 0, 1)).toFixed(2) + ")" : ""; if (el.ball._d !== dk) { el.ball._d = dk; el.ball.style.filter = el.marks.style.filter = dk; }
       var oa = mode === "out" ? clamp(t / .12, 0, 1).toFixed(2) : ""; if (el.ball._a !== oa) { el.ball._a = oa; el.ball.style.opacity = oa; }
-      glow = Math.max(glow, clamp(Math.abs(roll) / Math.PI, 0, 1)); /* the skin shows as it first turns, never on the spot */ var o = glow.toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
+      glow = Math.max(glow, clamp(Math.abs(roll) / Math.PI, 0, 1)); /* the skin shows as it first turns, never on the spot */ var o = (glow * (oa === "" ? 1 : oa * oa)).toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
     }
     /* the block on its peg: down to tap the bridge, a short rest, back with a little give */
     wT += dt; hT += dt; gT += dt;
