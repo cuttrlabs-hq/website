@@ -378,3 +378,6 @@ html.scenes-off .oc { animation-play-state: paused; }
 @media (max-width: 900px) { .price .nil { display: none; } }
 .talent > *, .tn a { min-width: 0; } @media (max-width: 360px) { .talent { padding: 26px 18px; } .tn a { padding: 14px 12px; font-size: .95rem; } }
 @media (max-width: 760px) { .nexts { grid-template-columns: 1fr; } }
+/* the fade sits on the strip itself, not on the moving row, so it never slices a letter */
+.strip::before, .strip::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(34px, 9%, 130px); pointer-events: none; } .strip::before { left: 0; background: linear-gradient(90deg, #F7F4EC 18%, rgba(247,244,236,0)); } .strip::after { right: 0; background: linear-gradient(-90deg, #F7F4EC 18%, rgba(247,244,236,0)); } .strip-label { position: relative; z-index: 2; }
+@media (max-width: 900px) { .lw-bar { gap: 7px; } .lw-bar strong { font-size: .76rem; letter-spacing: -.02em; overflow: visible; } }
