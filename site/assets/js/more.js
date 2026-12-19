@@ -7,20 +7,21 @@
   if (sp) {
     var bs = $$(".seg button", sp), th = $(".seg-thumb", sp), wins = $$(".sp-win", sp);
     var set = function (i) { sp.classList.toggle("alt", i === 1); bs.forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); }); wins.forEach(function (w, j) { w.inert = j !== i; }); th.style.setProperty("--tx", bs[i].offsetLeft + "px"); th.style.setProperty("--tw", bs[i].offsetWidth + "px"); sp._i = i; };
-    bs.forEach(function (b, i) { b.addEventListener("click", function () { set(i); }); });
+    bs.forEach(function (b, i) { b.addEventListener("click", function () { set(i); }); }); sp._set = set;
     set(0); addEventListener("resize", function () { set(sp._i); }); if (document.fonts) document.fonts.ready.then(function () { set(sp._i); });
   }
   var ti = $("#tint");
   if (ti) {
-    var d = $(".dial", ti), out = $("output", d), tk = $$(".tk", d), v = 6, held = false, name = "Green";
+    var d = $(".dial", ti), out = $("output", d), tk = $$(".tk", d), v = 6, held = false, name = "Blue";
     var put = function (n) { v = Math.max(0, Math.min(10, n)); var r = Math.round(v); ti.style.setProperty("--v", v.toFixed(2)); d.setAttribute("aria-valuenow", r); d.setAttribute("aria-valuetext", r + " of 10, " + name); out.textContent = r; tk.forEach(function (t, i) { t.classList.toggle("on", i <= r); }); };
-    var from = function (e) { var b = $("svg", d).getBoundingClientRect(), a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI, n = (Math.max(-135, Math.min(135, a)) + 135) / 270 * 10; if (held && Math.abs(n - v) > 7) return; put(n); };
+    var from = function (e) { var b = $(".kn", d).getBoundingClientRect(), a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI, n = (Math.max(-135, Math.min(135, a)) + 135) / 270 * 10; if (held && Math.abs(n - v) > 7) return; put(n); };
     d.addEventListener("pointerdown", function (e) { from(e); held = true; d.setPointerCapture(e.pointerId); });
     d.addEventListener("pointermove", function (e) { if (held) from(e); });
     ["pointerup", "pointercancel"].forEach(function (n) { d.addEventListener(n, function () { if (held) { held = false; put(Math.round(v)); } }); });
     d.addEventListener("keydown", function (e) { var k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -10, End: 10 }[e.key]; if (k) { e.preventDefault(); put(Math.round(v) + k); } });
-    $$(".sw6 button", ti).forEach(function (b) { b.addEventListener("click", function () { $$(".sw6 button", ti).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); name = b.getAttribute("aria-label"); ti.style.setProperty("--k", "var(--c-" + b.dataset.col + ")"); put(v); }); });
-    put(6);
+    var col = function (b) { $$(".sw6 button", ti).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); name = b.getAttribute("aria-label"); ti.style.setProperty("--k", "var(--c-" + b.dataset.col + ")"); put(v); };
+    $$(".sw6 button", ti).forEach(function (b) { b.addEventListener("click", function () { col(b); }); });
+    put(6); ti._put = put; ti._col = col; ti._get = function () { return v; };
   }
   var sh = $("#shelf");
   if (sh) {
@@ -48,7 +49,7 @@
   });
   /* lines that join cards: measured, so they always touch both edges */
   $$("svg.jn").forEach(function (g) {
-    var box = g.parentNode, draw = function () {
+    var box = g.parentNode, draw = box._draw = function () {
       if (!g.getClientRects().length) return;
       var o = box.getBoundingClientRect(), k = o.width / box.offsetWidth || 1, R = function (q) { var r = $(q, box).getBoundingClientRect(); return { l: (r.left - o.left) / k, t: (r.top - o.top) / k, r: (r.right - o.left) / k, b: (r.bottom - o.top) / k, x: ((r.left + r.right) / 2 - o.left) / k, y: ((r.top + r.bottom) / 2 - o.top) / k }; };
       g.setAttribute("viewBox", "0 0 " + box.offsetWidth + " " + box.offsetHeight);

@@ -46,30 +46,37 @@
         var s = t > 1.2 && t < 1.42 ? Math.sin((t - 1.2) * 86) * 3 * u : 0;
         return { key: "translateY(" + key(t, [[.72, 165], [1.2, 0, "settle"], [3.75, 0], [4.25, 165]]) * u + "px)", bl: "translateX(" + s + "px)", br: "translateX(" + s + "px)", flag: "rotate(" + key(t, [[2.25, -84], [2.8, 0, "settle"], [3.75, 0], [4.25, -84]]) + "deg)" };
       } },
-    relay: { still: 1.9, end: 3.05,
-      tilt: function (t) { return key(t, [[1.2, -6], [1.85, 9], [3.2, 9], [3.9, -6]]); },
+    relay: { still: 2, end: 3.3,
+      /* the plank dips as the ball lands, then the two figures tip it the other way */
+      tilt: function (t) { return key(t, [[.96, -6], [1.07, -8.5, "out"], [1.28, -7], [1.95, 9], [3.4, 9], [4.05, -6]]); },
+      /* along the plank: time, distance from its middle, speed; joined smoothly so the ball never jerks */
+      run: [[.96, -185, 380], [1.4, -100, 30], [2.42, 205, 520], [2.6, 282, 380]],
+      along: function (t) { var R = this.run, i = 1; while (i < R.length - 1 && t > R[i][0]) i++; var a = R[i - 1], b = R[i], h = b[0] - a[0], p = clamp((t - a[0]) / h, 0, 1), q = p * p, c = q * p; return (2 * c - 3 * q + 1) * a[1] + (c - 2 * q + p) * h * a[2] + (3 * q - 2 * c) * b[1] + (c - q) * h * b[2]; },
+      /* on the plank: 42 above the middle line on the flat, climbing to 96 over each raised end */
+      on: function (d, t) { var a = this.tilt(t) * Math.PI / 180, e = clamp((Math.abs(d) - 165) / 117, 0, 1), h = 42 + 54 * e * e * (3 - 2 * e); return [508 + d * Math.cos(a) + h * Math.sin(a), 525 + d * Math.sin(a) - h * Math.cos(a)]; },
       ball: function (t) {
-        if (t < .6 || t > 2.36) return path(t, t < .6 ? [[0, -60, 335], [.6, 160, 379, "r"]] : [[2.36, 813, 515], [2.6, 905, 583, "f"], [3.05, 1060, 614, "r"]]);
-        var a = this.tilt(t) * Math.PI / 180, d = t < .82 ? -275 : t < 1.3 ? -275 + 22 * (t - .82) / .48 : -253 + 553 * Math.pow((t - 1.3) / 1.06, 1.55);
-        var x = 508 + d * Math.cos(a) + 58 * Math.sin(a), y = 525 + d * Math.sin(a) - 58 * Math.cos(a);
-        if (t < .82) { var p = (t - .6) / .22; return [160 + (x - 160) * p, 379 + (y - 379) * p * p]; }
-        return [x, y];
+        var p, a, b;
+        if (t < .6) { a = path(t, [[0, -60, 335], [.6, 160, 379, "r"]]); return [a[0], a[1], 5]; }
+        if (t < .96) { p = (t - .6) / .36; b = this.on(-185, .96); return [160 + (b[0] - 160) * p, 379 + 30 * p + (b[1] - 409) * p * p, 5, true, p * p * p]; }
+        if (t < 2.6) { a = this.on(this.along(t), t); p = (t - .96) / .2; b = p < 1 ? 60 * p * (1 - p) : (p = (t - 1.16) / .12) < 1 ? 18 * p * (1 - p) : 0; return [a[0], a[1] - b, 5, true, t > 2.45 ? Math.max(0, 1 - (t - 2.45) / .12) : 1 - b / 22]; }
+        if (t < 2.87) { p = (t - 2.6) / .27; a = this.on(282, 2.6); return [a[0] + (905 - a[0]) * p, a[1] + (583 - a[1]) * p * p - 30 * p * (1 - p), 5]; }
+        a = path(t, [[2.87, 905, 583], [3.3, 1060, 614, "r"]]); return [a[0], a[1], 5];
       },
       pose: function (t, u) {
         var a = this.tilt(t), s = Math.sin(a * Math.PI / 180) * 178, hop = function (w) { var p = (t - w) / .32; return p > 0 && p < 1 ? -44 * p * (1 - p) * u : 0; };
-        return { plank: "rotate(" + a + "deg)", fa: "translateY(" + hop(2.72) + "px) scaleY(" + (1 + s / 380) + ")", fb: "translateY(" + hop(2.81) + "px) scaleY(" + (1 - s / 348) + ")" };
+        return { plank: "rotate(" + a + "deg)", fa: "translateY(" + hop(2.92) + "px) scaleY(" + (1 + s / 380) + ")", fb: "translateY(" + hop(3.01) + "px) scaleY(" + (1 - s / 348) + ")" };
       } }
   };
   Object.keys(M).forEach(function (k) { var m = M[k], t = 0; while (m.ball(t)[0] < 0) t += .01; m.t0 = t; t = m.end; while (m.ball(t)[0] > 1000) t -= .01; m.t1 = t; });
   var RESET = 4.3, LOOP = 5.2;
 
   function Ball(el) { this.el = el; this.img = $("img", el); this.sm = $("i", el); this.roll = 0; this.x = null; }
-  Ball.prototype.put = function (x, y, z, w, show, col) {
+  Ball.prototype.put = function (x, y, z, w, show, col, sh) {
     var r = w / 2; if (this.x !== null && show) this.roll += (x - this.x) / r; this.x = x;
     if (this.col !== col) { this.col = col; this.img.src = IMG + col + ".webp"; }
     if (this.el.hidden === show) this.el.hidden = !show;
     if (!show) return;
-    this.el.style.zIndex = z; this.el.style.transform = "translate(" + (x - r).toFixed(2) + "px," + (y - r).toFixed(2) + "px)"; this.sm.style.transform = "rotate(" + this.roll.toFixed(3) + "rad)";
+    this.el.style.zIndex = z; this.el.style.setProperty("--sh", (sh || 0).toFixed(2)); this.el.style.transform = "translate(" + (x - r).toFixed(2) + "px," + (y - r).toFixed(2) + "px)"; this.sm.style.transform = "rotate(" + this.roll.toFixed(3) + "rad)";
   };
   function apply(parts, pose) { for (var n in pose) if (parts[n]) parts[n].style.transform = pose[n]; }
   function partsOf(el) { var o = {}; $$("[data-p]", el).forEach(function (i) { o[i.dataset.p] = i; }); return o; }
@@ -118,7 +125,7 @@
       reset: function () { runs = []; balls.forEach(function (b) { b.el.hidden = true; b.x = null; }); apply(parts, m.pose(0, u)); } };
     function draw(rs) {
       var lead = rs.filter(function (r) { return r.t < RESET; })[0]; apply(parts, m.pose(lead ? Math.max(0, lead.t) : 0, u));
-      balls.forEach(function (b, i) { var r = rs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = m.ball(r.t); b.put(p[0] * u, p[1] * u, p[2] || 3, 76 * u, r.t > 0 && r.t < m.end && p[3] !== false, r.col); });
+      balls.forEach(function (b, i) { var r = rs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = m.ball(r.t); b.put(p[0] * u, p[1] * u, p[2] || 3, 76 * u, r.t > 0 && r.t < m.end && p[3] !== false, r.col, p[4]); });
     }
     if (!reduce) el.addEventListener("click", function () { var r = runs[runs.length - 1]; s.start(COL[turn++ % 4], r ? Math.max(0, 3.6 - r.t) : 0); wake(); });
     return scene(art, s);
@@ -132,14 +139,14 @@
     function at(t) {
       for (var i = 3; i > 0 && t < starts[i] + M[ORDER[i]].t0; i--);
       if (t >= T) { var q = t - T, p = path(q, [[0, 4000, 1602], [.26, 4128, 1764, "f"], [.5, 4196, 1770, "b"], [.8, 4160, 1774], [1.5, 4166, 1860]]); return [p[0], p[1], 5, true]; }
-      var b = M[ORDER[i]].ball(t - starts[i]); return [b[0] + i * 1000, b[1] + OFF[i], b[2], b[3] !== false];
+      var b = M[ORDER[i]].ball(t - starts[i]); return [b[0] + i * 1000, b[1] + OFF[i], b[2], b[3] !== false, b[4]];
     }
     function draw() {
       ORDER.forEach(function (k, i) {
         var lead = runs.filter(function (r) { var l = r.t - starts[i]; return l > 0 && l < RESET; })[0];
         apply(jm[i], M[k].pose(lead ? lead.t - starts[i] : 0, u));
       });
-      balls.forEach(function (b, i) { var r = runs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = at(r.t); b.put(p[0] * u, (p[1] - TOP) * u, p[2] || 3, 76 * u, r.t > 0 && r.t < END && p[3], r.col); });
+      balls.forEach(function (b, i) { var r = runs.filter(function (x) { return x.b === i; })[0]; if (!r) { if (!b.el.hidden) b.el.hidden = true; b.x = null; return; } var p = at(r.t); b.put(p[0] * u, (p[1] - TOP) * u, p[2] || 3, 76 * u, r.t > 0 && r.t < END && p[3], r.col, p[4]); });
     }
     function narrow() { return el.clientWidth > box.clientWidth + 4; }
     var s = { size: function () { u = el.clientWidth / 4330; if (!narrow()) { pan = 0; el.style.transform = ""; } },

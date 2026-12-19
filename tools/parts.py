@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "28"  # asset version: raise it when css or js changes
+V = "29"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -167,7 +167,7 @@ def page(path, title, desc, main, headx="", noindex=False, extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="CûttrLabs"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://cuttrlabs.com/assets/img/v3/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/css/tokens.css?v={V}"><link rel="stylesheet" href="/assets/css/site.css?v={V}"><link rel="stylesheet" href="/assets/css/pages.css?v={V}"><link rel="stylesheet" href="/assets/css/world.css?v={V}">{headx}
+<link rel="stylesheet" href="/assets/css/tokens.css?v={V}"><link rel="stylesheet" href="/assets/css/site.css?v={V}"><link rel="stylesheet" href="/assets/css/pages.css?v={V}"><link rel="stylesheet" href="/assets/css/world.css?v={V}"><link rel="stylesheet" href="/assets/css/live.css?v={V}">{headx}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -177,7 +177,7 @@ def page(path, title, desc, main, headx="", noindex=False, extra=""):
 </main>
 {footer()}
 {finder()}{extra}
-<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/more.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script>
+<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/more.js?v={V}" defer></script><script src="/assets/js/live.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script>
 </body>
 </html>
 '''
