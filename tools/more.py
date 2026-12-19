@@ -33,7 +33,7 @@ def spark():
     xs = [("Links","Type two brackets and join one idea to another. Soon your notes answer each other.",links),("Map","Step back and see the shape of what you know. The gaps are often the best projects.",cmap([(240,124,24,"learn","Sound"),(96,62,15,"teal","Waves"),(384,58,15,"connect","Music"),(88,190,15,"build","Bridges"),(392,188,15,"innovate","City noise"),(240,214,12,"scan","Why wings lift")],((0,1),(0,2),(0,3),(0,4),(1,3),(3,5)))),("Canvas","A table with no edges. Put the sketch, the clip and the question next to each other.",canvas),("Add-ons","Switch on what helps you work and leave the rest off.",plug)]
     return '<div class="grid2 spark">' + "".join(f'<article class="card reveal inview"><h3>{t}</h3><p>{p}</p><div class="sk">{a}</div></article>' for t, p, a in xs) + '</div>'
 def rail(label, items, cls="", id=""):
-    """A row to drag, swipe, scroll with the arrow keys, or move with two buttons."""
+    """A row to swipe, scroll with the arrow keys, or move with two buttons."""
     return f'<div class="shelf {cls}"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><ul tabindex="0" aria-label="{label}">{items}</ul><div class="sh-b"><button type="button" data-d="-1" aria-label="Back">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div>'
 def shelf():
     xs = [("teal","Course","How machines listen","v3/c-listen.webp",("Episode 1 to 3","Watched",1),("Notes","14 pages",1),("Episode 4","Next")),
@@ -76,7 +76,7 @@ def safe():
 
 # ---------------------------------------------------------------- pricing
 def ai_plans():
-    xs = [("Individual","learn","Learning at home or on campus.",("Join the waitlist",JOIN)),
+    xs = [("Students and parents","learn","Learning through your school.",("Join the waitlist",JOIN)),
      ("Institution","scan","Cohorts, timetables and skills reports for schools and universities.",("For institutions","/institutions/")),
      ("Enterprise","innovate","Teams that want to learn on real work.",("For enterprise","/enterprise/"))]
     return plan_cards().replace(" reveal", "") + '<h3 class="forh">Who is it for?</h3><div class="grid3 fors">' + "".join(f'<a class="for t-{t}" href="{l[1]}"><strong>{n}</strong><span>{d}</span><em>{l[0]} →</em></a>' for n, t, d, l in xs) + '</div>'

@@ -82,7 +82,9 @@ window.CUTTR_WAITLIST = {
       options: [
         { value: "jr", label: "CuttrJr (Grades 3–8)" },
         { value: "talkx", label: "CuttrTalkX (speaking)" },
-        { value: "raga", label: "CuttrRaga (music)" }
+        { value: "raga", label: "CuttrRaga (music)" },
+        { value: "high", label: "CuttrHigh · Coming soon" },
+        { value: "uni", label: "CuttrUni · Coming soon" }
       ] },
 
     { id: "plan", type: "single", required: true,
