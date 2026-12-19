@@ -80,3 +80,17 @@ Left in place for a decision: `studio.css`, `clay.css`, `studio.js`, `fx.js`, `b
 - Open with the founders: legal company name (privacy page and footer differ) and approval of the privacy text, "world's first" and "three years" wording, how the referral list moves people up, Catalyst, blog, social links, prices, live count, role pay and benefits, typeface.
 - `/careers/admin/` opens without a sign-in. It saves nothing. Leave it out of the public release until sign-in exists.
 - Unused older art and files are still in the repo; removal needs the owner's approval.
+
+## 19 December, later: demos you can use, and a landing picture that moves
+
+**Demos.** App windows on the home page and eight more pages play by themselves and can be taken over at any moment by mouse, touch or keyboard. Markup in `tools/live.py`, behaviour in `assets/js/live.js`, styles in `assets/css/live.css`. Each carries a "Preview" tag, because the products are not built yet.
+
+**Landing.** `assets/js/hero.js` lays moving parts over the same still picture, on the same pixels:
+
+- The ball rolls from the book under the bridge, comes back from behind the periscope, hops through the tray and climbs home. It follows the rails measured from the picture, with gravity.
+- The block taps the bridge, the hand lifts, the lens looks toward the pointer.
+- Visitors can drag or throw the ball, tap it, or use "Roll the ball". A pause button stops all moving scenes.
+- Layers load only after the page has loaded (about 95 KB on desktop, 60 KB on phone). With reduced motion, data saver or any loading error, the still picture stays.
+- Changing the picture means cutting the `hero-*.webp` layers again; they are tied to it pixel for pixel.
+
+**Not checked yet:** Safari, Firefox, real phones, screen readers.

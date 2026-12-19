@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   add("back", 280, 380, 2200, 640, "back");
   var eye = document.createElement("div"); eye.className = "la la-eye"; eye.style.cssText = "left:" + (490 - X0) / 22 + "%;top:" + (539 - Y0) / 6.4 + "%;width:" + 134 / 22 + "%;height:" + 174 / 6.4 + "%"; st.appendChild(eye);
   var lens = new Image(); lens.alt = ""; lens.src = V + "lens" + sfx + ".webp"; lens.className = "la"; lens.style.cssText = "left:-1.49%;top:-1.15%;width:102.99%;height:102.3%"; eye.appendChild(lens); var glint = document.createElement("i"); glint.className = "la la-glint"; eye.appendChild(glint);
-  add("wedge", 2064, 402, 264, 191, "wedge"); add("hand", 802, 513, 298, 233, "hand");
+  add("tap", 2096, 590, 90, 44); add("wedge", 2064, 402, 264, 191, "wedge"); add("hand", 802, 513, 298, 233, "hand");
   add("shade", -95, -32, 190, 64); add("ball", -69.2, -69.2, 138.4, 138.4, "ball"); add("marks", -64.7, -64.7, 129.4, 129.4);
   [el.shade, el.ball, el.marks].forEach(function (e) { e.style.left = e.style.top = "0"; });
   add("front", 280, 380, 2200, 640, "front");
@@ -40,13 +40,14 @@ document.addEventListener("DOMContentLoaded", function () {
     while (n--) { var mid = (lo + hi) / 2, a = from, b = mid, i = 0, ok = false; while (i++ < 900) { b += accel(RR, a, b) * .008; var m = slope(RR, a); a += b * .008 / Math.sqrt(1 + m * m); if (a >= to) { ok = b >= pace; break; } if (b <= 0) break; } if (ok) hi = mid; else lo = mid; }
     return hi;
   }
-  var climb = 0, drive = false, home = false; /* drive: on its own runs the ball loses no speed, so it always reaches the bridge */
+  var spin0 = 0, vt = 0, climb = 0, drive = false, home = false; /* drive: on its own runs the ball loses no speed, so it always reaches the bridge */
   function go(m) { mode = m; t = 0; }
   function push(to) { v = to; go("roll"); }
   function start() {
     if (mode === "rest") { if (Math.abs(x - CREST) < 3) go("tip"); else { dx0 = x; go("shove"); } return true; }
     return false;
   }
+  function speed() { return home ? need(x, CREST - 40, 70) : Math.max(60, need(x, OUT, 220)); }
   function settle() { v = 0; go("rest"); wait = 3.4; }
 
   function step(dt) {
@@ -55,9 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
     else if (mode === "tip") { /* rocks back, then tips over the crest */
       var p = t / .62; if (p < 1) { x = CREST - 9 * Math.sin(Math.PI * io(p)) + 5 * p * p * p; y = at(RR, x); } else { drive = true; push(66); }
     }
-    else if (mode === "shove") { /* from the valley: a lean back, then off */
-      var q = t / .34; if (q < 1) { x = dx0 - 10 * Math.sin(Math.PI * .5 * io(q)); y = at(RR, x); } else { home = x < CREST; push(home ? need(x, CREST - 40, 70) : Math.max(60, need(x, OUT, 220))); }
+    else if (mode === "shove") { /* from anywhere else: gathers itself, then pushes off */
+      var q = t / .34; if (q < 1) { x = Math.max(WALL, dx0 - 10 * Math.sin(Math.PI * .5 * io(q))); y = at(RR, x); sq = .024 * io(q); } else { home = x < CREST; vt = speed(); go("kick"); }
     }
+    else if (mode === "kick") { v = vt * io(t / .2); x += v * dt / Math.sqrt(1 + slope(RR, x) * slope(RR, x)); y = at(RR, x); if (t >= .2) push(speed()); }
     else if (mode === "roll") {
       move(RR, dt);
       if (x < WALL) { x = WALL; y = at(RR, x); if (v < -60) { v = -v * .25; sq = .03; } else { v = 0; settle(); } }
@@ -69,15 +71,15 @@ document.addEventListener("DOMContentLoaded", function () {
     else if (mode === "rock") { /* the top is a shallow seat: the ball eases into it */
       v += ((CREST - x) * 22 - v * 7) * dt; x += v * dt; y = at(RR, x); if (Math.abs(x - CREST) < .25 && Math.abs(v) < 1.5) { x = CREST; y = at(RR, x); settle(); }
     }
-    else if (mode === "away") { seen = false; if (t > .35 && px !== null && gT > 2) gT = 0; if (t > 1.5) { x = 395; y = at(RL, x); v = 150; go("enter"); } }
+    else if (mode === "away") { seen = false; if (t > .35 && px !== null && gT > 2) gT = 0; if (t > 1.5) { x = 395; y = at(RL, x); v = 150; roll = spin0; go("enter"); } }
     else if (mode === "enter") {
       move(RL, dt);
-      if (x > 560) fly(x, y, 800, 803, 817, function () { go("tray"); hT = 0; });
+      if (x > 655) { hT = 0; fly(x, y, 820, 800, 817, function () { go("tray"); }); } /* it meets the tray and bumps up over the lip */
     }
-    else if (mode === "tray") { x += v * dt; y = 817; if (x > 1062) { v = climb; fly(x, y, 0, 795, 0, function () { v = need(x, CREST - 40, 70); home = true; go("roll"); }, true); } }
+    else if (mode === "tray") { if (x > 940) v += Math.min(climb - v, 1500 * dt); x += v * dt; y = 817; if (x > 1062) { v = climb; fly(x, y, 0, 795, 0, function () { v = need(x, CREST - 40, 70); home = true; go("roll"); }, true); } }
     else if (mode === "air") {
       air.t += dt; if (air.t >= air.T) { x = air.x1; y = air.y1; sq = .05; air.done(); }
-      else { x = air.x0 + (air.x1 - air.x0) * air.t / air.T; y = air.y0 - air.u * air.t + AIR * air.t * air.t / 2; sq = -.018; }
+      else { x = air.x0 + (air.x1 - air.x0) * air.t / air.T; y = air.y0 - air.u * air.t + AIR * air.t * air.t / 2; sq = air.t < .05 ? .04 : -.018; }
     }
     else if (mode === "held") { var to = clamp(held.to, WALL, 2230), m0 = slope(RR, x), was = x; x += (to - x) * Math.min(1, dt * 26); y = at(RR, x); held.v += ((x - was) * Math.sqrt(1 + m0 * m0) / dt - held.v) * Math.min(1, dt * 18); }
     if (seen && mode !== "enter0") roll += arc(px, x);
@@ -100,12 +102,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (seen) {
       tr(el.ball, T + S); tr(el.marks, T + S + " rotate(" + roll.toFixed(3) + "rad)"); tr(hBall, T);
       tr(el.shade, "translate3d(" + (px + (46 + up * 10) * k).toFixed(2) + "px," + ((f - Y0 + 45) * k).toFixed(2) + "px,0) scale(" + (1 + up * .25).toFixed(3) + ")"); el.shade.style.opacity = ((.9 - up * .6) * clamp(x < 900 ? (x - 420) / 90 : (2300 - x) / 110, 0, 1)).toFixed(2);
-      glow += ((mode === "rest" && roll === 0 ? 0 : 1) - glow) * Math.min(1, dt * 5); var o = glow.toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
+      glow = Math.max(glow, clamp(Math.abs(roll) / Math.PI, 0, 1)); /* the skin shows as it first turns, never on the spot */ var o = glow.toFixed(2); if (el.marks._o !== o) { el.marks._o = o; el.marks.style.opacity = o; }
     }
     /* the block on its peg: down to tap the bridge, a short rest, back with a little give */
     wT += dt; hT += dt; gT += dt;
     var w = wT < .3 ? -7.3 * (wT / .3) * (wT / .3) : wT < .4 ? -7.3 : wT < 1.3 ? -7.3 + 7.3 * out3((wT - .4) / .5) + 1.1 * Math.sin(Math.PI * clamp((wT - .62) / .5, 0, 1)) : 0;
-    wNow += (wHover - wNow) * Math.min(1, dt * 9); tr(el.wedge, "rotate(" + (w + (wT < 1.3 ? 0 : wNow)).toFixed(3) + "deg)");
+    el.tap.style.opacity = clamp((-w - 4.6) / 2.7, 0, 1).toFixed(2); wNow += (wHover - wNow) * Math.min(1, dt * 9); tr(el.wedge, "rotate(" + (w + (wT < 1.3 ? 0 : wNow)).toFixed(3) + "deg)");
     var h = hT < .5 ? 4 * io(hT / .5) : hT < .75 ? 4 : hT < 1.7 ? 4 - 4 * io((hT - .75) / .8) : 0;
     hNow += (hHover - hNow) * Math.min(1, dt * 8); tr(el.hand, "rotate(" + Math.max(h, hNow).toFixed(3) + "deg)");
     if (!peek) { var a = gT < 1.5 ? io(gT / .45) * (1 - io((gT - .95) / .5)) : 0; lxTo = 5.5 * a; lyTo = 1.5 * a; }
