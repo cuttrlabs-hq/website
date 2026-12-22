@@ -1,8 +1,11 @@
 /* Only what the glass components' own class names need: no reset, so the site's CSS stays as it is. */
-@layer theme, utilities;
+@layer theme;
 @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+/* Unlayered: the site sets box-sizing and fonts on every element, and a layered utility would lose to that. */
+@import "tailwindcss/utilities.css" source(none);
 @source "./liquid-glass/glass-lens.tsx";
 @source "./liquid-glass/glass-layer.tsx";
-@source "./liquid-glass/glass-badge.tsx";
+@source "./liquid-glass/glass-action-button.tsx";
+@source "./liquid-glass/glass-counter.tsx";
+@source "./liquid-glass/controls";
 @source "./entry.tsx";

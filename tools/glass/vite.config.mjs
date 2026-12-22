@@ -21,6 +21,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         minify: true,
+        inlineDynamicImports: true,
         postBanner: '/*! Liquid Glass UI (c) 2026 Bilal Abdullah Gürşen, MIT: github.com/bilalgursen/liquid-glass | React (c) Meta Platforms, MIT */',
       },
     },

@@ -221,8 +221,10 @@
   }
   function load() {
     if (!ok() || (navigator.connection && navigator.connection.saveData)) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/glass/glass.css?v=" + v; document.head.appendChild(l);
-    var s = document.createElement("script"); s.type = "module"; s.src = "/assets/glass/glass.js?v=" + v; document.head.appendChild(s);
+    // the script starts once its styles are in: the glass measures labels with them
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/glass/glass.css?v=" + v;
+    l.onload = function () { var s = document.createElement("script"); s.type = "module"; s.src = "/assets/glass/glass.js?v=" + v; document.head.appendChild(s); };
+    document.head.appendChild(l);
   }
   function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(load, { timeout: 2500 }); }
   if (document.readyState === "complete") later(); else window.addEventListener("load", later);

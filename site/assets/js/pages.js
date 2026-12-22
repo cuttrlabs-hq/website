@@ -177,7 +177,7 @@
   var calc = $("#calc");
   if (calc) {
     var upd = function () {
-      var v = {}; $$("input", calc).forEach(function (i) { v[i.name] = +i.value; i.style.setProperty("--v", ((i.value - i.min) / (i.max - i.min) * 100) + "%"); $("b", i.parentNode).textContent = (+i.value).toLocaleString("en-US"); });
+      var v = {}; $$("label > input[type=range]", calc).forEach(function (i) { v[i.name] = +i.value; i.style.setProperty("--v", ((i.value - i.min) / (i.max - i.min) * 100) + "%"); $("b", i.parentNode).textContent = (+i.value).toLocaleString("en-US"); });
       $("#o-hours").textContent = (v.students * v.hours).toLocaleString("en-US"); $("#o-cred").textContent = (v.students * v.credits).toLocaleString("en-US");
     };
     calc.addEventListener("input", upd); upd();

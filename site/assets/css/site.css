@@ -447,8 +447,13 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
 /* ---------- liquid glass hooks (the glass itself comes from /assets/glass) ---------- */
 .lg-hl { position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none; }
 .lg-on[data-glass-moving] .seg-thumb { opacity: 0; }
-.lg-btn[data-glass-ready], .lg-btn[data-glass-ready]:hover, .lg-btn[data-glass-ready]:active { transform: none; box-shadow: none; }
-.lg-badge-src { display: none !important; }
-.lg-badge { display: inline-flex; margin-bottom: 14px; }
-.lg-badge-pill { width: 104px !important; height: 26px !important; background: var(--lg-bg) !important; color: var(--lg-fg) !important; font: 600 .78rem/1 var(--f-body) !important; letter-spacing: 0 !important; }
-.lg-ghost.btn-ghost { --bg: rgba(255,255,255,.94); } .lg-ghost.btn-outline-light { --bg: rgba(255,255,255,.22); }
+.lg-btn[data-glass-ready]:not(.stw), .lg-btn[data-glass-ready]:not(.stw):hover, .lg-btn[data-glass-ready]:not(.stw):active { transform: none; box-shadow: none; }
+.stw.lg-btn[data-glass-ready] { box-shadow: none; }
+.lg-on { overflow: visible; }
+.lg-slid { display: none !important; }
+.lg-slider { width: 100%; } .lg-slider > * { max-width: none; }
+.lg-count-src { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lg-act-src { display: none !important; }
+.lg-act-holder { display: contents; }
+.lg-act { background: var(--ink) !important; color: #fff !important; }
+.calc-out .lg-count, .calc-out .lg-count * { color: #fff; }
