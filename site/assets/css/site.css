@@ -443,3 +443,12 @@ a:hover .roll > span + span, button:hover .roll > span + span, .nl[aria-expanded
 .origin-copy h3, .era h3 { font-size: 1.4rem; margin: 30px 0 14px; }
 .era p { color: var(--ink-2); margin-bottom: 14px; }
 .era .born { font: 600 1.05rem/1.4 var(--f-head); color: var(--ink); margin-top: 20px; }
+
+/* ---------- liquid glass hooks (the glass itself comes from /assets/glass) ---------- */
+.lg-hl { position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none; }
+.lg-on[data-glass-moving] .seg-thumb { opacity: 0; }
+.lg-btn[data-glass-ready], .lg-btn[data-glass-ready]:hover, .lg-btn[data-glass-ready]:active { transform: none; box-shadow: none; }
+.lg-badge-src { display: none !important; }
+.lg-badge { display: inline-flex; margin-bottom: 14px; }
+.lg-badge-pill { width: 104px !important; height: 26px !important; background: var(--lg-bg) !important; color: var(--lg-fg) !important; font: 600 .78rem/1 var(--f-body) !important; letter-spacing: 0 !important; }
+.lg-ghost.btn-ghost { --bg: rgba(255,255,255,.94); } .lg-ghost.btn-outline-light { --bg: rgba(255,255,255,.22); }

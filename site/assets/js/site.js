@@ -212,3 +212,18 @@
     });
   }
 })();
+
+/* ---------- liquid glass (Liquid Glass UI, MIT): loaded once the page is idle, only where WebGL2 works ---------- */
+(function () {
+  var me = document.currentScript, v = me && me.src.split("v=")[1] || "";
+  function ok() {
+    try { var c = document.createElement("canvas"), g = c.getContext("webgl2"); if (!g) return false; var x = g.getExtension("WEBGL_lose_context"); x && x.loseContext(); return true; } catch (e) { return false; }
+  }
+  function load() {
+    if (!ok() || (navigator.connection && navigator.connection.saveData)) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/glass/glass.css?v=" + v; document.head.appendChild(l);
+    var s = document.createElement("script"); s.type = "module"; s.src = "/assets/glass/glass.js?v=" + v; document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(load, { timeout: 2500 }); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();

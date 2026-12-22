@@ -1,0 +1,8 @@
+/* Only what the glass components' own class names need: no reset, so the site's CSS stays as it is. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./liquid-glass/glass-lens.tsx";
+@source "./liquid-glass/glass-layer.tsx";
+@source "./liquid-glass/glass-badge.tsx";
+@source "./entry.tsx";
