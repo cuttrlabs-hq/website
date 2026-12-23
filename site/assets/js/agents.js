@@ -19,14 +19,14 @@
   "float map(vec3 p){float k=floor(W),f=smoothstep(.7,1.,fract(W));int a=int(mod(k,5.)),b=int(mod(k+1.,5.));if(f<=0.)return shp(a,p);return mix(shp(a,p),shp(b,p),f);}" +
   "vec3 turn(vec3 p,float ax,float ay){p.y-=.05*sin(T*1.6)+H;p.yz*=r(ax);p.xz*=r(ay);return p;}" +
   "void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=vec3(0,0,4.2),d=normalize(vec3(u*.32,-1.));" +
-  "float ay=E.x*.34,ax=-E.y*.28,t=2.6,m=1e3,px=1.4/R.y;bool hit=false;" +
+  "float ay=E.x*.36,ax=-E.y*.3,t=2.6,m=1e3,px=1.4/R.y;bool hit=false;" +
   "for(int i=0;i<56;i++){float h=map(turn(o+d*t,ax,ay));m=min(m,h);if(h<.002){hit=true;break;}t+=h*.9;if(t>6.)break;}" +
   "if(!hit){gl_FragColor=vec4(0.);return;}" +
   "vec3 P=turn(o+d*t,ax,ay);vec2 e=vec2(.004,0);" +
   "vec3 n=normalize(vec3(map(P+e.xyy)-map(P-e.xyy),map(P+e.yxy)-map(P-e.yxy),map(P+e.yyx)-map(P-e.yyx)));" +
   "vec3 w=n;w.xz*=r(-ay);w.yz*=r(-ax);vec3 K=normalize(vec3(-.5,.9,.7));float df=max(dot(w,K),0.),fr=pow(1.-max(w.z,0.),2.6),sp=pow(max(dot(reflect(-K,w),vec3(0,0,1)),0.),38.);" +
   "float ff=smoothstep(-.12,.12,smoothstep(.7,1.,fract(W))*2.7-1.35-P.y);vec3 bc=mix(pal(int(mod(floor(W),5.))),pal(int(mod(floor(W)+1.,5.))),ff);float am=.5+.5*w.y;vec3 c=bc*(.34+.34*am+.62*df)+sp*.2+fr*mix(bc,vec3(1.),.5)*.36;" +
-  "if(P.z>0.){vec2 q=P.xy-vec2(E.x,E.y)*.17-vec2(0.,.05);q*=r(-.16);q.x=abs(q.x)-.21;q.y/=max(B,.06);float s=length(max(abs(q)-vec2(.004,.115),0.))-.088;c=mix(c,vec3(.035),smoothstep(.02,0.,s));}" +
+  "if(P.z>0.){vec2 q=P.xy-vec2(E.x*.195,E.y*.18)-vec2(0.,.05);q*=r(-.16);q.x=abs(q.x)-.21;q.y/=max(B,.06);float s=length(max(abs(q)-vec2(.004,.115),0.))-.088;c=mix(c,vec3(.035),smoothstep(.02,0.,s));}" +
   "gl_FragColor=vec4(pow(c,vec3(.9)),1.);}";
   function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }
   var p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, VS)); g.attachShader(p, sh(g.FRAGMENT_SHADER, FS)); g.bindAttribLocation(p, 0, "p"); g.linkProgram(p);
@@ -39,7 +39,7 @@
   function fit(o) { var w = o.c.clientWidth, d = Math.min(devicePixelRatio || 1, small ? 1.6 : 2), s = Math.max(2, Math.round(w * d)); if (o.c.width !== s) o.c.width = o.c.height = s; o.s = Math.min(620, Math.round(s * (small ? 1.15 : 1.4))); }
   function draw(o, ms) {
     var t = still ? 0 : ms / 1000, q = getComputedStyle(o.b), tx = (parseFloat(o.b.style.getPropertyValue("--ex")) || 0) / 9, ty = -(parseFloat(o.b.style.getPropertyValue("--ey")) || 0) / 7.6;
-    if (!still) { o.ex += (tx - o.ex) * .1; o.ey += (ty - o.ey) * .1; }
+    if (!still) { o.ex += (tx - o.ex) * .17; o.ey += (ty - o.ey) * .17; }
     var bl = (t + o.n * 1.3) % 4.6, k = bl < .16 ? Math.abs(bl - .08) / .08 : 1;
     g.viewport(0, 0, o.s, o.s); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
     g.uniform2f(u.R, o.s, o.s); g.uniform2f(u.E, o.ex, o.ey); g.uniform1f(u.T, t + o.n * 1.7); g.uniform1f(u.W, o.i + (still ? 0 : t / 6.4)); g.uniform1f(u.B, still ? 1 : k); g.uniform1f(u.H, 0);

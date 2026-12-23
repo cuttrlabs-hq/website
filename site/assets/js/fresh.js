@@ -7,34 +7,45 @@
   /* ---------- signatures: names wake as the light comes near, and pop under the cursor ---------- */
   var band = $(".band");
   if (band) {
-    var S = $$(".sig", band), lamp = $(".lamp", band), base = S.map(function (s) { return parseFloat(s.style.getPropertyValue("--o")) || .2; }), x = 0, y = 0, q = false;
-    S.forEach(function (s) { s.addEventListener("pointerdown", function () { s.classList.add("lit"); clearTimeout(s._t); s._t = setTimeout(function () { s.classList.remove("lit"); }, 900); }); });
-    /* a name never sits on words or on another name: whatever would touch is taken off the wall */
-    var clear = function () {
-      var T = [], pad = 8; $$(".hand,#band-h,.lockup,.bp-tag,.bp-ld,.row > *", band).forEach(function (n) { var g = document.createRange(); g.selectNodeContents(n); [].slice.call(n.closest(".row") || n.querySelector("img") ? n.closest(".row") ? [n.getBoundingClientRect()] : [n.querySelector("img").getBoundingClientRect()] : g.getClientRects()).forEach(function (r) { T.push(r); }); });
-      var hit = function (a, b, q) { return a.left < b.right + q && a.right > b.left - q && a.top < b.bottom + q && a.bottom > b.top - q; };
-      S.forEach(function (s) { s.style.translate = ""; s.classList.remove("off"); });
-      var M = S.map(function (s) { return s.getBoundingClientRect(); }), W = S.map(function (s) { return (s.closest(".bp") || s.parentNode).getBoundingClientRect(); }), put = [];
-      M.forEach(function (r, i) {
-        if (!r.width) return; var h = r.height * .17, w = r.width, B = W[i], H = r.height, ok = null;
-        var fits = function (x, y) { var k = { left: x, right: x + w, top: y + h, bottom: y + H - h }; return k.left >= B.left - 1 && k.right <= B.right + 1 && k.top >= B.top + 5 && k.bottom <= B.bottom - 5 && !T.some(function (t) { return hit(k, t, pad); }) ? k : null; };
-        ok = fits(r.left, r.top); var dx = 0, dy = 0;
-        if (!ok) { var best = 1e9; for (var y = B.top; y < B.bottom - H * .6; y += 7) for (var x = B.left; x < B.right - w; x += 11) { var d = Math.hypot(x - r.left, (y - r.top) * 1.6); if (d < best) { var k = fits(x, y); if (k) { best = d; ok = k; dx = x - r.left; dy = y - r.top; } } } }
-        if (ok) T.push(ok); put.push([S[i], !!ok, dx, dy]);
+    var S = $$(".sig", band), lamp = $(".lamp", band), base = S.map(function (s) { return parseFloat(s.style.getPropertyValue("--o")) || .2; }), P = [], x = 0, y = 0, q = false, lit = -1;
+    /* names are scattered over the whole wall until it is full. Each keeps clear air around itself and never touches words, buttons or lines */
+    var scatter = function () {
+      var b = band.getBoundingClientRect(), phone = innerWidth <= 820, gx = phone ? 20 : 38, gy = phone ? 12 : 23, tx = phone ? 11 : 22, ty = phone ? 8 : 13, seed = 9, T = [];
+      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      var add = function (r) { T.push({ l: r.left - b.left - tx, r: r.right - b.left + tx, t: r.top - b.top - ty, b: r.bottom - b.top + ty }); };
+      $$(".hand,#band-h,.bp-tag,.bp-ld", band).forEach(function (n) { var g = document.createRange(); g.selectNodeContents(n); [].slice.call(g.getClientRects()).forEach(add); });
+      $$(".lockup > *,.row > *", band).forEach(function (n) { add(n.getBoundingClientRect()); });
+      $$(".bp", band).forEach(function (n, i) { var r = n.getBoundingClientRect(); add({ left: r.left, right: r.right, top: r.top, bottom: r.top }); if (i) add({ left: r.left, right: r.left, top: r.top, bottom: r.bottom }); });
+      var slide = $(".band-in", band).getBoundingClientRect(), W = $(".wallsigs", band), put = [];
+      S.forEach(function (s, i) {
+        var zone = s.parentNode === W ? band : s.closest(".bp"); P[i] = null; s.classList.remove("on"); if (!s.offsetWidth || document.fonts && !document.fonts.check("20px " + s.style.fontFamily, s.textContent)) return;
+        var z = zone.getBoundingClientRect(), a = Math.abs(parseFloat(s.style.getPropertyValue("--r"))) * Math.PI / 180, w0 = s.offsetWidth, h0 = s.offsetHeight, hh = h0 * .74, w = w0 * Math.cos(a) + hh * Math.sin(a), h = hh * Math.cos(a) + w0 * Math.sin(a), zl = z.left - b.left, zt = z.top - b.top;
+        for (var n = 0; n < 260; n++) {
+          var l = zl + 14 + rnd() * (z.width - w - 28), t = zt + 9 + rnd() * (z.height - h - 18), k = { l: l, r: l + w, t: t, b: t + h };
+          if (phone && zone === band && k.b > slide.top - b.top - 6 && k.t < slide.bottom - b.top + 6) continue;
+          if (T.some(function (o) { return k.l < o.r && k.r > o.l && k.t < o.b && k.b > o.t; })) continue;
+          if (put.some(function (o) { return k.l < o.r + gx && k.r > o.l - gx && k.t < o.b + gy && k.b > o.t - gy || o.n === s.textContent && Math.hypot(o.l - l, o.t - t) < (phone ? 420 : 380); })) continue;
+          k.n = s.textContent; put.push(k); P[i] = k;
+          s.style.left = (l + w / 2 - w0 / 2 - (zone === band ? 0 : zl)).toFixed(1) + "px"; s.style.top = (t + h / 2 - h0 / 2 - (zone === band ? 0 : zt)).toFixed(1) + "px"; s.classList.add("on"); break;
+        }
       });
-      put.forEach(function (q) { q[0].classList.toggle("off", !q[1]); if (q[2] || q[3]) q[0].style.translate = q[2].toFixed(0) + "px " + q[3].toFixed(0) + "px"; });
     };
-    clear(); if (document.fonts) document.fonts.ready.then(clear); addEventListener("load", clear); var ct; addEventListener("resize", function () { clearTimeout(ct); ct = setTimeout(clear, 150); });
-    if (mouse && !still) {
+    var wide = 0, ready = function () { wide = innerWidth; scatter(); };
+    if (document.fonts) document.fonts.ready.then(ready); else ready(); addEventListener("load", ready);
+    var ct; addEventListener("resize", function () { if (innerWidth === wide) return; clearTimeout(ct); ct = setTimeout(ready, 150); });
+    var at = function (px, py) { return P.findIndex(function (k) { return k && px > k.l - 5 && px < k.r + 5 && py > k.t - 4 && py < k.b + 4; }); };
+    var pop = function (i) { if (i === lit) return; if (S[lit]) S[lit].classList.remove("lit"); if (S[i]) S[i].classList.add("lit"); lit = i; };
+    band.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") return; var s = document.elementsFromPoint(e.clientX, e.clientY).filter(function (n) { return n.classList.contains("sig"); })[0]; pop(S.indexOf(s)); clearTimeout(band._t); band._t = setTimeout(function () { pop(-1); }, 900); });
+    if (mouse) {
       band.addEventListener("pointermove", function (e) {
         x = e.clientX; y = e.clientY; if (q) return; q = true;
         requestAnimationFrame(function () {
-          q = false; var b = band.getBoundingClientRect(); lamp.classList.add("on"); lamp.style.setProperty("--lx", (x - b.left).toFixed(0) + "px"); lamp.style.setProperty("--ly", (y - b.top).toFixed(0) + "px");
-          var R = S.map(function (s) { return s.getBoundingClientRect(); });
-          S.forEach(function (s, i) { var r = R[i], k = Math.max(0, 1 - Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) / 290); s.style.setProperty("--o", (base[i] + (.86 - base[i]) * k * k).toFixed(3)); });
+          q = false; var b = band.getBoundingClientRect(), mx = x - b.left, my = y - b.top; pop(at(mx, my)); if (still) return;
+          lamp.classList.add("on"); lamp.style.setProperty("--lx", mx.toFixed(0) + "px"); lamp.style.setProperty("--ly", my.toFixed(0) + "px");
+          P.forEach(function (k, i) { if (!k) return; var d = Math.max(0, 1 - Math.hypot(mx - (k.l + k.r) / 2, my - (k.t + k.b) / 2) / 290); S[i].style.setProperty("--o", (base[i] + (.86 - base[i]) * d * d).toFixed(3)); });
         });
       });
-      band.addEventListener("pointerleave", function () { lamp.classList.remove("on"); S.forEach(function (s, i) { s.style.setProperty("--o", base[i]); }); });
+      band.addEventListener("pointerleave", function () { pop(-1); lamp.classList.remove("on"); S.forEach(function (s, i) { s.style.setProperty("--o", base[i]); }); });
     }
   }
 

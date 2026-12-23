@@ -20,7 +20,7 @@ window.CUTTR_WAITLIST = {
     { id: "school", type: "text", required: true,
       when: a => ["student", "parent", "school"].includes(a.role),
       title: "Let us know your school's full name.",
-      note: "Cûttr will only provide its agentic education experience to registered institutions.",
+      note: "Cûttr will only provide its Agentic education experience to registered institutions.",
       placeholder: "School or university name", autocomplete: "organization" },
 
     { id: "jobTitle", type: "single", required: true,

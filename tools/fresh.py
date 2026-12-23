@@ -9,25 +9,18 @@ LOCK = {"cuttrtalkx": '<span>Cuttr</span><b>Talk</b><b class="g-x">X</b>', "cutt
 # every signature font only holds the letters of its own name
 NM = "Aarav|Meera|Wei Lin|Priya|Daniel|Kavya|Rohan|Sofia|Arjun|Tara|NOAH|Dev|Ishaan|Mia|Ananya|Leo|Jia Hui|Vikram|Nila|Omar|Zara|Hana|Adi|Farah|Kiran|Sam|Riya|Ray|Yusuf|Anika|Lakshmi|Ben|Chloe|Isha|Zayn|Maya".split("|")
 SZ = [46,44,21,38,27,29,27,30,36,38,30,19,27,29,52,46,42,46,46,32,42,40,46,48,20,40,36,20,44,36,26,20,42,28,32,54]
-def sig(i, x, y, o, r, side="left", k=1):
-    return f'<span class="sig" style="{side}:{x}%;top:{y}%;font:{round(SZ[i] * k)}px/1.3 S{i};--r:{r}deg;--o:{o};--d:{(i * 7 % 20) / 20:.2f}s">{NM[i]}</span>'
+def sigs(ids, k, seed):  # fresh.js gives every name its place, with air around it
+    rnd = random.Random(seed)
+    return "".join(f'<span class="sig" style="font-family:S{i};--s:{round(SZ[i] * k)};--r:{rnd.randint(-12, 9)}deg;--o:{rnd.choice((.22, .28, .34, .42))};--d:{rnd.random() * .9:.2f}s">{NM[i]}</span>' for i in ids)
 def wall():
-    rnd = random.Random(7); o = ""
-    top = [(0,1.5,14),(5,8.6,46),(9,15,8),(2,22,34),(16,28.2,60),(12,1.6,70),(26,20,66),(22,31.4,12)]           # left of the handwriting
-    o += "".join(sig(i, x, y, rnd.choice((.2,.26,.32,.4)), rnd.randint(-13, 9)) for i, x, y in top)
-    top = [(14,1.2,8),(7,10,40),(35,17,4),(24,24.6,30),(17,29.6,58),(4,2.4,66),(13,17,72),(20,32,12)]            # right of it
-    o += "".join(sig(i, x, y, rnd.choice((.2,.26,.32,.4)), rnd.randint(-11, 11), "right") for i, x, y in top)
-    return f'<div class="wallsigs" aria-hidden="true">{o}</div>'
-def corner(ids):  # spots to the right of the text; fresh.js hides any that would touch words
-    spots = ((0, 5, -8), (4, 20, 6), (0, 35, -5), (6, 49, 7), (0, 63, -6), (3, 79, 5))
-    return '<div class="cornersigs" aria-hidden="true">' + "".join(sig(i, x, y, o, r, "right", .8) for i, (x, y, r), o in zip(ids, spots, (.32, .24, .36, .26, .3, .34))) + '</div>'
-def foot():
-    ids = (19, 25, 0, 2, 5, 9, 22, 13, 16, 35, 20, 24); rs = (-6, 4, -9, 5, -4, 7, -8, 3, -5, 8, -7, 4)
-    return '<div class="wallsigs" aria-hidden="true">' + "".join(sig(i, 1 + n * 8.3, (4, 26)[n % 2], (.3, .22, .36, .26)[n % 4], rs[n], "left", .74) for n, i in enumerate(ids)) + '</div>'
+    rnd = random.Random(11); ids = []
+    for _ in range(3): a = list(range(len(NM))); rnd.shuffle(a); ids += a
+    return f'<div class="wallsigs" aria-hidden="true">{sigs(ids, .84, 5)}</div>'
+def corner(ids): return f'<div class="cornersigs" aria-hidden="true">{sigs(ids, .84, ids[0])}</div>'  # phones: the cards slide, so their names travel with them
 def band():
     ids = ((1, 28, 33, 11, 18, 6), (3, 34, 21, 31, 23, 10), (29, 15, 32, 8, 27, 30))
     cards_ = "".join(f'<article class="bp">{corner(ids[n])}<h3 class="lockup" aria-label="{p["n"]}">{LOCK[k]}</h3><p class="bp-tag">{p["tag"]}</p><p class="bp-ld">{p["lead"]}</p><div class="row"><button class="pillbtn glassy" type="button" data-letter="l-{k}">Read announcement</button><a class="glassy" href="{CALL}&amp;programme={k}">Book a call</a></div></article>' for n, (k, p) in enumerate(PROGS.items()))
-    return f'<section class="band" aria-labelledby="band-h"><i class="lamp" aria-hidden="true"></i><div class="wrap wallhead">{wall()}<p class="hand">Singapore to the World</p><h2 id="band-h">Ongoing programmes</h2></div><div class="wrap band-in">{cards_}</div><div class="wrap wallfoot">{foot()}</div></section>'
+    return f'<section class="band" aria-labelledby="band-h"><i class="lamp" aria-hidden="true"></i>{wall()}<div class="wrap wallhead"><p class="hand">Singapore to the World</p><h2 id="band-h">Ongoing programmes</h2></div><div class="wrap band-in">{cards_}</div><div class="wallfoot"></div></section>'
 
 # ---------------------------------------------------------------- agents in 3D: drawn over the flat ones, which stay as the fallback
 def bot3(i, color, shape, n=1): return bot(color, shape, n=n, attr=f'data-a3="{i}"')

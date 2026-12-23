@@ -210,13 +210,23 @@
     var r = b.getBoundingClientRect(), dx = x - r.left - r.width / 2, dy = y - r.top - r.height * .46, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 140) * 9;
     if (hold) b._hold = performance.now() + hold; eyes(b, dx / d * m, dy / d * m * .85);
   }
-  bots = $$(".bot"); var live = new Set();
+  bots = $$(".bot"); var live = new Set(), moved = -1e4, cx = 0, cy = 0;
+  /* a full roll of the eyes; stops the moment the cursor moves */
+  function roll(b) {
+    if (b._roll) return; b._roll = true; var t0 = performance.now(), dir = Math.random() < .5 ? -1 : 1, from = Math.random() * 6.28;
+    (function go(now) {
+      var p = clamp((now - t0) / 1500, 0, 1), k = Math.min(1, p * 6, (1 - p) * 6), a = from + dir * E.io(p) * 6.283;
+      if (now - moved < 900 || p >= 1) { b._roll = false; b._hold = 0; if (p >= 1) eyes(b, 0, 0); else look(b, cx, cy); return; }
+      b._hold = now + 120; eyes(b, Math.cos(a) * 9.5 * k, Math.sin(a) * 8 * k); requestAnimationFrame(go);
+    })(t0);
+  }
   if (bots.length && !reduce) {
     var bio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? live.add(e.target) : live.delete(e.target); }); }, { rootMargin: "60px" });
-    bots.forEach(function (b) { bio.observe(b); (function nap() { setTimeout(function () { if (live.has(b) && !document.hidden && !b.classList.contains("sleep")) blink(b); nap(); }, 3800 + Math.random() * 2700); })(); });
+    bots.forEach(function (b) { bio.observe(b); (function nap() { setTimeout(function () { if (live.has(b) && !document.hidden && !b.classList.contains("sleep")) blink(b); nap(); }, 3800 + Math.random() * 2700); })();
+      (function spin(first) { setTimeout(function () { if (live.has(b) && !document.hidden && !b.classList.contains("sleep") && performance.now() - moved > 1600) roll(b); spin(); }, first || 3000 + Math.random() * 3200); })(500 + Math.random() * 1600); });
     if (matchMedia("(hover: hover)").matches) {
       var px = 0, py = 0, wait = false;
-      addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; if (wait) return; wait = true; requestAnimationFrame(function (now) { wait = false; live.forEach(function (b) { if (!b._hold || b._hold < now) look(b, px, py); }); }); }, { passive: true });
+      addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; cx = px; cy = py; moved = performance.now(); if (wait) return; wait = true; requestAnimationFrame(function (now) { wait = false; live.forEach(function (b) { if (!b._hold || b._hold < now) look(b, px, py); }); }); }, { passive: true });
     } else setInterval(function () { if (document.hidden) return; live.forEach(function (b) { if (Math.random() < .45 && (!b._hold || b._hold < performance.now())) { var a = Math.random() * 6.28; eyes(b, Math.cos(a) * 8, Math.sin(a) * 5); } }); }, 1600);
     $$(".bot[data-morph]").forEach(function (b, n) { var i = LOOKS.findIndex(function (l) { return l[0] === b.dataset.form; }); setTimeout(function () { setInterval(function () { if (document.hidden || off || !live.has(b)) return; i = (i + 1) % 6; morph(b, LOOKS[i][0], LOOKS[i][1]); }, 5000); }, n * 700); });
   }
@@ -274,7 +284,7 @@
     function at(p) { var w = hr.clientWidth, d = b.el.offsetWidth || 36, x = w * (1.03 - 1.08 * p); b.put(x, -d * .5 - 3, 3, d, p < 1, COL[c % 4]); return x; }
     scene(el, { still: function () { if (reduce) { b.el.hidden = false; at(.5); } }, step: function (dt) {
       t += dt; if (t > 7) { t = 0; c++; hopped = false; b.x = null; } var p = t / 5, x = at(Math.min(1, p)); if (p >= 1) return;
-      var r = hr.getBoundingClientRect(), y = r.top + r.height / 2; B.forEach(function (q) { look(q, r.left + x, y, 300); });
+      var r = hr.getBoundingClientRect(), y = r.top + r.height / 2; if (performance.now() - moved > 1600) B.forEach(function (q) { if (!q._roll) look(q, r.left + x, y, 60); });
       var l = B[0] && B[0].getBoundingClientRect(); if (l && !hopped && r.left + x < l.left + l.width) { hopped = true; react(B[0], 0); }
     } });
   });
