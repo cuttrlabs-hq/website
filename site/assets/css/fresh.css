@@ -106,3 +106,5 @@ h1, h2 { line-height: 1.04; } .serif-i { font-family: var(--f-serif); font-style
 
 /* the big agent stays below the digits, also when it looks up */
 .count-bot .a3 { scale: .87; transform-origin: 50% 88%; }
+
+[data-roll] { position: relative; top: 34px; margin-bottom: 34px; }
