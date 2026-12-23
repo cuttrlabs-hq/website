@@ -264,3 +264,6 @@ dialog{border:0;padding:0;border-radius:18px;width:min(560px,calc(100vw - 32px))
 @media(prefers-reduced-motion:reduce){.wall{clip-path:none}.lamp,.mote{display:none}.shelf .po:hover,.shelf .po:hover~.po,.shelf .po:has(~.po:hover),.src li:hover{transform:none!important;translate:none!important}}
 @font-face{font-family:'S28';font-display:block;src:url(/assets/fonts/s28.woff2)}@font-face{font-family:'S29';font-display:block;src:url(/assets/fonts/s29.woff2)}@font-face{font-family:'S30';font-display:block;src:url(/assets/fonts/s30.woff2)}@font-face{font-family:'S31';font-display:block;src:url(/assets/fonts/s31.woff2)}@font-face{font-family:'S32';font-display:block;src:url(/assets/fonts/s32.woff2)}@font-face{font-family:'S33';font-display:block;src:url(/assets/fonts/s33.woff2)}@font-face{font-family:'S34';font-display:block;src:url(/assets/fonts/s34.woff2)}@font-face{font-family:'S35';font-display:block;src:url(/assets/fonts/s35.woff2)}
 @media(max-width:420px){.part ul{gap:18px 10px!important;grid-template-columns:repeat(4,1fr)!important;width:100%}.part li{min-width:0}.part li span{width:100%!important;height:auto!important;aspect-ratio:1}.part li svg{width:62%;height:auto}}
+
+/* Hide the injected "Powered by Netlify" badge */
+#nl-badge-frame,#nl-hud-frame{display:none!important}

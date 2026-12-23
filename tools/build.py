@@ -1,7 +1,7 @@
 """Builds the CuttrLabs live site. Run: python3 tools/build.py"""
 import os,re,random,sys
 sys.path.insert(0,os.path.dirname(__file__)); from mark import mark
-S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); V='28'
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); V='29'
 # ---- things the client still has to send -------------------------------------------------
 # our own motion extras, on top of the references. Remove a word to switch that one off, then rebuild
 FX=['wall','shelf','recall','flow']
