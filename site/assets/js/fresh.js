@@ -11,7 +11,7 @@
     S.forEach(function (s) { s.addEventListener("pointerdown", function () { s.classList.add("lit"); clearTimeout(s._t); s._t = setTimeout(function () { s.classList.remove("lit"); }, 900); }); });
     /* a name never sits on words or on another name: whatever would touch is taken off the wall */
     var clear = function () {
-      var T = [], pad = 5; $$(".hand,#band-h,.lockup,.bp-tag,.bp-ld,.row > *", band).forEach(function (n) { var g = document.createRange(); g.selectNodeContents(n); [].slice.call(n.closest(".row") || n.querySelector("img") ? n.closest(".row") ? [n.getBoundingClientRect()] : [n.querySelector("img").getBoundingClientRect()] : g.getClientRects()).forEach(function (r) { T.push(r); }); });
+      var T = [], pad = 8; $$(".hand,#band-h,.lockup,.bp-tag,.bp-ld,.row > *", band).forEach(function (n) { var g = document.createRange(); g.selectNodeContents(n); [].slice.call(n.closest(".row") || n.querySelector("img") ? n.closest(".row") ? [n.getBoundingClientRect()] : [n.querySelector("img").getBoundingClientRect()] : g.getClientRects()).forEach(function (r) { T.push(r); }); });
       var hit = function (a, b, q) { return a.left < b.right + q && a.right > b.left - q && a.top < b.bottom + q && a.bottom > b.top - q; };
       S.forEach(function (s) { s.style.translate = ""; s.classList.remove("off"); });
       var M = S.map(function (s) { return s.getBoundingClientRect(); }), W = S.map(function (s) { return (s.closest(".bp") || s.parentNode).getBoundingClientRect(); }), put = [];

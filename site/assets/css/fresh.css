@@ -98,3 +98,5 @@ h1, h2 { line-height: 1.04; } .serif-i { font-family: var(--f-serif); font-style
 @media (prefers-reduced-motion: reduce) { .band .sig.lit, .band .sig:hover { scale: 1; } .eds .po:hover, .eds .po:hover ~ .po, .eds .po:has(~ .po:hover) { transform: none !important; } }
 
 .door strong, .door h3 { font-family: var(--f-serif); font-weight: 500; }
+
+@media (max-width: 700px) { .curio .q1 { top: 20%; } .curio .bot { width: 50%; translate: 0 8%; } }

@@ -69,7 +69,7 @@ landing = "\n".join([BAND, HERO, STRIP,
     section(head("The platform", f"Be part of pioneering {I('agentic')} education and the Socratic way of {I('Learnology')}.", "Agents that ask before they answer, so you learn how to think it through.") + feature_stack() + joined() + spaces(), id="features"),
     section(head("Crettel", f"Your work, seen {I('two')} ways.", "Read it like a desktop, or follow it like a map. Switch whenever you like.") + '<div class="reveal">' + brain_tabs() + '</div>' + RECRUIT, tint=True, id="crettel"),
     section(head("Edu Stacks", f"{I('Unlimited')} capabilities every learner builds.", "Not more facts. The ways of thinking that matter when machines can answer almost anything. Here is where they start.") + stacks(), id="stacks"),
-    shelf(), deck(), soon(),
+    edu_shelf(), deck(), soon(),
     section(INVITES + doors()), ORIGIN, faq(), closing()])
 out("/", page("/", "CûttrLabs · Think beyond the unimagined", "The agentic ecosystem that enhances your learning, from Grade 3 to university. Book CuttrTalkX, CuttrRAGA or CuttrJR for your school.", landing, headx=ORG, extra=letters() + f'<script src="/assets/js/hero.js?v={V}" defer></script>'))
 
