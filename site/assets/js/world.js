@@ -188,6 +188,8 @@
     var p = document.createElementNS("http://www.w3.org/2000/svg", "path"), L, a = []; p.setAttribute("d", D[n][0]); L = p.getTotalLength();
     for (var i = 0; i < 96; i++) { var q = p.getPointAtLength(L * i / 96); a.push([q.x, q.y]); } return (FORMS[n] = a);
   }
+  /* what jumps and rolls: the 3D picture when it is there, else the flat one */
+  function puppet(b) { return $(b.classList.contains("is3") ? ".a3" : "svg", b); }
   function blink(b) { b.classList.add("blink"); setTimeout(function () { b.classList.remove("blink"); }, 130); }
   function morph(b, form, col) {
     var from = b.dataset.form, bd = $(".bd", b), ey = $(".ey", b), f = D[from], g = D[form]; if (col) b.style.setProperty("--b", "var(--c-" + col + ")");
@@ -226,13 +228,13 @@
       (function spin(first) { setTimeout(function () { if (live.has(b) && !document.hidden && !b.classList.contains("sleep") && performance.now() - moved > 1600) roll(b); spin(); }, first || 3000 + Math.random() * 3200); })(500 + Math.random() * 1600); });
     if (matchMedia("(hover: hover)").matches) {
       var px = 0, py = 0, wait = false;
-      addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; cx = px; cy = py; moved = performance.now(); if (wait) return; wait = true; requestAnimationFrame(function (now) { wait = false; live.forEach(function (b) { if (!b._hold || b._hold < now) look(b, px, py); }); }); }, { passive: true });
+      addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; cx = px; cy = py; moved = performance.now(); if (wait) return; wait = true; requestAnimationFrame(function (now) { wait = false; live.forEach(function (b) { look(b, px, py); }); }); }, { passive: true });
     } else setInterval(function () { if (document.hidden) return; live.forEach(function (b) { if (Math.random() < .45 && (!b._hold || b._hold < performance.now())) { var a = Math.random() * 6.28; eyes(b, Math.cos(a) * 8, Math.sin(a) * 5); } }); }, 1600);
     $$(".bot[data-morph]").forEach(function (b, n) { var i = LOOKS.findIndex(function (l) { return l[0] === b.dataset.form; }); setTimeout(function () { setInterval(function () { if (document.hidden || off || !live.has(b)) return; i = (i + 1) % 6; morph(b, LOOKS[i][0], LOOKS[i][1]); }, 5000); }, n * 700); });
   }
   var MOODS = ["wow", "happy", "wink", "dizzy", "think"];
   function react(b, i) {
-    var c = MOODS[i % 5], svg = $("svg", b); MOODS.forEach(function (m) { b.classList.remove(m); }); b.classList.add(c); clearTimeout(b._r); b._r = setTimeout(function () { b.classList.remove(c); }, 900);
+    var c = MOODS[i % 5], svg = puppet(b); MOODS.forEach(function (m) { b.classList.remove(m); }); b.classList.add(c); clearTimeout(b._r); b._r = setTimeout(function () { b.classList.remove(c); }, 900);
     if (!reduce) svg.animate(c === "think" ? [{ transform: "none" }, { transform: "rotate(8deg)", offset: .3 }, { transform: "rotate(8deg)", offset: .75 }, { transform: "none" }] : [{ transform: "none" }, { transform: "translateY(-18px) scale(.98,1.03)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "scale(1.04,.95)", offset: .7 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
   var count = 0;
@@ -246,11 +248,11 @@
   var bld = $("#builder");
   if (bld) { var bb = $(".bld-top .bot", bld); bld.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; $$("button", b.parentNode).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    if (b.dataset.form) morph(bb, b.dataset.form); else bb.style.setProperty("--b", "var(--c-" + b.dataset.col + ")");
+    if (b.dataset.form) morph(bb, b.dataset.form); else $$(".bot", bld).forEach(function (q) { q.style.setProperty("--b", "var(--c-" + b.dataset.col + ")"); });
   }); }
   /* the friend in front of the count watches the digit that flips */
   var cb = $(".count-bot .bot");
-  if (cb && !reduce) document.addEventListener("flipped", function (e) { if (!cb.closest(".count").contains(e.target)) return; var r = e.detail.getBoundingClientRect(); look(cb, r.left + r.width / 2, r.top, 700); });
+  if (cb && !reduce) document.addEventListener("flipped", function (e) { if (!cb.closest(".count").contains(e.target) || performance.now() - moved < 1600) return; var r = e.detail.getBoundingClientRect(); look(cb, r.left + r.width / 2, r.top, 700); });
 
   /* one friend rolls past the others every 14 s; its eyes stay level */
   if (!reduce) $$("[data-roll]").forEach(function (c) {
@@ -258,7 +260,7 @@
     scene(c, { step: function (dt) {
       t += dt; if (t < 14) return; var p = clamp((t - 14) / 2.6, 0, 1), k = E.io(p), far = c.clientWidth / 2 + 40, x = home + (dir > 0 ? k : -k) * far;
       var a = (dir > 0 ? k : -k) * 360; b.style.zIndex = 3; b.style.transform = "translate(" + x.toFixed(1) + "px," + (-Math.abs(Math.sin(k * Math.PI * 4)) * 12).toFixed(1) + "px)";
-      svg.style.animation = "none"; svg.style.transformOrigin = "50% 50%"; svg.style.transform = "rotate(" + a.toFixed(1) + "deg)"; ey.setAttribute("transform", "translate(" + f[1] + " " + f[2] + ") rotate(" + (-a).toFixed(1) + ")");
+      [svg, puppet(b)].forEach(function (n) { n.style.animation = "none"; n.style.transformOrigin = "50% 50%"; n.style.transform = "rotate(" + a.toFixed(1) + "deg)"; }); ey.setAttribute("transform", "translate(" + f[1] + " " + f[2] + ") rotate(" + (-a).toFixed(1) + ")");
       if (p >= 1) { home = x; dir = -dir; t = 0; }
     } });
   });
@@ -271,7 +273,7 @@
       var x = key(t, [[0, -150], [.95, 34, "roll"], [1.5, 18, "out"], [4.3, 18], [5.6, -190, "io"]]); b.put(x, 109, 2, 42, t < 5.6, "orange");
       var m = t < hit ? "sleep" : t < hit + .7 ? "wow" : t < 5.4 ? "" : "sleep";
       if (m !== mood) { if (mood) bot.classList.remove(mood); if (m) bot.classList.add(m); mood = m;
-        if (m === "wow") { svg.animate([{ transform: "none" }, { transform: "translateY(-26px) scale(.96,1.05)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "scale(1.06,.93)", offset: .75 }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" }); bot._hold = performance.now() + 3400; eyes(bot, 0, 2); setTimeout(function () { eyes(bot, -8, -6); }, 1300); } }
+        if (m === "wow") { puppet(bot).animate([{ transform: "none" }, { transform: "translateY(-26px) scale(.96,1.05)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "scale(1.06,.93)", offset: .75 }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" }); bot._hold = performance.now() + 3400; var free = function () { return performance.now() - moved > 1600; }; if (free()) eyes(bot, 0, 2); setTimeout(function () { if (free()) eyes(bot, -8, -6); }, 1300); } }
     }
     var s = { still: function () { if (!reduce) { t = 0; draw(); return; } S.forEach(function (x, i) { if (i < 3) x.style.transform = "rotate(" + [68, 66, 34][i] + "deg)"; }); b.put(18, 109, 2, 42, true, "orange"); bot.classList.remove("sleep"); },
       step: function (dt) { t += dt; if (t > 8) t = 0; draw(); }, reset: function () { t = 0; draw(); } };

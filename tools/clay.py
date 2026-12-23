@@ -11,8 +11,10 @@ BOTS = {
  "caret": ("M100 24C112 24 122 29 132 40L184 102C198 120 196 142 180 154C164 166 146 162 132 148L112 128C105 121 95 121 88 128L68 148C54 162 36 166 20 154C4 142 2 120 16 102L68 40C78 29 88 24 100 24Z", 100, 82),
 }
 FORM = {"": "bun", "r-arch": "pick", "r-egg": "bean", "r-sq": "crown", "r-leaf": "leaf", "r-drop": "caret"}
+A3 = {"leaf": 0, "bun": 1, "caret": 2, "crown": 3, "pick": 4, "bean": 5}  # form -> 3D shape in agents.js
 def bot(color="learn", shape="", extra="", n=1, attr="", size=""):
     f = FORM.get(shape, shape); d, x, y = BOTS[f]; light = color in ("build", "connect")
+    if "data-a3" not in attr: attr = f'data-a3="{A3[f]}" ' + (attr or "data-fix")
     return (f'<span class="bot b{n} {extra}" data-form="{f}" style="--b:var(--c-{color});--p:{"#141414" if light else "#FFF8EA"}{";--bs:" + size if size else ""}" {attr} aria-hidden="true">'
             f'<svg viewBox="0 0 200 200"><path class="bd" d="{d}"/><g class="ey" transform="translate({x} {y})"><g class="wh"><ellipse cx="-19" rx="13" ry="17"/><ellipse cx="19" rx="13" ry="17"/></g>'
             f'<g class="pu"><ellipse cx="-19" cy="3" rx="7" ry="9"/><ellipse cx="19" cy="3" rx="7" ry="9"/></g><path class="hp" d="M-31 4Q-19 -13 -7 4M7 4Q19 -13 31 4"/></g></svg></span>')

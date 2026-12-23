@@ -100,3 +100,6 @@ h1, h2 { line-height: 1.04; } .serif-i { font-family: var(--f-serif); font-style
 .door strong, .door h3 { font-family: var(--f-serif); font-weight: 500; }
 
 @media (max-width: 700px) { .curio .q1 { top: 20%; } .curio .bot { width: 50%; translate: 0 8%; } }
+
+/* builder: the shapes are small agents, centred in their buttons */
+.bld-row .bot { width: 26px; --bs: 26px; } .bld-row button { padding: 0; } .bld-row .bot, .bld-row .bot svg { animation: none; }
