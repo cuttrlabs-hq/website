@@ -1,0 +1,10 @@
+# addresses of the previous version of the site
+/company/*            /about/                          301
+/programmes/talkx/*   /current-programmes/#cuttrtalkx  301
+/programmes/raga/*    /current-programmes/#cuttrraga   301
+/programmes/jr/*      /current-programmes/#cuttrjr     301
+/programmes/*         /current-programmes/             301
+# not part of the public website
+/scripts/*            /404.html                        404!
+/careers/admin/*      /404.html                        404!
+/netlify.toml         /404.html                        404!

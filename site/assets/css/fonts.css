@@ -1,0 +1,44 @@
+@font-face{font-family:'Cuttr Serif';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/serif-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cuttr Serif';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cuttr Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cuttr Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cuttr Logo';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/logo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cuttr Logo';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/logo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'S0';font-display:block;src:url(/assets/fonts/s0.woff2)}
+@font-face{font-family:'S1';font-display:block;src:url(/assets/fonts/s1.woff2)}
+@font-face{font-family:'S2';font-display:block;src:url(/assets/fonts/s2.woff2)}
+@font-face{font-family:'S3';font-display:block;src:url(/assets/fonts/s3.woff2)}
+@font-face{font-family:'S4';font-display:block;src:url(/assets/fonts/s4.woff2)}
+@font-face{font-family:'S5';font-display:block;src:url(/assets/fonts/s5.woff2)}
+@font-face{font-family:'S6';font-display:block;src:url(/assets/fonts/s6.woff2)}
+@font-face{font-family:'S7';font-display:block;src:url(/assets/fonts/s7.woff2)}
+@font-face{font-family:'S8';font-display:block;src:url(/assets/fonts/s8.woff2)}
+@font-face{font-family:'S9';font-display:block;src:url(/assets/fonts/s9.woff2)}
+@font-face{font-family:'S10';font-display:block;src:url(/assets/fonts/s10.woff2)}
+@font-face{font-family:'S11';font-display:block;src:url(/assets/fonts/s11.woff2)}
+@font-face{font-family:'S12';font-display:block;src:url(/assets/fonts/s12.woff2)}
+@font-face{font-family:'S13';font-display:block;src:url(/assets/fonts/s13.woff2)}
+@font-face{font-family:'S14';font-display:block;src:url(/assets/fonts/s14.woff2)}
+@font-face{font-family:'S15';font-display:block;src:url(/assets/fonts/s15.woff2)}
+@font-face{font-family:'S16';font-display:block;src:url(/assets/fonts/s16.woff2)}
+@font-face{font-family:'S17';font-display:block;src:url(/assets/fonts/s17.woff2)}
+@font-face{font-family:'S18';font-display:block;src:url(/assets/fonts/s18.woff2)}
+@font-face{font-family:'S19';font-display:block;src:url(/assets/fonts/s19.woff2)}
+@font-face{font-family:'S20';font-display:block;src:url(/assets/fonts/s20.woff2)}
+@font-face{font-family:'S21';font-display:block;src:url(/assets/fonts/s21.woff2)}
+@font-face{font-family:'S22';font-display:block;src:url(/assets/fonts/s22.woff2)}
+@font-face{font-family:'S23';font-display:block;src:url(/assets/fonts/s23.woff2)}
+@font-face{font-family:'S24';font-display:block;src:url(/assets/fonts/s24.woff2)}
+@font-face{font-family:'S25';font-display:block;src:url(/assets/fonts/s25.woff2)}
+@font-face{font-family:'S26';font-display:block;src:url(/assets/fonts/s26.woff2)}
+@font-face{font-family:'S27';font-display:block;src:url(/assets/fonts/s27.woff2)}
+@font-face{font-family:'Cuttr Serif';font-style:italic;font-weight:400 600;font-display:swap;src:url(/assets/fonts/serif-i-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'S28';font-display:block;src:url(/assets/fonts/s28.woff2)}
+@font-face{font-family:'S29';font-display:block;src:url(/assets/fonts/s29.woff2)}
+@font-face{font-family:'S30';font-display:block;src:url(/assets/fonts/s30.woff2)}
+@font-face{font-family:'S31';font-display:block;src:url(/assets/fonts/s31.woff2)}
+@font-face{font-family:'S32';font-display:block;src:url(/assets/fonts/s32.woff2)}
+@font-face{font-family:'S33';font-display:block;src:url(/assets/fonts/s33.woff2)}
+@font-face{font-family:'S34';font-display:block;src:url(/assets/fonts/s34.woff2)}
+@font-face{font-family:'S35';font-display:block;src:url(/assets/fonts/s35.woff2)}
+@font-face{font-family:Wall;font-display:block;src:url(/assets/fonts/wall.woff2)}

@@ -61,13 +61,13 @@ def joined(head=True):
     cup = f'<i class="ms" style="left:{4050/JW*100:.2f}%;top:{(1882-JT)/JH*100:.2f}%;width:{310/JW*100:.2f}%"></i>' + "".join(f'<img class="mp cup{c}" src="{V3}cup.webp" alt="" loading="lazy" style="left:{4030/JW*100:.3f}%;top:{(1730-JT)/JH*100:.3f}%;width:{280/JW*100:.3f}%;aspect-ratio:520/340;z-index:{z}">' for c, z in (("", 4), (" cup-f", 6)))  # whole cup behind the ball, front wall in front of it
     b = "".join(BALL for _ in range(4))
     scene = f'<div class="joined"><div class="jn" data-joined aria-hidden="true">{m}{cup}{b}</div>{PAUSE}</div>'
-    h = '<div class="jhead"><h3>Four tools, one <span class="serif-i">path</span>.</h3><p>Ask a question, keep what you find, build with it, share it.</p></div>' if head else ""
+    h = '<div class="jhead"><h3>Four steps, one <span class="serif-i">path</span>.</h3><p>Ask a question, keep what you find, build with it, share it.</p></div>' if head else ""
     return f'<div class="jcard">{h}{scene}</div>' if head else scene
 
 # ---------------------------------------------------------------- closing: white sky, hills, five friends and a ball going by
 def hills():
-    who = [("learn", "", 14), ("connect", "r-arch", 31), ("build", "r-sq", 50), ("innovate", "r-leaf", 68), ("scan", "r-drop", 86)]
-    b = "".join(f'<span class="hb h{i}" style="left:{x}%">{bot(c, s, n=i % 3 + 1)}</span>' for i, (c, s, x) in enumerate(who))
+    who = [("innovate", "", 14), ("learn", "r-sq", 31), ("build", "r-leaf", 50), ("scan", "r-arch", 68), ("connect", "r-drop", 86)]
+    b = "".join(f'<span class="hb h{i}" style="left:{x}%">{bot(c, s, n=i % 3 + 1, attr=f"data-a3={chr(34)}{i}{chr(34)}")}</span>' for i, (c, s, x) in enumerate(who))
     return f'<div class="hillbox"><div class="hills" data-hills aria-hidden="true"><img class="hl" src="{V3}foot.webp" srcset="{V3}foot-1200.webp 1200w, {V3}foot.webp 2600w" sizes="(max-width: 700px) 900px, 100vw" alt="" width="2600" height="604" loading="lazy">{b}<div class="hr"><i></i>{BALL}</div></div>{PAUSE}</div>'
 
 # ---------------------------------------------------------------- dominoes

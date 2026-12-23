@@ -80,11 +80,11 @@ window.CUTTR_WAITLIST = {
       title: "Which programmes would you be interested in?",
       hint: "Choose as many as you like",
       options: [
-        { value: "jr", label: "CuttrJr (Grades 3–8)" },
+        { value: "jr", label: "CuttrJR (Grades 3–8)" },
         { value: "talkx", label: "CuttrTalkX (speaking)" },
-        { value: "raga", label: "CuttrRaga (music)" },
-        { value: "high", label: "CuttrHigh · Coming soon" },
-        { value: "uni", label: "CuttrUni · Coming soon" }
+        { value: "raga", label: "CuttrRAGA (music)" },
+        { value: "high", label: "CuttrHIGH · Coming soon" },
+        { value: "uni", label: "CuttrUNI · Coming soon" }
       ] },
 
     { id: "plan", type: "single", required: true,

@@ -1,6 +1,7 @@
-# Plain static site: no build step, publish the repo root.
+# Plain static site: no build step. The pages are in site/ (made by tools/build.py).
+# The earlier coming-soon page is still in the repo root, not published.
 [build]
-  publish = "."
+  publish = "site"
 
 [[headers]]
   for = "/*"

@@ -2,7 +2,7 @@
 (function () {
   /* Connect these when the server side exists. Keys stay on the server, never here.
      count: GET {count} · faq: POST {question} -> {answer} · search: POST {query} -> {path} */
-  var config = { sample: 750, countEndpoint: null, faqEndpoint: null, searchEndpoint: null };
+  var config = { sample: 2141, countEndpoint: null, faqEndpoint: null, searchEndpoint: null };
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -155,7 +155,7 @@
       if (reduce) { d.innerHTML = '<span class="a">' + v + '</span><span class="z">' + v + "</span>"; return; }
       d.innerHTML = '<span class="a">' + v + '</span><span class="z">' + old + '</span><span class="a mv">' + old + '</span><span class="z mv">' + v + "</span>";
     }
-    function to(v) { var s = String(v).padStart(3, "0"); while (f.children.length < s.length) f.prepend(digit(0)); s.split("").forEach(function (c, i) { flip(f.children[i], c); }); f.setAttribute("aria-label", String(v)); shownV = v; }
+    function to(v) { var s = String(v).padStart(4, "0"); while (f.children.length < s.length) f.prepend(digit(0)); s.split("").forEach(function (c, i) { flip(f.children[i], c); }); f.setAttribute("aria-label", String(v)); shownV = v; }
     function run(v) {
       if (reduce || shownV !== null) { to(v); return; }
       var n = 0, N = 6; to(0);
@@ -169,7 +169,7 @@
         note.textContent = "Waitlist counter"; run(d.count);
       } catch (x) { run(config.sample); }
     }
-    for (var i = 0; i < 3; i++) f.appendChild(digit(0));
+    for (var i = 0; i < 4; i++) f.appendChild(digit(0));
     seen([f], function (el, on, io) { if (on) { io.unobserve(el); load(); if (config.countEndpoint) setInterval(load, 60000); } }, { threshold: .5 });
   });
 

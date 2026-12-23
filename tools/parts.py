@@ -2,7 +2,7 @@
 import html
 from clay import *
 A = "/assets/img/"
-V = "33"  # asset version: raise it when css or js changes
+V = "41"  # asset version: raise it when css or js changes
 CALL, JOIN = "/waitlist/?intent=call", "/waitlist/"
 
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
@@ -50,7 +50,7 @@ W_BUILD = win("Build a sound classifier", '''<div class="meter" style="--v:58%">
 W_INNOVATE = win("Open challenges", f'''<div class="post">{bot("scan","r-sq")}<div><strong>Sound of my city</strong><p>Map the noises of one street and pitch a fix.</p><div class="tagrow"><span>Team of 3</span><span>Showcase prize</span><span>18 applied</span></div></div></div>
 <div class="post">{bot("connect","r-arch",n=2)}<div><strong>First classifier published</strong><p>“It still thinks my dog is a tractor.”</p><div class="meta">Achievement · just now</div></div></div>
 <div class="post">{bot("innovate","r-leaf",n=3)}<div><strong>Looking for a co-founder</strong><p>I can code. I need someone who can sell.</p><div class="meta">Innovators · 2 replies</div></div></div>''')
-SKETCH = '''<svg class="sketch" viewBox="0 0 400 190" aria-hidden="true"><path d="M120 32 C70 70 70 120 120 158" fill="none" stroke="#11131A" stroke-width="7" stroke-linecap="round"/><path d="M96 95 L168 95" stroke="#11131A" stroke-width="3"/><circle cx="172" cy="95" r="8" fill="#FFAA14"/><path class="ray" d="M380 50 L104 50 L172 95"/><path class="ray" d="M380 140 L104 140 L172 95"/><path class="ring" pathLength="1" d="M200 92 C204 62 146 58 142 92 C139 124 196 130 203 96 C205 84 198 76 190 72"/><text x="222" y="100" font-family="Inter" font-size="14" font-weight="600" fill="#C24A0C">why here?</text></svg>'''
+SKETCH = '''<svg class="sketch" viewBox="0 0 400 190" aria-hidden="true"><path d="M120 32 C70 70 70 120 120 158" fill="none" stroke="#11131A" stroke-width="7" stroke-linecap="round"/><path d="M96 95 L168 95" stroke="#11131A" stroke-width="3"/><circle cx="172" cy="95" r="8" fill="#FFAA14"/><path class="ray" d="M380 50 L104 50 L172 95"/><path class="ray" d="M380 140 L104 140 L172 95"/><path class="ring" pathLength="1" d="M200 92 C204 62 146 58 142 92 C139 124 196 130 203 96 C205 84 198 76 190 72"/><text x="222" y="100" font-family="Cuttr Sans" font-size="14" font-weight="600" fill="#C24A0C">why here?</text></svg>'''
 WAVE = '<span class="wave" aria-hidden="true">' + "<i></i>" * 9 + "</span>"
 W_AGENT = win("Lesson 4 · Signals", f'''{SKETCH}<p class="say me">{WAVE}&nbsp; Why does it all meet there?</p><p class="say bt">Follow one line with your finger. What does the curve do to it?</p>''')
 W_VOICE = win("Voice", f'<p class="say me">{WAVE}&nbsp; So the plant is thirsty when the soil is dry…</p><p class="say bt">How would a robot know the soil is dry?</p><p class="say me">A sensor? Two wires, maybe.</p><p class="say bt">Nice. What happens between the wires when it rains?</p>')
@@ -72,17 +72,17 @@ def brain_tabs(): return tabs(["OS view", "Web view"], [os_view(), web_view()], 
 
 # ---------------------------------------------------------------- shared content
 PROGS = {
- "cuttrtalkx": dict(n="CuttrTalkX", tag="Speak, Express, Lead.", line="Our flagship speaking programme.", lead="Turn an idea into a talk worth giving.", v="talkx", tone="learn", alt="Illustrative clip of a student speaking on stage",
+ "cuttrtalkx": dict(n="CuttrTalkX", tag="Speak · Express · Inspire", line="Our flagship speaking programme.", lead="A platform for young minds to share ideas, build confidence and lead the conversation.", v="talkx", tone="learn", alt="Illustrative clip of a student speaking on stage",
    pts=["Shape a personal idea into a clear talk", "Rehearse pacing, pauses and stage presence", "Refine the talk through feedback"]),
- "cuttrraga": dict(n="CuttrRaga", tag="Explore, Play, Perform.", line="Find your voice through music.", lead="Find your voice through music.", v="raga", tone="build", alt="Illustrative clip of a student at the piano",
-   pts=["Listen closely to rhythm and melody", "Rehearse a piece with a group", "Reflect on the performance"]),
- "cuttrjr": dict(n="CuttrJr", tag="Build, Code, Dream.", line="AI and machine learning, grades 3 to 8.", lead="Meet AI by building with it.", v="jr", tone="scan", alt="Illustrative clip of a child typing beside a small robot",
+ "cuttrraga": dict(n="CuttrRAGA", tag="World-class music training program", line="Find your voice through music.", lead="Give them more than lessons. Give them a lifetime of music.", v="raga", tone="build", alt="Illustrative clip of a student at the piano",
+   pts=["Structured learning, adaptive curriculum", "Expert mentors", "Real-world opportunities"]),
+ "cuttrjr": dict(n="CuttrJR", tag="Play · Learn · Grow", line="AI and machine learning, grades 3 to 8.", lead="A joyful learning journey for young explorers.", v="jr", tone="scan", alt="Illustrative clip of a child typing beside a small robot",
    pts=["Recognise patterns in familiar examples", "Explore how a model learns from data", "Build and explain a small classroom project"]),
 }
 def letters():
     out = ""
     for k, p in PROGS.items():
-        out += f'''<dialog class="letter" id="l-{k}" aria-label="{p["n"]} announcement"><button class="x" data-close aria-label="Close the letter">✕</button><div class="letter-in"><p class="eyebrow">A letter to schools</p><h2>{p["n"]}</h2><p>Dear educators,</p><p>Welcome to {p["n"]}. {p["lead"]} In this programme, your learners will:</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><p>We agree the duration with you, so it fits the timetable you already run. Pricing is tailored to your school, and a short call is the best place to start.</p><p class="sig">The founders</p><p>CuttrLabs</p><div class="cta-row">{btn("Book a call", CALL, "btn-light btn-lg")}</div></div></dialog>'''
+        out += f'''<dialog class="letter" id="l-{k}" aria-label="{p["n"]} announcement"><button class="x" data-close aria-label="Close the letter">✕</button><div class="letter-in"><p class="eyebrow">A letter to schools</p><h2>{p["n"]}</h2><p>Dear educators,</p><p>Welcome to {p["n"]}. {p["lead"]} In this programme:</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><p>We agree the duration with you, so it fits the timetable you already run. Pricing is tailored to your school, and a short call is the best place to start.</p><p class="sig">The founders</p><p>CuttrLabs</p><div class="cta-row">{btn("Book a call", CALL, "btn-light btn-lg")}</div></div></dialog>'''
     return out
 def prog_cards():
     return '<div class="progs">' + "".join(f'''<article class="prog has-photo reveal t-{p["tone"]}" id="{k}" style="--c:var(--{p["tone"]})"><div class="photo" role="group" aria-label="{p["alt"]}">{clip(p["v"])}</div><h3>{p["n"]}</h3><p class="ptag">{p["tag"]}</p><p>{p["lead"]}</p><ul>{"".join(f"<li>{x}</li>" for x in p["pts"])}</ul><div class="buy"><strong>Custom</strong>{btn("Book a call", CALL, "btn-ink", False)}</div></article>''' for k, p in PROGS.items()) + '</div>'
@@ -90,13 +90,13 @@ PLANS = [("Learner","learn",("Price","SGD 5","Per student","Every month",""),"St
  ("Architect","build",("Waitlist price","₹4,75,000","Per school","For 4 months","Standard price ₹6,00,000"),"Everything in Learner, plus room to build.",["Community and support channels","Extended access to Cûgents","Crettel, from idea to finished work","Arcadian projects with guided builds"]),
  ("Innovator","innovate",("Waitlist price","₹6,75,000","Per school","For 4 months","Standard price ₹8,00,000"),"Everything in Architect, plus the network.",["Access to Cûttr talent worldwide","CûComm, for people and ideas","Guidance to launch a project in public","Résumé services from your Crettel"])]
 # the same prices in the other currency, exactly as the client gives them: {"Learner": ("₹…", ""), "Architect": ("SGD …", "SGD …")} = (price, standard price)
-OTHER = {}
+OTHER = {"Learner": ("₹350", ""), "Architect": ("SGD 6,700", "SGD 8,500"), "Innovator": ("SGD 9,500", "SGD 11,300")}  # converted by us at about ₹71 a dollar, rounded; to be confirmed by the client
 def both(n, i, v): o = OTHER.get(n, ("", ""))[i]; return (f'{v}<span class="alt">{o}</span>' if i == 0 else f'{v} / {o}') if v and o else v
 def plan_cards(): return '<div class="grid3">' + "".join(f'<article class="card reveal t-{t}"><div class="planhead"><h3>{n}</h3><span>Coming soon</span></div><div class="price"><small>{m[0]}</small><strong>{both(n, 0, m[1])}</strong><ul><li>{m[2]}</li><li>{m[3]}</li></ul><p{"" if m[4] else " class=nil"}>{both(n, 1, m[4]) or "&nbsp;"}</p></div><p>{d}</p>{ticks(x)}<p class="foot-link">{btn("Join the waitlist", JOIN, "btn-ghost", False)}</p></article>' for n, t, m, d, x in PLANS) + '</div>'
 FAQ = [("Who can join the waitlist?","Learners, families, educators, schools and companies. Tell us who you are and we will write to you about what fits."),
- ("Which programmes can a school book today?","CuttrTalkX, CuttrRaga and CuttrJr. All three are booked by institutions."),
+ ("Which programmes can a school book today?","CuttrTalkX, CuttrRAGA and CuttrJR. CuttrHIGH, for 6th to 12th grade, and CuttrUNI, for university students, are coming soon."),
  ("How long does a programme run?","We agree the schedule with each school on a call, so it fits the timetable you already have."),
- ("What does it cost?","CuttrTalkX, CuttrRaga and CuttrJr are quoted for each school. Learner is SGD 5" + (f" ({OTHER['Learner'][0]})" if "Learner" in OTHER else "") + " per student, per month. Architect and Innovator are priced per school for 4 months, and schools that join the waitlist pay less."),
+ ("What does it cost?","CuttrTalkX, CuttrRAGA and CuttrJR are quoted for each school. Learner is SGD 5" + (f" ({OTHER['Learner'][0]})" if "Learner" in OTHER else "") + " per student, per month. Architect and Innovator are priced per school for 4 months, and schools that join the waitlist pay less."),
  ("Can I try the web app now?","Not yet. It is planned for 2027, and people on the waitlist will hear first."),
  ("What can recruiters see in my Crettel?","Only what you choose to share. Sharing is planned as your decision, project by project.")]
 def faq(items=FAQ, title='Before you <span class="serif-i">join</span>.'):
@@ -114,7 +114,7 @@ PAGES = [("Learnology","/learnology/","Learn, build, innovate","learn","v3/f-lea
  ("Cûgents","/cugents/","Your newest learning buddy","connect","BOT","cugents agents agent tutor voice shortcut screen bots helper homework"),
  ("Crettel","/crettel/","A shared brain for your work","teal","v3/f-crettel.webp","crettel brain recruiter recruiters share portfolio memory notes film films resume"),
  ("CûComm","/cucomm/","People, challenges and roles","innovate","v3/f-cucomm.webp","cucomm community hackathons internships roles friends team club competition"),
- ("Current programmes","/current-programmes/","CuttrTalkX, CuttrRaga, CuttrJr","build","x","current programmes music song piano sing speaking stage talk school junior raga cuttrtalkx cuttrjr cuttrraga cuttrhigh cuttruni high class"),
+ ("Current programmes","/current-programmes/","CuttrTalkX, CuttrRAGA, CuttrJR","build","x","current programmes music song piano sing speaking stage talk school junior raga cuttrtalkx cuttrjr cuttrraga cuttrhigh cuttruni high class"),
  ("Pricing","/pricing/","Plans and usage","build","x","pricing cost calculator price fees quote learner architect innovator"),
  ("Institutions","/institutions/","For schools","learn","v3/stack-systems.webp","institutions school schools classroom teacher principal"),
  ("Enterprise","/enterprise/","For teams at work","teal","v3/stack-reality.webp","enterprise staff workforce company training"),
@@ -159,8 +159,9 @@ def footer():
 def finder():
     rows = "".join(f'<a href="{h}" data-terms="{t}" style="--c:{TONE[c][0]}"><b></b><strong>{n}</strong><small>{s}</small></a>' for n, h, s, c, _, t in PAGES)
     return f'<dialog class="finder" id="finder" aria-label="Search the site"><div class="finder-top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.4 13.4 3.6 3.6"/></svg><input type="search" aria-label="Where would you like to go?" placeholder="Try “take me to music”" autocomplete="off"><button type="button" data-close>Esc</button></div><div class="finder-list">{rows}</div><p class="finder-none" hidden>Nothing matches yet. Try music, jobs or pricing.</p></dialog>'
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preload" href="/assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=' + V + '">'
 def page(path, title, desc, main, headx="", noindex=False, extra=""):
+    from fresh import CLOUDS as clouds
     t = html.escape(title, quote=True); d = html.escape(desc, quote=True); u = "https://cuttrlabs.com" + path
     return f'''<!doctype html>
 <html lang="en">
@@ -170,17 +171,18 @@ def page(path, title, desc, main, headx="", noindex=False, extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="CûttrLabs"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://cuttrlabs.com/assets/img/v3/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/css/tokens.css?v={V}"><link rel="stylesheet" href="/assets/css/site.css?v={V}"><link rel="stylesheet" href="/assets/css/pages.css?v={V}"><link rel="stylesheet" href="/assets/css/world.css?v={V}"><link rel="stylesheet" href="/assets/css/live.css?v={V}">{headx}
+<link rel="stylesheet" href="/assets/css/tokens.css?v={V}"><link rel="stylesheet" href="/assets/css/site.css?v={V}"><link rel="stylesheet" href="/assets/css/pages.css?v={V}"><link rel="stylesheet" href="/assets/css/world.css?v={V}"><link rel="stylesheet" href="/assets/css/live.css?v={V}"><link rel="stylesheet" href="/assets/css/clouds.css?v={V}"><link rel="stylesheet" href="/assets/css/fresh.css?v={V}">{headx}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{clouds}
 {nav(path)}
 <main id="main">
 {main}
 </main>
 {footer()}
 {finder()}{extra}
-<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/more.js?v={V}" defer></script><script src="/assets/js/live.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script>
+<script src="/assets/js/site.js?v={V}" defer></script><script src="/assets/js/world.js?v={V}" defer></script><script src="/assets/js/more.js?v={V}" defer></script><script src="/assets/js/live.js?v={V}" defer></script><script src="/assets/js/pages.js?v={V}" defer></script><script src="/assets/js/agents.js?v={V}" defer></script><script src="/assets/js/fresh.js?v={V}" defer></script><script src="/assets/js/shelf.js?v={V}" defer></script>
 </body>
 </html>
 '''

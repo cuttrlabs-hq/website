@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 # glass build uses the kit node_modules via a local link
 tools/glass/node_modules
 .claude/
+
+# founder draft page: kept locally, not published (no sign-in yet)
+site/careers/admin/

@@ -24,10 +24,10 @@
   --rail: #F3E6CC; --ground: #12696A;
 
   /* type */
-  --f-head: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-head: "Cuttr Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* labels and buttons */
+  --f-body: "Cuttr Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: "Cuttr Serif", Georgia, "Times New Roman", serif; /* headings */
+  --f-mono: "Cuttr Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --t-hero: clamp(2.6rem, 1.2rem + 5.6vw, 6rem);
   --t-h2: clamp(2rem, 1.2rem + 3vw, 3.6rem);
