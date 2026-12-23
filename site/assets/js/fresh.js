@@ -13,7 +13,16 @@
     var clear = function () {
       var T = [], pad = 5; $$(".hand,#band-h,.lockup,.bp-tag,.bp-ld,.row > *", band).forEach(function (n) { var g = document.createRange(); g.selectNodeContents(n); [].slice.call(n.closest(".row") || n.querySelector("img") ? n.closest(".row") ? [n.getBoundingClientRect()] : [n.querySelector("img").getBoundingClientRect()] : g.getClientRects()).forEach(function (r) { T.push(r); }); });
       var hit = function (a, b, q) { return a.left < b.right + q && a.right > b.left - q && a.top < b.bottom + q && a.bottom > b.top - q; };
-      S.forEach(function (s) { var r = s.getBoundingClientRect(), h = r.height * .16, k = { left: r.left, right: r.right, top: r.top + h, bottom: r.bottom - h }, bp = s.closest(".bp"), B = (bp || band).getBoundingClientRect(); var bad = !r.width || T.some(function (t) { return hit(k, t, pad); }) || r.right > B.right + 6 || r.left < B.left - 2; s.classList.toggle("off", bad); if (!bad) T.push(k); });
+      S.forEach(function (s) { s.style.translate = ""; s.classList.remove("off"); });
+      var M = S.map(function (s) { return s.getBoundingClientRect(); }), W = S.map(function (s) { return (s.closest(".bp") || s.parentNode).getBoundingClientRect(); }), put = [];
+      M.forEach(function (r, i) {
+        if (!r.width) return; var h = r.height * .17, w = r.width, B = W[i], H = r.height, ok = null;
+        var fits = function (x, y) { var k = { left: x, right: x + w, top: y + h, bottom: y + H - h }; return k.left >= B.left - 1 && k.right <= B.right + 1 && k.top >= B.top + 5 && k.bottom <= B.bottom - 5 && !T.some(function (t) { return hit(k, t, pad); }) ? k : null; };
+        ok = fits(r.left, r.top); var dx = 0, dy = 0;
+        if (!ok) { var best = 1e9; for (var y = B.top; y < B.bottom - H * .6; y += 7) for (var x = B.left; x < B.right - w; x += 11) { var d = Math.hypot(x - r.left, (y - r.top) * 1.6); if (d < best) { var k = fits(x, y); if (k) { best = d; ok = k; dx = x - r.left; dy = y - r.top; } } } }
+        if (ok) T.push(ok); put.push([S[i], !!ok, dx, dy]);
+      });
+      put.forEach(function (q) { q[0].classList.toggle("off", !q[1]); if (q[2] || q[3]) q[0].style.translate = q[2].toFixed(0) + "px " + q[3].toFixed(0) + "px"; });
     };
     clear(); if (document.fonts) document.fonts.ready.then(clear); addEventListener("load", clear); var ct; addEventListener("resize", function () { clearTimeout(ct); ct = setTimeout(clear, 150); });
     if (mouse && !still) {

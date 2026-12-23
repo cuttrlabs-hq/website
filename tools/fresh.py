@@ -21,10 +21,13 @@ def wall():
 def corner(ids):  # spots to the right of the text; fresh.js hides any that would touch words
     spots = ((0, 5, -8), (4, 20, 6), (0, 35, -5), (6, 49, 7), (0, 63, -6), (3, 79, 5))
     return '<div class="cornersigs" aria-hidden="true">' + "".join(sig(i, x, y, o, r, "right", .8) for i, (x, y, r), o in zip(ids, spots, (.32, .24, .36, .26, .3, .34))) + '</div>'
+def foot():
+    ids = (19, 25, 0, 2, 5, 9, 22, 13, 16, 35, 20, 24); rs = (-6, 4, -9, 5, -4, 7, -8, 3, -5, 8, -7, 4)
+    return '<div class="wallsigs" aria-hidden="true">' + "".join(sig(i, 1 + n * 8.3, (4, 26)[n % 2], (.3, .22, .36, .26)[n % 4], rs[n], "left", .74) for n, i in enumerate(ids)) + '</div>'
 def band():
     ids = ((1, 28, 33, 11, 18, 6), (3, 34, 21, 31, 23, 10), (29, 15, 32, 8, 27, 30))
     cards_ = "".join(f'<article class="bp">{corner(ids[n])}<h3 class="lockup" aria-label="{p["n"]}">{LOCK[k]}</h3><p class="bp-tag">{p["tag"]}</p><p class="bp-ld">{p["lead"]}</p><div class="row"><button class="pillbtn glassy" type="button" data-letter="l-{k}">Read announcement</button><a class="glassy" href="{CALL}&amp;programme={k}">Book a call</a></div></article>' for n, (k, p) in enumerate(PROGS.items()))
-    return f'<section class="band" aria-labelledby="band-h"><i class="lamp" aria-hidden="true"></i><div class="wrap wallhead">{wall()}<p class="hand">Singapore to the World</p><h2 id="band-h">Ongoing programmes</h2></div><div class="wrap band-in">{cards_}</div></section>'
+    return f'<section class="band" aria-labelledby="band-h"><i class="lamp" aria-hidden="true"></i><div class="wrap wallhead">{wall()}<p class="hand">Singapore to the World</p><h2 id="band-h">Ongoing programmes</h2></div><div class="wrap band-in">{cards_}</div><div class="wrap wallfoot">{foot()}</div></section>'
 
 # ---------------------------------------------------------------- agents in 3D: drawn over the flat ones, which stay as the fallback
 def bot3(i, color, shape, n=1): return bot(color, shape, n=n, attr=f'data-a3="{i}"')
