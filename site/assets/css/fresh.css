@@ -103,3 +103,6 @@ h1, h2 { line-height: 1.04; } .serif-i { font-family: var(--f-serif); font-style
 
 /* builder: the shapes are small agents, centred in their buttons */
 .bld-row .bot { width: 26px; --bs: 26px; } .bld-row button { padding: 0; } .bld-row .bot, .bld-row .bot svg { animation: none; }
+
+/* the big agent stays below the digits, also when it looks up */
+.count-bot .a3 { scale: .87; transform-origin: 50% 88%; }

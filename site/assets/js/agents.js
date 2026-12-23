@@ -19,14 +19,14 @@
   "float map(vec3 p){int a=int(I.x+.5),b=int(I.y+.5);if(F<=0.)return shp(a,p);return mix(shp(a,p),shp(b,p),F);}" +
   "vec3 turn(vec3 p,float ax,float ay){p.y-=.05*sin(T*1.6);p.yz*=r(ax);p.xz*=r(ay);return p;}" +
   "void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=vec3(0,0,4.2),d=normalize(vec3(u*.32,-1.));" +
-  "float ay=E.x*.36,ax=-E.y*.3,t=2.6,m=1e3,px=1.4/R.y;bool hit=false;" +
+  "float dr=(int(I.x+.5)==3?1.-F:0.)+(int(I.y+.5)==3?F:0.);float ay=E.x*(.36-.12*dr),ax=-E.y*.3,t=2.6,m=1e3,px=1.4/R.y;bool hit=false;" +
   "for(int i=0;i<56;i++){float h=map(turn(o+d*t,ax,ay));m=min(m,h);if(h<.002){hit=true;break;}t+=h*.9;if(t>6.)break;}" +
   "if(!hit){gl_FragColor=vec4(0.);return;}" +
   "vec3 P=turn(o+d*t,ax,ay);vec2 e=vec2(.004,0);" +
   "vec3 n=normalize(vec3(map(P+e.xyy)-map(P-e.xyy),map(P+e.yxy)-map(P-e.yxy),map(P+e.yyx)-map(P-e.yyx)));" +
   "vec3 w=n;w.xz*=r(-ay);w.yz*=r(-ax);vec3 K=normalize(vec3(-.5,.9,.7));float df=max(dot(w,K),0.),fr=pow(1.-max(w.z,0.),2.6),sp=pow(max(dot(reflect(-K,w),vec3(0,0,1)),0.),38.);" +
   "float ff=smoothstep(-.12,.12,F*2.7-1.35-P.y);vec3 bc=mix(CA,CB,ff);float am=.5+.5*w.y;vec3 c=bc*(.34+.34*am+.62*df)+sp*.2+fr*mix(bc,vec3(1.),.5)*.36;" +
-  "if(P.z>0.){vec2 q=P.xy-vec2(E.x*.195,E.y*.18)-vec2(0.,.05);q*=r(-.16);float o=q.x<0.?B.x:B.y;q.x=abs(q.x)-.21;q/=Z;float s;if(M>.5){q.y+=.04;s=q.y<0.?length(vec2(abs(q.x)-.1,q.y))-.036:abs(length(q)-.1)-.036;}else{q.y/=max(o,.08);s=length(max(abs(q)-vec2(.004,.115),0.))-.088;}c=mix(c,vec3(.035),smoothstep(.02,0.,s));}" +
+  "if(P.z>0.){vec2 q=P.xy-vec2(E.x*(.195-.125*dr),E.y*(.18-.07*dr))-vec2(0.,.05-.12*dr);q*=r(-.16);float o=q.x<0.?B.x:B.y;q.x=abs(q.x)-(.21-.035*dr);q/=Z;float s;if(M>.5){q.y+=.04;s=q.y<0.?length(vec2(abs(q.x)-.1,q.y))-.036:abs(length(q)-.1)-.036;}else{q.y/=max(o,.08);s=length(max(abs(q)-vec2(.004,.115),0.))-.088;}c=mix(c,vec3(.035),smoothstep(.02,0.,s));}" +
   "gl_FragColor=vec4(pow(c,vec3(.9)),1.);}";
   function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }
   var p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, VS)); g.attachShader(p, sh(g.FRAGMENT_SHADER, FS)); g.bindAttribLocation(p, 0, "p"); g.linkProgram(p);
