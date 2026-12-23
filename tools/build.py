@@ -1,7 +1,7 @@
 """Builds the CuttrLabs live site. Run: python3 tools/build.py"""
 import os,re,random,sys
 sys.path.insert(0,os.path.dirname(__file__)); from mark import mark
-S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); V='29'
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../site/'); V='30'
 # ---- things the client still has to send -------------------------------------------------
 # our own motion extras, on top of the references. Remove a word to switch that one off, then rebuild
 FX=['wall','shelf','recall','flow']
@@ -106,7 +106,7 @@ LIGHT={'biz','des','flu','aer','psy','ene','mor'}
 def shelf():
     li=lambda q:f'<li class="po{" lt" if q[0] in LIGHT else ""}" style="--g:{q[2]}"><canvas data-k="{q[0]}" data-g="{q[2]}" data-a="{q[3]}" data-b="{q[4]}" aria-hidden="true"></canvas><strong>{q[1]}</strong></li>'
     ar=lambda d,t,p:f'<button type="button" data-go="{d}" aria-label="{t}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg></button>'
-    return f'''<div class="shelf" data-shelf><div class="shelf-h"><div><h3>Browse subjects the way you browse shows</h3><p>Edu Stacks for CuttrHIGH and CuttrUNI. Every stream, not only AI.</p></div><div class="shelf-b">{ar(-1,"Previous subjects","m12 4-6 6 6 6")}{ar(1,"More subjects","m8 4 6 6-6 6")}</div></div><div class="shelf-s" tabindex="0" role="region" aria-label="Edu Stacks subjects"><ul>{"".join(map(li,STACKS[:14]))}</ul><ul>{"".join(map(li,STACKS[14:]))}</ul></div></div>'''
+    return f'''<div class="shelf" data-shelf><div class="shelf-h"><div><h3>Browse subjects the way you browse shows</h3><p>Edu Stacks for CuttrHIGH and CuttrUNI. Every stream, not only AI, with human interaction too.</p></div><div class="shelf-b">{ar(-1,"Previous subjects","m12 4-6 6 6 6")}{ar(1,"More subjects","m8 4 6 6-6 6")}</div></div><div class="shelf-s" tabindex="0" role="region" aria-label="Edu Stacks subjects"><ul>{"".join(map(li,STACKS[:14]))}</ul><ul>{"".join(map(li,STACKS[14:]))}</ul></div></div>'''
 def soon(): return f'''<section class="frame soon" id="coming-soon">{corners()}<h2>Two more programmes, coming soon</h2><p>CuttrHIGH is for 6th to 12th grade. CuttrUNI is for university students.</p><div class="soon-g">{"".join(f'<a class="sc" href="/programmes/#soon"><div class="im"><img src="/assets/img/prog-{k}.webp" width="{w}" height="{h}" alt="{al}" loading="lazy"></div><div class="tx"><strong>{n}</strong><small>{g}</small><span class="pill">Coming soon</span></div></a>' for k,n,g,al,w,h in SOON)}</div>{shelf() if "shelf" in FX else ""}</section>'''
 DECK='claude googledocs canva googlecalendar youtube notion googledrive whatsapp googlesheets linkedin googleslides grok notebooklm googleclassroom spotify gmail scratch googlescholar openai khanacademy python duolingo googlegemini wikipedia'.split()
 def tools(): return f'''<section class="frame tools" style="border-bottom:1px solid var(--line)">{corners()}<i class="dot bl"></i><i class="dot br"></i><h2>Unlimited tools and context. Start from where you left off</h2><div class="deck" role="img" aria-label="Apps you can bring context from, such as {', '.join(NAME.get(x,x.title()) for x in DECK[:12])}"><ul>{"".join(f'<li style="{sty(n)};"><span>{svg(n)}</span></li>' for i,n in enumerate(DECK))}</ul></div>
